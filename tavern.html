@@ -37,26 +37,149 @@ html{background:var(--ink)}
 :is(a,button,select,.scroller):focus-visible{outline:2px solid var(--paper);outline-offset:2px}
 @media(max-width:370px){.pool-art{height:clamp(188px,31dvh,250px)}.pool-copy h1{font-size:21px}.primary{font-size:12px}.member-list{gap:3px}.member{padding:2px}.school-seal{width:13px;height:13px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.primary:active,.minor:active{transform:none}}
+
+/* U24：酒樓招募池＝去背人物大圖輪播；本池角色改彈窗＋100 級詳情 */
+:root{--tb-brick:url("assets/tex/tex_blue_brick_s.jpg");--tb-lac:url("assets/tex/tex_lacquer_black_s.jpg");--tb-jade:url("assets/tex/tex_white_marble_s.jpg");--tb-paper:url("assets/ink/paper_s.jpg");--tb-roller:url("assets/ink/roller_s.png");--tb-mount:url("assets/ink/mountains_s.jpg")}
+.pool-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.pool-tabs button{grid-column:1}
+.stage{position:relative;margin-top:2px;padding:0 0 10px;overflow:hidden;background:linear-gradient(180deg,#0a0d0fb0,#0a0d0f40 30%,#0a0d0fe0),var(--tb-mount) center bottom/cover,#0c1013}
+.stage-title{position:relative;z-index:6;display:grid;justify-items:center;gap:2px;padding:12px 0 0;text-shadow:0 2px 4px #000,0 0 10px #000}
+.stage-title .eyebrow{font:11px var(--sans);letter-spacing:.4em;color:var(--gold-lt)}
+.stage-title h1{margin:0;font:700 26px var(--serif);letter-spacing:.3em;text-indent:.3em;color:#efe3c6}
+.stage-art{position:relative;height:330px;margin-top:-12px}
+.fig{position:absolute;left:50%;bottom:0;height:var(--h,100%);width:auto;aspect-ratio:3/4;padding:0;border:0;background:none;transform:translateX(calc(-50% + var(--dx,0px)));transition:all .6s cubic-bezier(.3,.7,.2,1);filter:brightness(var(--br,1)) drop-shadow(0 8px 10px #000a);z-index:var(--z,1);opacity:var(--op,1);cursor:pointer}
+.fig img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);pointer-events:none}
+.o0{--h:104%;--dx:0px;--z:5}
+.om1{--h:80%;--dx:-104px;--z:3;--br:.62}.op1{--h:80%;--dx:104px;--z:3;--br:.62}
+.om2{--h:62%;--dx:-150px;--z:1;--br:.38}.op2{--h:62%;--dx:150px;--z:1;--br:.38}
+.omp{}
+.ohide{--h:55%;--dx:0px;--z:0;--op:0;pointer-events:none}
+.stage-plate{position:relative;z-index:7;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;width:calc(100% - 28px);margin:-14px 14px 10px;padding:8px 14px;text-align:left;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(180deg,#ffffff12,#0000 50%,#0008),var(--tb-lac);background-size:auto,160px;box-shadow:inset 0 1px #ffffff2a,inset 0 0 0 2px #0a0705,0 3px 6px #000c;color:#efe3c6}
+.stage-plate b{font:700 20px var(--serif);letter-spacing:.2em}
+.stage-plate small{grid-column:1;color:#b9ad92;font-size:11px}
+.stage-plate .plate-go{grid-column:2;grid-row:1/3;color:var(--gold-lt);font-size:12px}
+.stage .pool-actions{position:relative;z-index:7;padding:0 14px}
+.members-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px 12px;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(180deg,#ffffff12,#0000 50%,#0008),var(--tb-lac);background-size:auto,160px;box-shadow:inset 0 1px #ffffff2a,inset 0 0 0 2px #0a0705,0 2px 4px #000b;color:#efe3c6;text-align:left}
+.mb-title{font:700 15px var(--serif);letter-spacing:.15em;flex:none}
+.mb-faces{flex:1;display:flex;min-width:0}
+.mb-faces img{width:30px;height:30px;object-fit:cover;border:1px solid var(--gold);border-radius:50%;margin-left:-6px;background:#10140f}
+.mb-faces img:first-child{margin-left:0}
+.mb-go{flex:none;color:var(--gold-lt);font-size:12px}
+.sheet{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;background:linear-gradient(#0a0d0fe8,#0a0d0ff5),var(--tb-brick);background-size:auto,240px}
+.sheet[hidden]{display:none}
+.sheet-bar{position:relative;flex:none;display:flex;align-items:center;justify-content:center;padding:14px 48px;background:var(--tb-roller) 10px center/10px 100% no-repeat,var(--tb-roller) calc(100% - 10px) center/10px 100% no-repeat,var(--tb-paper) center/cover;border-bottom:1px solid #3a2a18;box-shadow:0 4px 10px #000a}
+.sheet-bar h2{margin:0;font:700 19px var(--serif);letter-spacing:.35em;text-indent:.35em;color:#2a1a0c;text-shadow:0 1px #e8d9b455}
+.sheet-x{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:1px solid #3a2a18;border-radius:3px;background:#2a1a0c;color:#efe3c6;font-size:18px;line-height:1;padding:0}
+.sheet-body{flex:1;min-height:0;overflow:hidden auto;padding:12px 14px 18px;color:#e8e2d2}
+.mem-tip{margin:0 0 10px;color:#c9c2ae;font-size:12px}
+.mem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mem-card{display:grid;justify-items:center;gap:3px;padding:8px 4px 10px;border:1px solid #7d6c47;border-radius:3px;background:linear-gradient(180deg,#ffffff18,#0000 35%,#0007),linear-gradient(#0c1013a8,#0c1013a8),var(--tb-brick);background-size:auto,auto,200px;box-shadow:inset 0 1px #ffffff26,0 2px 4px #000b;color:#efe3c6}
+.mem-face{position:relative;width:76px;height:96px;overflow:hidden;border:1px solid var(--gold);background:#10140f}
+.mem-face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.mem-face .school-seal{position:absolute;left:3px;top:3px;display:grid;place-items:center;width:20px;height:20px;border-radius:2px;background:var(--cinn);color:#f6e9d6;font:700 12px var(--serif);font-style:normal}
+.mem-card b{font:700 14px var(--serif);letter-spacing:.1em}.mem-card small{color:#b9ad92;font-size:11px}
+.detail{display:grid;gap:12px}
+.d-hero{position:relative;height:330px;overflow:hidden;border:1px solid var(--gold);background:linear-gradient(180deg,#0a0d0f40,#0a0d0fd0),var(--tb-mount) center bottom/cover,#10140f;box-shadow:inset 0 0 0 2px #0a0705}
+.d-hero>img{position:absolute;left:50%;bottom:0;height:106%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 6px 10px #000a)}
+.d-nav{position:absolute;top:44%;width:34px;height:44px;padding:0 0 3px;border:1px solid var(--gold);border-radius:3px;background:#0c1013d0;color:var(--gold-lt);font:700 24px/1 var(--serif);z-index:3}
+.d-nav.prev{left:8px}.d-nav.next{right:8px}
+.d-name{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:baseline;gap:10px;padding:10px 14px;background:linear-gradient(180deg,#000c,#0000)}
+.d-name b{font:700 24px var(--serif);letter-spacing:.2em;color:#efe3c6}
+.d-name small{color:#cdb77f;font-size:12px}.d-name em{margin-left:auto;font-style:normal;padding:2px 8px;border:1px solid var(--gold);background:#0c1013d0;color:#efe3c6;font-size:12px}
+.d-card{padding:10px 12px 12px;border:1px solid #7d6c47;border-radius:3px;background:linear-gradient(180deg,#ffffff14,#0000 30%,#0007),linear-gradient(#0c1013b0,#0c1013b0),var(--tb-brick);background-size:auto,auto,200px;box-shadow:inset 0 1px #ffffff22,0 2px 4px #000b}
+.d-card h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #a58b5566;font:700 15px var(--serif);letter-spacing:.2em;color:#efe3c6}
+.d-card h3 small{margin-left:auto;font:400 10px var(--sans);letter-spacing:0;color:#b9ad92}
+.d-combat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.d-combat li,.d-nine li{display:grid;justify-items:center;gap:2px;padding:7px 2px;background:#0c1013b8;border:1px solid #5c5240}
+.d-combat span,.d-nine span{color:#c3bba6;font-size:11px}.d-combat strong{font:700 18px var(--serif);color:#f3ead4;font-variant-numeric:tabular-nums}
+.d-nine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.d-nine strong{font:700 15px var(--serif);color:#f3ead4}
+.d-skill{padding:8px 0;border-top:1px dashed #a58b5544}.d-skill:first-of-type{border-top:0}
+.ds-head{display:flex;align-items:center;gap:8px}.ds-head i{display:grid;place-items:center;width:24px;height:24px;border:1px solid #c9806c;border-radius:3px;background:var(--cinn);color:#f6e9d6;font:700 13px var(--serif);font-style:normal}
+.ds-head b{font:700 15px var(--serif);letter-spacing:.08em;color:#f1e8d2}.ds-head small{margin-left:auto;color:#b9ad92;font-size:11px}
+.d-skill p{margin:5px 0 0;color:#d2cab4;font-size:12px;line-height:1.6}.d-skill .tbd{color:#9a9482}
+.tiers{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.tiers li{display:grid;grid-template-columns:42px 1fr;gap:8px;padding:5px 8px;background:#0c1013b0;border:1px solid #5c5240;font-size:12px;line-height:1.5;color:#d2cab4}.tiers b{color:var(--gold-lt);font:700 12px var(--serif)}
+.back-list{min-height:44px;border:1px solid var(--gold);border-bottom-width:3px;border-radius:3px;background:linear-gradient(180deg,#ffffff18,#0000 50%,#0008),var(--tb-lac);background-size:auto,160px;color:#efe3c6;font:700 14px var(--serif);letter-spacing:.2em}
+@media(prefers-reduced-motion:reduce){.fig{transition:none}}
+.stage,.members-btn,.pool-footer{flex:none}
+body .shell::after{display:none}
+/* U25：酒樓一屏式（不捲動；招募池放大縮小隨剩餘高度） */
+.screen .scroller{overflow:hidden;padding-bottom:10px}
+.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:8px}
+.stage-art{flex:1 1 auto;height:auto;min-height:120px;margin-top:-8px}
+.stage-title{padding-top:8px}.stage-title h1{font-size:23px}
+.stage-plate{flex:none;margin-top:-10px;margin-bottom:8px;padding:6px 14px}
+.stage .pool-actions{flex:none}
+.pool-footer{margin:6px 2px 0}
+.members-btn{margin-top:8px;padding:8px 12px}
+.pool-tabs{padding-top:6px;padding-bottom:4px}
 </style>
   <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C9.2 4.5 6.5 4.5 3.5 5v13c3-.5 5.7-.5 8.5 1.5 2.8-2 5.5-2 8.5-1.5V5c-3-.5-5.7-.5-8.5 1.5v13M6.4 9c1.2 0 2.4.3 3.4.8m-3.4 2.6c1.2 0 2.4.3 3.4.8m4.4-3.4c1-.5 2.2-.8 3.4-.8m-3.4 4.2c1-.5 2.2-.8 3.4-.8"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.3-5 5.5-5s5 2 5.5 5M15 6.5a2.5 2.5 0 0 1 0 5M16 14c2.5.3 4 2 4.5 4"/></symbol><symbol id="i-wine" viewBox="0 0 24 24"><path d="M7 4h10l-1 6a4 4 0 0 1-8 0zM12 14v6M8 20h8"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15.2a2 2 0 0 0 .4 2.2l.1.1-1.5 1.5-.1-.1a2 2 0 0 0-2.2-.4l-.1.1a2 2 0 0 0-1.2 1.8v.2h-2.1v-.2a2 2 0 0 0-1.2-1.8 2 2 0 0 0-2.2.4l-.1.1-1.5-1.5.1-.1a2 2 0 0 0 .4-2.2 2 2 0 0 0-1.8-1.2h-.2v-2.1h.2a2 2 0 0 0 1.8-1.2 2 2 0 0 0-.4-2.2l-.1-.1L8.7 7l.1.1a2 2 0 0 0 2.2.4 2 2 0 0 0 1.2-1.8V5h2.1v.2a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2.2-.4l.1-.1 1.5 1.5-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2v2.1h-.2a2 2 0 0 0-1.6 1.6Z"/></symbol></svg>
 <main class="shell"><header class="topbar"><div class="topline"><div class="banner"><strong>酒樓</strong></div></div><div class="balance-row"><div class="balance" aria-label="持有金額"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>持有 12 金 3,400 銅</span></div></div></header>
-<section class="screen"><div class="segments" role="group" aria-label="招募類別"><button type="button" data-pool="permanent" aria-pressed="true">常駐招募</button><button type="button" data-pool="faction" aria-pressed="false">門派招募</button></div><div class="scroller"><div class="faction-row" id="faction-row" hidden><label for="faction">門派</label><select id="faction"><option>破軍府</option><option>純陽劍派</option><option>無相寺</option><option>藥王居</option><option>清虛觀</option><option>血羅聖教</option></select></div><article class="pool frame"><div class="pool-art"><div class="figures" id="figures"></div></div><div class="pool-copy"><div class="eyebrow" id="pool-eyebrow">江湖群英</div><h1 id="pool-name">四方英傑</h1><p id="pool-desc">天下角色皆有機會在此相逢。</p></div><div class="pool-actions"><button class="primary" type="button" data-draw="1">招募一次 1 金</button><button class="primary secondary" type="button" data-draw="10">招募十次 9 金</button></div></article><div class="pool-footer"><span>同一種銅錢可用於商店與招募。</span><button class="minor" type="button" id="odds-button">機率說明</button></div><section class="pool-members frame" aria-label="本池角色"><h2>本池角色</h2><div class="member-list" id="member-list"></div></section></div></section>
+<section class="screen"><div class="segments pool-tabs" role="group" aria-label="招募類別"><button type="button" data-pool="permanent" aria-pressed="true">常駐招募</button></div><div class="scroller"><article class="stage frame" aria-label="常駐招募"><div class="stage-title"><span class="eyebrow">江湖群英</span><h1>四方英傑</h1></div><div class="stage-art" id="stage-art"></div><button class="stage-plate" type="button" id="stage-plate" aria-label="查看角色詳情"><b id="plate-name"></b><small id="plate-sub"></small><span class="plate-go">詳情 ›</span></button><div class="pool-actions"><button class="primary" type="button" data-draw="1">招募一次 1 金</button><button class="primary secondary" type="button" data-draw="10">招募十次 9 金</button></div></article><div class="pool-footer"><span>同一種銅錢可用於商店與招募。</span><button class="minor" type="button" id="odds-button">機率說明</button></div><button class="members-btn" type="button" id="members-btn"><span class="mb-title">本池角色</span><span class="mb-faces" id="mb-faces"></span><span class="mb-go">查看 ›</span></button></div></section>
 <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn" href="index.html"><svg aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg aria-hidden="true"><use href="#i-people"/></svg><span>角色</span></a><a class="nav-btn active" aria-current="page" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a></nav>
-<div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="close" type="button" aria-label="關閉">×</button></div><div class="dialog-body" id="dialog-body"></div></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div></main>
+<div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="close" type="button" aria-label="關閉">×</button></div><div class="dialog-body" id="dialog-body"></div></section></div><div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="sheet-bar"><h2 id="sheet-title">本池角色</h2><button class="sheet-x" id="sheet-x" type="button" aria-label="關閉">×</button></div><div class="sheet-body" id="sheet-body"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div></main>
 <script>
-const people={nie:['聶寒','portrait_nie.jpg'],gu:['顧曉陽','portrait_gu.jpg'],wu:['無心','portrait_wuxin.jpg'],luo:['洛軒','portrait_luo.jpg'],feng:['封玄','portrait_fengxuan.png'],li:['厲雨','portrait_liyu.jpg']};
-const factions={'破軍府':['nie'],'純陽劍派':['gu'],'無相寺':['wu'],'藥王居':['luo'],'清虛觀':['feng'],'血羅聖教':['li']};
-const seals={nie:'破',gu:'陽',wu:'相',luo:'藥',feng:'虛',li:'羅'};
 const $=id=>document.getElementById(id);let pool='permanent';let lastFocus=null;
-function selection(){return pool==='permanent'?['nie','gu','wu']:factions[$('faction').value]}
-function render(){const faction=pool==='faction',keys=selection();$('faction-row').hidden=!faction;$('pool-eyebrow').textContent=faction?'門派同道':'江湖群英';$('pool-name').textContent=faction?$('faction').value+'招募':'四方英傑';$('pool-desc').textContent=faction?'只會招募到'+$('faction').value+'角色。':'天下角色皆有機會在此相逢。';$('figures').replaceChildren(...(faction?[keys[0],keys[0],keys[0]]:keys).map(key=>{const img=document.createElement('img'),arch=document.createElement('div');arch.className='figure-arch';img.src='assets/'+people[key][1];img.alt=people[key][0]+'立繪';arch.append(img);return arch}));$('member-list').classList.toggle('single',faction);$('member-list').replaceChildren(...(faction?keys:Object.keys(people)).map(key=>{const figure=document.createElement('figure'),portrait=document.createElement('div'),img=document.createElement('img'),seal=document.createElement('span'),caption=document.createElement('figcaption');figure.className='member frame';portrait.className='member-portrait';seal.className='school-seal';seal.setAttribute('aria-hidden','true');seal.textContent=seals[key];img.src='assets/avatars/'+key+'.png';img.alt='';caption.textContent=people[key][0];portrait.append(img,seal);figure.append(portrait,caption);return figure}));document.querySelectorAll('[data-pool]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pool===pool)))}
-document.querySelectorAll('[data-pool]').forEach(b=>b.addEventListener('click',()=>{pool=b.dataset.pool;render()}));$('faction').addEventListener('change',render);
+
+const ROSTER=[
+ {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',kind:['str','cou',1.5],cd:2,atk:'軍槍訣',ult:'摧鋒裂軍陣',def:'穿陣步',aux:'定心訣',stats:{str:18,con:9,agi:18,cou:18,will:18,wis:7,spr:6,app:13,luk:13}},
+ {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',kind:['str','agi',1.5],cd:3,atk:'初陽劍法',ult:'引光',def:'逐光身法',aux:'納陽訣',stats:{str:20,con:9,agi:16,cou:12,will:11,wis:18,spr:18,app:8,luk:8}},
+ {id:'wu',name:'無心',school:'無相寺',weapon:'棍',kind:['str','will',1.5],cd:3,atk:'伏虎棍法',ult:'杖印山河',def:'渡雲身法',aux:'洗塵明心訣',stats:{str:20,con:16,agi:12,cou:18,will:16,wis:9,spr:8,app:13,luk:8}},
+ {id:'luo',name:'洛軒',school:'藥王居',weapon:'無（其他）',kind:['agi','wis',1],cd:1,atk:'青囊回春針',ult:'青囊定脈息',def:'懸壺身法',aux:'岐黃養正訣',stats:{str:9,con:16,agi:15,cou:8,will:15,wis:20,spr:13,app:12,luk:12}},
+ {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',kind:['str','agi',1.5],cd:3,atk:'正一古書本篇',ult:'枯木迎霜',def:'天一罡步',aux:'正一古書著述',stats:{str:8,con:10,agi:14,cou:18,will:10,wis:20,spr:20,app:12,luk:8}},
+ {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',kind:['agi','cou',1.2],cd:2,atk:'紅羅血刃',ult:'夜影噬心',def:'紅羅夜影步',aux:'蝕骨毒經',stats:{str:13,con:13,agi:19,cou:16,will:16,wis:8,spr:16,app:9,luk:10}}
+];
+const SKILLS={
+ nie:{atk:'射程 1～2 格・三段攻擊，每段 45% 傷害',ult:'扇形範圍・射程 1～2 格，單段 160% 傷害',def:[['Lv1','拆招率 +20%'],['Lv30','前方有友軍時，受到傷害 −8%'],['Lv50','拆招成功時，把攻擊者的行動條推回 10 點']],aux:[['Lv1','氣血 +10%，受傷時怒氣獲得 ×1.2'],['Lv30','開場起始怒氣 20'],['Lv50','任一友軍倒下時，全隊怒氣 +5，自身再 +10']]},
+ gu:{atk:'射程 1 格・兩段攻擊，每段 70% 傷害',ult:'射程 1 格・兩段各 110% 傷害，無視 50% 防禦',def:[['Lv1','行動條速度 +10%'],['Lv30','移動後的第一次攻擊，傷害 +15%'],['Lv50','擊殺目標後，回補行動條 30 點']],aux:[['Lv1','造成傷害時，怒氣 +6'],['Lv30','自身氣血低於 50% 時，上述怒氣加成變 2 倍'],['Lv50','大招命中時，全隊（不含自己）怒氣 +5']]},
+ wu:{atk:'射程 1～2 格・單段 140% 傷害',ult:'射程 1～2 格・單段 200% 傷害',def:[['Lv1','被近戰命中時，反彈 20% 傷害'],['Lv30','反彈時，攻擊者下一次行動傷害 −10%'],['Lv50','自身氣血低於 30% 時，反彈量 ×2']],aux:[['Lv1','防禦 +15%'],['Lv30','最大氣血 +10%'],['Lv50','行動開始時，有 30% 機率移除自身一個負面狀態']]},
+ luo:{atk:'治療友軍・射程 0～2 格，100% 治療量',ult:'治療友軍・射程 0～2 格，220% 治療量',def:null,aux:null},
+ feng:{atk:'射程 1～4 格・單段 130% 傷害',ult:'射程 1～4 格・兩段，140% 與 84% 傷害',def:null,aux:null},
+ li:{atk:'射程 1 格・單段 140% 傷害',ult:'射程 1～3 格・單段 220% 傷害',def:null,aux:null}
+};
+const STAT_NAMES={str:'臂力',con:'根骨',agi:'機敏',cou:'膽識',will:'定性',wis:'悟性',spr:'靈性',app:'容貌',luk:'福緣'};
+// 100 級數值：與戰棋（tactics.html）同一組 4.0 公式；九圍不隨等級成長；不含武學加成與裝備
+function lv100(c){const L=100,s=c.stats,[a,b,m]=c.kind;return {hp:Math.round(60+s.con*6+L*8),atk:Math.round((7+L)*(1+L/100)*m*(1+(s[a]+s[b])/100)),def:Math.round(L*(1+2*s.con/100)*(1+L/100)),spd:s.agi};}
+
+const people={};ROSTER.forEach(c=>people[c.id]=[c.name,'portrait_'+({nie:'nie.jpg',gu:'gu.jpg',wu:'wuxin.jpg',luo:'luo.jpg',feng:'fengxuan.png',li:'liyu.jpg'}[c.id])]);
+const seals={nie:'破',gu:'陽',wu:'相',luo:'藥',feng:'虛',li:'羅'};
+let cur=0,timer=null;const N=ROSTER.length;
+function slotClass(i){let o=((i-cur)%N+N)%N;if(o>N/2)o-=N;return Math.abs(o)<=2?'o'+(o<0?'m':'p')+Math.abs(o):'ohide'}
+function buildStage(){const art=$('stage-art');art.replaceChildren(...ROSTER.map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='fig '+slotClass(i);b.dataset.i=i;b.setAttribute('aria-label',c.name);const img=document.createElement('img');img.src='assets/cutin/'+c.id+'.png';img.alt='';img.draggable=false;b.append(img);b.addEventListener('click',()=>{if(i===cur)openDetail(i);else{cur=i;paint();restart()}});return b}));paint()}
+function paint(){document.querySelectorAll('#stage-art .fig').forEach((b,i)=>{b.className='fig '+slotClass(i)});const c=ROSTER[cur];$('plate-name').textContent=c.name;$('plate-sub').textContent=c.school+'・'+c.weapon}
+function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>{cur=(cur+1)%N;paint()},4200)}
+function render(){buildStage();$('mb-faces').replaceChildren(...ROSTER.map(c=>{const i=document.createElement('img');i.src='assets/avatars/'+c.id+'.png';i.alt='';return i}));restart()}
+$('stage-plate').addEventListener('click',()=>openDetail(cur));
+// ---- 彈窗：本池角色名單／角色詳情（100 級）----
+function openSheet(title){lastFocus=document.activeElement;$('sheet-title').textContent=title;$('sheet').hidden=false;$('sheet-x').focus()}
+function closeSheet(){$('sheet').hidden=true;lastFocus?.focus()}
+$('sheet-x').addEventListener('click',closeSheet);
+function openMembers(){openSheet('本池角色');showList()}
+function showList(){$('sheet-title').textContent='本池角色';const grid=document.createElement('div');grid.className='mem-grid';ROSTER.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='mem-card';b.innerHTML=`<span class="mem-face"><img src="assets/avatars/${c.id}.png" alt=""><i class="school-seal">${seals[c.id]}</i></span><b>${c.name}</b><small>${c.school}</small>`;b.addEventListener('click',()=>showDetail(i));grid.append(b)});const tip=document.createElement('p');tip.className='mem-tip';tip.textContent='點選角色查看 100 級時的數值與武學。';$('sheet-body').replaceChildren(tip,grid)}
+function openDetail(i){openSheet('角色詳情');showDetail(i)}
+function showDetail(i){const c=ROSTER[(i+N)%N],v=lv100(c),T=SKILLS[c.id];i=(i+N)%N;$('sheet-title').textContent=c.name;
+ const tiers=(arr)=>arr?'<ul class="tiers">'+arr.map(([lv,t])=>`<li><b>${lv}</b><span>${t}</span></li>`).join('')+'</ul>':'<p class="tbd">效果設計中</p>';
+ const nine=Object.keys(STAT_NAMES).map(k=>`<li><span>${STAT_NAMES[k]}</span><strong>${c.stats[k]}</strong></li>`).join('');
+ const box=document.createElement('div');box.className='detail';
+ box.innerHTML=`<div class="d-hero"><img src="assets/cutin/${c.id}.png" alt="${c.name}立繪"><button class="d-nav prev" type="button" aria-label="上一位">‹</button><button class="d-nav next" type="button" aria-label="下一位">›</button><div class="d-name"><b>${c.name}</b><small>${c.school}・${c.weapon}</small><em>Lv100</em></div></div>
+ <section class="d-card"><h3>戰鬥數值<small>Lv100・不含武學與裝備加成</small></h3><ul class="d-combat"><li><span>氣血</span><strong>${v.hp}</strong></li><li><span>攻擊</span><strong>${v.atk}</strong></li><li><span>防禦</span><strong>${v.def}</strong></li><li><span>速度</span><strong>${v.spd}</strong></li></ul></section>
+ <section class="d-card"><h3>九圍<small>不隨等級成長</small></h3><ul class="d-nine">${nine}</ul></section>
+ <section class="d-card"><h3>武學<small>Lv100 全部解鎖</small></h3>
+  <div class="d-skill"><div class="ds-head"><i>攻</i><b>${c.atk}</b></div><p>${T.atk}</p></div>
+  <div class="d-skill"><div class="ds-head"><i>絕</i><b>${c.ult}</b><small>冷卻 ${c.cd} 次出手</small></div><p>${T.ult}</p></div>
+  <div class="d-skill"><div class="ds-head"><i>防</i><b>${c.def}</b></div>${tiers(T.def)}</div>
+  <div class="d-skill"><div class="ds-head"><i>輔</i><b>${c.aux}</b></div>${tiers(T.aux)}</div></section>
+ <button class="back-list" type="button">‹ 返回本池角色</button>`;
+ box.querySelector('.prev').addEventListener('click',()=>showDetail(i-1));box.querySelector('.next').addEventListener('click',()=>showDetail(i+1));box.querySelector('.back-list').addEventListener('click',showList);
+ $('sheet-body').replaceChildren(box);$('sheet-body').scrollTop=0}
+$('members-btn').addEventListener('click',openMembers);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
 function openPanel(title,content){lastFocus=document.activeElement;$('dialog-title').textContent=title;$('dialog-body').replaceChildren(content);$('overlay').hidden=false;$('close').focus()}
 function closePanel(){$('overlay').hidden=true;lastFocus?.focus()}$('close').addEventListener('click',closePanel);$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closePanel()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)closePanel()});
-$('odds-button').addEventListener('click',()=>{const box=document.createElement('div');box.innerHTML='<p>機率示意：稀有角色 5%，其他角色 95%。每次招募獨立計算；門派招募只從所選門派名單抽出。</p><p>此為畫面樣品，實際機率與保底規則尚未設定。</p>';openPanel('機率說明',box)});
-document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>{const count=Number(b.dataset.draw),keys=pool==='permanent'?Object.keys(people):selection();const box=document.createElement('div'),grid=document.createElement('div');grid.className='result-grid';for(let i=0;i<count;i++){const key=keys[i%keys.length],person=people[key],row=document.createElement('div');row.className='result';const img=document.createElement('img');img.src='assets/'+person[1];img.alt='';const copy=document.createElement('div'),name=document.createElement('strong'),state=document.createElement('small');name.textContent=person[0];state.textContent=i===0?'已擁有 → 轉為碎片 ×1':'新';copy.append(name,state);row.append(img,copy);grid.append(row)}const rule=document.createElement('p');rule.className='rule';rule.textContent='重複招募的角色會轉為碎片，碎片用於角色突破（等級上限 30 起，每次 +10，最高 100）';box.append(grid,rule);openPanel('招募結果 · '+count+' 位',box)}));render();
+$('odds-button').addEventListener('click',()=>{const box=document.createElement('div');box.innerHTML='<p>機率示意：稀有角色 5%，其他角色 95%。每次招募獨立計算；之後新增的主題招募池會各自標示名單與機率。</p><p>此為畫面樣品，實際機率與保底規則尚未設定。</p>';openPanel('機率說明',box)});
+document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>{const count=Number(b.dataset.draw),keys=Object.keys(people);const box=document.createElement('div'),grid=document.createElement('div');grid.className='result-grid';for(let i=0;i<count;i++){const key=keys[i%keys.length],person=people[key],row=document.createElement('div');row.className='result';const img=document.createElement('img');img.src='assets/'+person[1];img.alt='';const copy=document.createElement('div'),name=document.createElement('strong'),state=document.createElement('small');name.textContent=person[0];state.textContent=i===0?'已擁有 → 轉為碎片 ×1':'新';copy.append(name,state);row.append(img,copy);grid.append(row)}const rule=document.createElement('p');rule.className='rule';rule.textContent='重複招募的角色會轉為碎片，碎片用於角色突破（等級上限 30 起，每次 +10，最高 100）';box.append(grid,rule);openPanel('招募結果 · '+count+' 位',box)}));render();
 </script>
 </body></html>

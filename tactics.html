@@ -52,17 +52,32 @@
 .overlay button{border:1px solid var(--gold);border-bottom-width:3px;border-radius:3px;background:linear-gradient(180deg,#ffffff18,#0000 50%,#0008),var(--t-lac);background-size:auto,160px;color:#efe3c6;box-shadow:inset 0 1px #ffffff2a,0 2px 4px #000b}
 .pause-label{background:#0c1013ee;border:1px solid var(--gold);font-family:"Noto Serif TC","Songti TC",serif}
 .fx.status{background:#0c1013e0;color:#efe3c6;border:1px solid #a58b5588}
+/* U23：結算＝水墨卷軸標題＋朱印；脫離鈕 */
+:root{--i-paper:url("assets/ink/paper_s.jpg");--i-roller:url("assets/ink/roller_s.png");--i-mount:url("assets/ink/mountains_s.jpg")}
+.controls{gap:4px}.controls button{width:52px}
+#leave-btn{color:#e6c9bd}
+#leave-btn:before{border-color:#b0463a}
+.overlay.result{padding:0 0 22px;gap:14px;justify-content:center;align-items:center;text-align:center;background:linear-gradient(#0a0d0fd0,#0a0d0ff2),var(--i-mount) center bottom/cover,#0a0d0f}
+.overlay.result h2{align-self:stretch;margin:0;padding:14px 44px;font-size:24px;letter-spacing:.4em;text-indent:.4em;color:#2a1a0c;font-weight:700;background:var(--i-roller) 10px center/10px 100% no-repeat,var(--i-roller) calc(100% - 10px) center/10px 100% no-repeat,var(--i-paper) center/cover;border-block:1px solid #3a2a18;text-shadow:0 1px #e8d9b455;box-shadow:0 6px 14px #000b}
+.overlay.result .seal{order:2;display:grid;place-items:center;width:92px;height:92px;margin-top:8px;border:4px solid #b43a2c;border-radius:4px;color:#d9503f;font-size:38px;font-weight:700;letter-spacing:0;background:#8f2f2522;box-shadow:inset 0 0 0 2px #0a0d0f,inset 0 0 0 4px #b43a2c88;transform:rotate(-5deg);text-shadow:0 0 2px #000}
+.overlay.result h2{order:1}.overlay.result>p{order:3;margin:6px 16px;color:#d8cdb4;line-height:1.8}.overlay.result>div{order:4}
+.result-btns{display:grid;gap:10px;width:min(240px,80%);margin-top:6px}
+.result-btns button{min-height:44px;font:700 16px "Noto Serif TC","Songti TC",serif;letter-spacing:.2em}
+.result-btns #retry,.result-btns #leave-cancel{background:linear-gradient(180deg,#fffa,#0000 55%,#0002),var(--b-jade);background-size:auto,200px;color:#1a1511;border:1px solid var(--gold);border-bottom-width:3px;box-shadow:inset 0 1px #fff,inset 0 0 0 2px #f3efe3,inset 0 0 0 3px #a58b5588,0 2px 4px #000b}
+.result-btns .danger{background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0008),var(--cinn);border-color:#d29684;color:#f8ecda}
+.leave-dialog{z-index:120}
 </style>
 </head>
 <body>
 <main class="app">
-<header class="hud"><div class="wave">波次 1/1<small>行動 <span id="count">0</span> · <span id="phase">擺位</span></small></div><div class="controls"><button id="auto" aria-label="自動戰鬥" aria-pressed="false"><span>AUTO</span></button><button id="pause" aria-label="暫停" aria-pressed="false"></button><button id="speed" aria-label="切換兩倍速度"><span>×1</span></button></div></header>
+<header class="hud"><div class="wave">波次 1/1<small>行動 <span id="count">0</span> · <span id="phase">擺位</span></small></div><div class="controls"><button id="auto" aria-label="自動戰鬥" aria-pressed="false"><span>AUTO</span></button><button id="pause" aria-label="暫停" aria-pressed="false"></button><button id="speed" aria-label="切換兩倍速度"><span>×1</span></button><button id="leave-btn" aria-label="脫離戰鬥"><span>脫離</span></button></div></header>
 <div class="field-space"><div class="battlefield" id="board"><div class="cells" id="cells"></div><div class="pieces" id="pieces"></div><div class="effects" id="effects" aria-hidden="true"></div></div></div>
 <div class="queue" id="queue" aria-label="出手順序"></div>
 <section class="bottom"><p class="guidance"><span id="hint">點角色，再點格子換位置</span><br><b id="stats">我方六人 · 敵方六人</b></p><div class="bottom-tools"><button id="martial" class="martial-key" hidden aria-pressed="false"><strong id="martial-name">軍槍訣</strong><small id="martial-state">可施放</small></button></div></section>
 <div id="martial-banner" class="martial-banner" hidden>摧鋒裂軍陣</div>
 <div class="pause-label" id="paused" hidden>已暫停</div>
-<section class="overlay result" id="result" hidden role="dialog" aria-modal="true" aria-label="戰鬥結算"><span class="seal" id="outcome"></span><h2>山道一役</h2><p id="summary"></p><div><button id="retry">再戰一次</button></div></section>
+<section class="overlay result" id="result" hidden role="dialog" aria-modal="true" aria-label="戰鬥結算"><span class="seal" id="outcome"></span><h2>山道一役</h2><p id="summary"></p><div class="result-btns"><button id="retry">再戰一次</button><button id="exit-btn">離開戰場</button></div></section>
+<section class="overlay result leave-dialog" id="leave" hidden role="alertdialog" aria-modal="true" aria-label="脫離戰鬥"><span class="seal">脫離</span><h2>脫離戰鬥</h2><p>放棄此役並離開戰場？<br>本次戰鬥不計勝負，進度不會保留。</p><div class="result-btns"><button id="leave-cancel">繼續戰鬥</button><button id="leave-ok" class="danger">確定脫離</button></div></section>
 
 </main>
 <script>
@@ -537,6 +552,13 @@ $('retry').addEventListener('click',()=>resetBattle());
 function tick(now){const dt=previousTime===null?0:Math.min(80,Math.max(0,now-previousTime));previousTime=now;if(!paused){advanceFx(dt*speed);idleTime+=dt*speed;if(job){const running=job;running.elapsed+=dt*speed;const t=Math.min(1,running.elapsed/running.duration);if(running.update)running.update(t);if(t>=1){job=null;running.done();}}else{for(const v of alive(state))setPose(v,idlePose());kickAI();}}window.requestAnimationFrame(tick);}
  window.__tactics={getState:()=>JSON.parse(JSON.stringify({...state,auto,paused,speed,busy,attackMode,rangeVisible,selected})),setSeed:n=>{if(!Number.isFinite(Number(n)))throw new TypeError('種子必須是有限數字');initialSeed=Number(n)>>>0;state.seed=initialSeed;state.rng=initialSeed;return initialSeed;},setMartialLevel:(id,kind,n)=>{const result=setMartialLevel(id,kind,n),u=state.units.find(u=>u.id===id);if(u){const old=u.maxHp;u.maxHp=maxHp(u);u.hp=Math.min(u.maxHp,u.hp+u.maxHp-old);}render();return result;},sim:(n,options)=>simulate(n,options,initialSeed,DEFAULT_PLACEMENT),popDamage,popHeal,popCombo,popStatus,demoFx};
 begin(state);render();kickAI();window.requestAnimationFrame(tick);
+
+// U23：脫離戰鬥（暫停→確認→離開）與結算「離開戰場」
+(function(){const leaveTo=()=>{let back='map.html';try{const r=document.referrer;if(r&&new URL(r).origin===location.origin&&!/tactics\.html/.test(r))back=r;}catch(e){}location.href=back;};
+let pausedByLeave=false;
+$('leave-btn').addEventListener('click',()=>{if(nodes.pause.getAttribute('aria-pressed')!=='true'){nodes.pause.click();pausedByLeave=true;}else pausedByLeave=false;$('leave').hidden=false;});
+$('leave-cancel').addEventListener('click',()=>{$('leave').hidden=true;if(pausedByLeave&&nodes.pause.getAttribute('aria-pressed')==='true')nodes.pause.click();pausedByLeave=false;});
+$('leave-ok').addEventListener('click',leaveTo);$('exit-btn').addEventListener('click',leaveTo);})();
 </script>
 </body></html>
 
