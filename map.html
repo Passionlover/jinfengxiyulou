@@ -305,29 +305,33 @@ body .shell::after{content:none;display:none}
     const VELOCITY_WINDOW = 90;
     // 歷練地點：10 個，等級區間沿用 4.0（西湖1~5…懸棺谷46~50），推薦等級取區間上限；星數／難度／敵人屬性／獎勵為示意
     const places = [
-      { name: '西湖', px: 72, py: 65, stars: 14, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 5, rewards: [180, 6, 1] },
-      { name: '梅林', px: 69, py: 55, stars: 12, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 10, rewards: [320, 12, 2] },
-      { name: '虎丘', px: 94, py: 51, stars: 9, cleared: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 15, rewards: [480, 18, 2] },
-      { name: '黑風嶺', px: 45, py: 32, stars: 3, fresh: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 20, rewards: [680, 24, 3] },
-      { name: '伏牛山', px: 51, py: 41, stars: 0, locked: true },
+      { name: '西湖', px: 82, py: 67, stars: 14, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 5, rewards: [180, 6, 1] },
+      { name: '梅林', px: 84, py: 72, stars: 12, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 10, rewards: [320, 12, 2] },
+      { name: '虎丘', px: 87, py: 44, stars: 9, cleared: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 15, rewards: [480, 18, 2] },
+      { name: '黑風嶺', px: 48, py: 37, stars: 3, fresh: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 20, rewards: [680, 24, 3] },
+      { name: '伏牛山', px: 54, py: 41, stars: 0, locked: true },
       { name: '野豬林', px: 83, py: 19, stars: 0, locked: true },
-      { name: '北邙峯', px: 60, py: 21, stars: 0, locked: true },
+      { name: '北邙峯', px: 58, py: 26, stars: 0, locked: true },
       { name: '賀蘭山', px: 50, py: 16, stars: 0, locked: true },
-      { name: '劍門關', px: 37, py: 54, stars: 0, locked: true },
-      { name: '懸棺谷', px: 82, py: 76, stars: 0, locked: true },
+      { name: '劍門關', px: 22, py: 50, stars: 0, locked: true },
+      { name: '懸棺谷', px: 28, py: 76, stars: 0, locked: true },
     ];
     // 地標（城市／據點）：只顯示名牌，不可點選。type: capital＝京城；far＝極遠據點
     const landmarks = [
       { name: '南京（京城）', px: 79, py: 45, type: 'capital' },
       { name: '杭州', px: 86, py: 62 }, { name: '楓林港', px: 96, py: 61 }, { name: '蘇州', px: 90, py: 47 },
       { name: '洛陽', px: 58, py: 33 }, { name: '開封', px: 72, py: 32 }, { name: '襄陽', px: 55, py: 49 },
-      { name: '長安', px: 36, py: 33 }, { name: '終南山', px: 38, py: 44 }, { name: '成都', px: 20, py: 60 },
+      { name: '長安（破軍府）', px: 36, py: 33 }, { name: '終南山', px: 38, py: 44 }, { name: '成都', px: 20, py: 60 },
       { name: '長沙', px: 59, py: 71 }, { name: '大理', px: 17, py: 82 }, { name: '昆明', px: 33, py: 84 },
-      { name: '平南城', px: 47, py: 87 }, { name: '冥蠱魔教', px: 59, py: 92, type: 'far' },
+      { name: '平南城', px: 47, py: 87 },
+      // 門派據點（jun 12-06 定：無相寺＝嵩山少林、破軍府在長安城內、藥王居在西湖北面山區、血羅聖教在伏牛山脈以西山區；其餘依 4.0）
+      { name: '無相寺', px: 62, py: 36 }, { name: '藥王居', px: 82, py: 57 }, { name: '血羅聖教', px: 45, py: 45 },
+      { name: '邙山派', px: 59, py: 22 }, { name: '清虛觀', px: 15, py: 53 }, { name: '煌火宮', px: 26, py: 25 }, { name: '九黎教', px: 33, py: 79 },
+      { name: '太湖', px: 69, py: 65 },
       { name: '崑崙山', px: 10, py: 34, type: 'far' }, { name: '西域', px: 15, py: 18, type: 'far' }, { name: '北域', px: 82, py: 5, type: 'far' },
     ];
     // 本樓（金風細雨樓，太湖畔）：回到本樓鈕的目標，也是開啟時的置中點
-    const tower = { name: '金風細雨樓', px: 76, py: 55, type: 'capital' };
+    const tower = { name: '金風細雨樓', px: 76, py: 61, type: 'capital' };
     landmarks.push(tower);
     for (const p of [...places, ...landmarks]) { p.x = Math.round(p.px / 100 * WORLD.width); p.y = Math.round(p.py / 100 * WORLD.height); }
 
