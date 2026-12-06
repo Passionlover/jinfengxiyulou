@@ -36,6 +36,8 @@ const TASKS=[
  {id:'souji-2',name:'礦脈開採',type:'蒐集',level:27,kind:'ore',flavor:'深山礦脈富饒，野獸盤據阻擋開採。'}
 ];
 const LEVELS=MobData.pool().map(n=>MobData.MOBS[n].lv),LEVEL_MIN=Math.min(...LEVELS),LEVEL_MAX=Math.max(...LEVELS);
+// 資料版本：舊版（委託尚未正式化）留下的派遣紀錄格式不同，第一次載入新版時一次清掉，避免隊伍卡在「委託中」
+try{if(localStorage.getItem('jfxyl6_commission_ver')!=='2'){[JOB_KEY,TASK_KEY,DONE_KEY].forEach(k=>localStorage.removeItem(k));localStorage.setItem('jfxyl6_commission_ver','2')}}catch(e){}
 function read(key,fb){try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==='object'?v:fb}catch(e){return fb}}
 function write(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
 function taskDef(id){return TASKS.find(t=>t.id===id)}
@@ -62,7 +64,7 @@ function teams(){const base=DEFAULT_TEAMS.map(t=>Object.assign({},t));const save
 function members(i){const t=teams()[i]||{};return Object.keys(t).sort((a,b)=>a-b).map(k=>t[k])}
 function training(){return read(TRAIN_KEY,{})}
 // 到期的委託移到「已完成」，並立刻重抽該任務等級；每次讀取前都先結算
-function settle(){const jobs=read(JOB_KEY,{}),now=Date.now();let changed=false,done=null;Object.keys(jobs).forEach(i=>{const j=jobs[i];if(j.end<=now){if(!done)done=read(DONE_KEY,[]);done.push({taskId:j.taskId,name:j.name,level:j.level,team:Number(i),ids:j.ids,finishedAt:j.end,rewards:j.rewards});delete jobs[i];rerollTask(j.taskId);changed=true}});if(changed){write(JOB_KEY,jobs);write(DONE_KEY,done)}refreshIfDue()}
+function settle(){const jobs=read(JOB_KEY,{}),now=Date.now();let changed=false,done=null;Object.keys(jobs).forEach(i=>{const j=jobs[i];if(!j||typeof j.end!=='number'||!Array.isArray(j.ids)){delete jobs[i];changed=true}});Object.keys(jobs).forEach(i=>{const j=jobs[i];if(j.end<=now){if(!done)done=read(DONE_KEY,[]);done.push({taskId:j.taskId,name:j.name,level:j.level,team:Number(i),ids:j.ids,finishedAt:j.end,rewards:j.rewards});delete jobs[i];rerollTask(j.taskId);changed=true}});if(changed){write(JOB_KEY,jobs);if(done)write(DONE_KEY,done)}refreshIfDue()}
 function all(){settle();return read(JOB_KEY,{})}
 function of(i){return all()[i]||null}
 function busyIds(){const j=all();return Object.keys(j).flatMap(i=>j[i].ids)}
