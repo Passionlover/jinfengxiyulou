@@ -23,6 +23,35 @@
 .fx-sprite{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:600% 100%;mix-blend-mode:screen;transform-origin:center;z-index:2}.skill-stroke{position:absolute;width:20%;height:calc(100% / 7);pointer-events:none;border-radius:45%;background:linear-gradient(90deg,transparent,#b49c7d99,#e2dac6bb,transparent);border-top:3px solid #d5c9ac;transform-origin:center}.skill-stroke.fan{border-radius:50%;border-top-width:5px;background:linear-gradient(transparent,#c6ae8d99,transparent)}
 .martial-banner{position:absolute;top:27%;left:4%;width:92%;z-index:88;text-align:center;padding:14px 4px;border-block:2px solid #b7a381;background:#202820ed;color:#ded6bf;letter-spacing:4px;font:700 27px "Microsoft JhengHei",sans-serif;pointer-events:none}
 @media(max-width:375px){.martial-key{width:110px}.martial-key strong{font-size:17px}.martial-key.ultimate-ready strong{font-size:15px}.martial-banner{font-size:24px}}
+/* U22：戰術頁套用武俠樓閣配色（黑漆／玉白／朱紅小點綴／暗金細線） */
+:root{--b-brick:url("assets/tex/tex_blue_brick_s.jpg");--b-jade:url("assets/tex/tex_white_marble_s.jpg");--t-lac:url("assets/tex/tex_lacquer_black_s.jpg");--gold:#a58b55;--gold-lt:#cdb77f;--cinn:#8f2f25;--ink:#14100c;--paper:#efe3c6;--teal:#8aa596;--red:#8f2f25;--bronze:#a58b55}
+.app:before{background:linear-gradient(#0a0d0fe0,transparent 24%,transparent 60%,#0a0d0ff0)}
+.wave{font-family:"Noto Serif TC","Songti TC",serif;color:#efe3c6;letter-spacing:.08em}
+.controls button{color:#efe3c6}
+.controls button:before{border:1px solid var(--gold);border-bottom-width:3px;border-radius:3px;background:linear-gradient(180deg,#ffffff18,#0000 50%,#0008),var(--t-lac);background-size:auto,160px;box-shadow:inset 0 1px #ffffff2a,inset 0 0 0 2px #0a0705,0 2px 4px #000b}
+.controls button:after{display:none}
+.controls button[aria-pressed=true]:before{background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0008),var(--cinn);border-color:#d29684;box-shadow:inset 0 1px #ffffff33,0 2px 4px #000b}
+.controls button[aria-pressed=true]{color:#f8ecda}
+.portrait{border-width:2px;background:#10140f;box-shadow:0 2px 4px #000a,0 0 0 1px #000}
+.portrait.current{outline:2px solid var(--gold-lt)}
+.nameplate{background:var(--gold);filter:drop-shadow(0 3px 2px #0009)}
+.nameplate strong{background:linear-gradient(180deg,#fffa,#0000 55%,#0002),var(--b-jade);background-size:auto,200px;color:#1a1511;font-family:"Noto Serif TC","Songti TC",serif}
+.matte{border:1px solid var(--gold);border-bottom-width:3px;border-radius:3px;background:linear-gradient(180deg,#ffffff18,#0000 50%,#0008),var(--t-lac);background-size:auto,160px;box-shadow:inset 0 1px #ffffff2a,inset 0 0 0 2px #0a0705,0 2px 4px #000b;color:#efe3c6}
+.range[aria-pressed=true]{background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0008),var(--cinn);border-color:#d29684}
+.martial-key{border:1px solid var(--gold);border-bottom-width:3px;border-radius:3px;background:linear-gradient(180deg,#fffa,#0000 55%,#0002),var(--b-jade);background-size:auto,200px;box-shadow:inset 0 1px #fff,inset 0 0 0 2px #f3efe3,inset 0 0 0 3px #a58b5588,0 2px 4px #000b;color:#1a1511}
+.martial-key.ultimate-ready{border-width:1px 1px 3px;background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0008),var(--cinn);box-shadow:inset 0 1px #ffffff33,inset 0 0 0 2px #0a0705,0 2px 4px #000b;color:#f8ecda;border-color:#d29684}
+.martial-key:disabled{background:linear-gradient(#000a,#000c),var(--b-brick);background-size:auto,180px;color:#9a9a8e;border-color:#5c6468;box-shadow:inset 0 0 0 2px #0008,0 2px 4px #000b}
+.rage{border:1px solid var(--gold);background:#0a0d0f}.rage i{background:var(--cinn)}
+.ultimate{background:var(--gold)}.ultimate:before{background:linear-gradient(180deg,#ffffff14,#0000 50%,#0008),var(--t-lac);box-shadow:none}.ultimate:after{border-color:var(--gold-lt)}
+.guidance b{color:#cdb77f}
+.cell.skill-enemy{box-shadow:inset 0 0 0 3px #b0463a}
+.martial-banner{border-block:2px solid var(--gold);background:linear-gradient(180deg,#ffffff0e,#0000 50%,#0008),#0c1013f0;font-family:"Noto Serif TC","Songti TC",serif;color:#efe3c6}
+.overlay{background:linear-gradient(#0a0d0fe8,#0a0d0ff5),var(--b-brick);background-size:auto,240px}
+.overlay h2,.seal{font-family:"Noto Serif TC","Songti TC",serif;color:#efe3c6}
+.seal{color:#d9503f}
+.overlay button{border:1px solid var(--gold);border-bottom-width:3px;border-radius:3px;background:linear-gradient(180deg,#ffffff18,#0000 50%,#0008),var(--t-lac);background-size:auto,160px;color:#efe3c6;box-shadow:inset 0 1px #ffffff2a,0 2px 4px #000b}
+.pause-label{background:#0c1013ee;border:1px solid var(--gold);font-family:"Noto Serif TC","Songti TC",serif}
+.fx.status{background:#0c1013e0;color:#efe3c6;border:1px solid #a58b5588}
 </style>
 </head>
 <body>
