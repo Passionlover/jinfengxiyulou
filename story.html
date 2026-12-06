@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>故事 · 金風細雨樓</title>
+  <style>
+    :root {
+      --ink: #1c120b; --ink-2: #2a1a10; --wood: #3b2415;
+      --gold: #a78650; --gold-hi: #cbb78a; --gold-deep: #6c5535;
+      --paper: #efe4cb; --red: #b8332a; --muted: #b3a283;
+      --metal: linear-gradient(180deg, #d8c9a4, #bfae84);
+      --metal-dark: linear-gradient(180deg, #6a5336, #4c3a25);
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: #100a06; color: var(--paper); }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; font: 14px var(--sans); }
+    button, a { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; }
+    :is(a, button, .scroller):focus-visible { outline: 2px solid var(--gold-hi); outline-offset: -3px; }
+    svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .shell {
+      position: relative; isolation: isolate; display: flex; flex-direction: column;
+      width: min(390px, 100vw); height: 100dvh; max-height: 844px; overflow: hidden;
+      background: var(--ink); box-shadow: 0 0 0 1px #5b3b1d, 0 18px 60px #000b;
+    }
+    .shell::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; border: 1px solid #cbb78a44; }
+    .topbar {
+      flex: none; position: relative; z-index: 9; padding: 6px 10px 5px;
+      background: linear-gradient(180deg, #2d1a0f, #180d07);
+      border-bottom: 1px solid #7a5e3b; box-shadow: 0 3px 8px #090401a0;
+    }
+    .topline { height: 49px; display: flex; align-items: center; gap: 8px; }
+    .banner { position: relative; min-width: 0; flex: 1; height: 42px; display: grid; place-items: center; filter: drop-shadow(0 4px 3px #080503); }
+    .banner::before { content: ""; position: absolute; inset: 3px 7px 4px; background: linear-gradient(180deg, #633a19, #2b180d 62%, #432514); border: 1px solid var(--gold); box-shadow: inset 0 1px #d8c69799, inset 0 -3px #130b06; clip-path: polygon(0 0, 100% 0, 94% 76%, 84% 100%, 75% 76%, 25% 76%, 16% 100%, 6% 76%); }
+    .banner::after { content: ""; position: absolute; width: 70%; height: 1px; top: 11px; background: linear-gradient(90deg, transparent, #cbb78a99, transparent); }
+    .banner strong { z-index: 1; padding-bottom: 5px; color: var(--gold-hi); font: 700 19px var(--serif); letter-spacing: .18em; text-shadow: 1px 2px #120803, 0 0 8px #cbb78a55; }
+    .round-btn {
+      flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+      border: 1px solid #e4d6b466; border-radius: 50%; background: var(--metal-dark);
+      color: var(--gold-hi); text-shadow: 0 1px #201105;
+      box-shadow: inset 0 1px #e9dfc655, 0 3px 5px #0a0502;
+    }
+    .round-btn svg { filter: drop-shadow(0 1px 1px #2b1507); }
+    .reading-meter { display: flex; align-items: center; gap: 8px; height: 16px; }
+    .reading-meter span { color: var(--gold-hi); font-size: 12px; }
+    .track { height: 4px; overflow: hidden; border-radius: 5px; background: #0e0805; box-shadow: 0 1px #cbb78a40; }
+    .track i { display: block; height: 100%; background: linear-gradient(90deg, #b1792a, #cbb78a 80%, #e4d6b4); box-shadow: 0 0 7px #cbb78a; }
+    .reading-meter .track { flex: 1; }
+    .reading-meter i { width: 100%; transform: scaleX(0); transform-origin: left; }
+
+    .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; animation: reveal .2s ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .list-screen {
+      background: radial-gradient(ellipse at 85% 9%, #c39d6720, transparent 44%),
+        radial-gradient(ellipse at 5% 40%, #a7865013, transparent 55%),
+        repeating-linear-gradient(96deg, #110a061a 0 2px, transparent 3px 12px, #cbb78a08 14px, transparent 19px 30px),
+        linear-gradient(150deg, var(--wood), var(--ink) 62%, var(--ink-2));
+    }
+    .segments {
+      flex: none; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 12px 13px 8px; padding: 3px; min-height: 48px; border: 1px solid var(--gold-deep); border-radius: 6px;
+      background: linear-gradient(#170c06, #382215); box-shadow: inset 0 1px 4px #090402, 0 2px 5px #09040299;
+    }
+    .segments :is(button, a) { min-width: 0; min-height: 40px; display: grid; place-items: center; border: 0; border-radius: 3px; background: transparent; color: #d5b275; font: 700 14px var(--serif); text-decoration: none; letter-spacing: .06em; }
+    .segments button[aria-pressed="true"] { color: #251407; background: linear-gradient(#e8d9b8, #c6ad80); box-shadow: inset 0 0 0 1px #9e7b48, inset 0 1px #fff5d5; }
+    .scroller { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gold-deep) transparent; }
+    .list-scroll { padding: 3px 13px 16px; }
+    .resume-card, .chapter-card {
+      position: relative; min-width: 0; border: 1px solid var(--gold-deep); border-radius: 6px;
+      box-shadow: inset 0 1px #cbb78a55, 0 4px 8px #100602ba;
+    }
+    .resume-card::after, .chapter-card::after { content: ""; position: absolute; inset: 4px; border: 1px solid #cbb78a36; border-radius: 3px; pointer-events: none; }
+    .resume-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 120px; margin-bottom: 11px; padding: 12px; overflow: hidden;
+      background: linear-gradient(90deg, #28130bef, #321b10a0 58%, #21110774),
+        radial-gradient(ellipse at center, transparent 20%, #1b0b06bb 100%),
+        url("assets/scene_mountain.jpg") center 46% / cover;
+    }
+    .resume-card[hidden] { display: none; }
+    .resume-copy { min-width: 0; text-shadow: 0 1px 3px #100602, 0 2px 6px #100602; }
+    .eyebrow { color: var(--gold-hi); font-size: 12px; letter-spacing: .15em; }
+    .resume-copy h1 { margin: 3px 0; color: var(--gold-hi); font: 700 clamp(17px, 5.2vw, 22px) var(--serif); }
+    .resume-copy p { margin: 0 0 7px; font-size: 12px; }
+    .resume-copy .track { width: min(150px, 100%); }
+    .resume-copy .track i { width: 40%; }
+    .continue {
+      position: relative; flex: none; overflow: hidden; min-width: 76px; height: 45px; padding: 0 9px;
+      border: 2px solid #cdb88a; border-radius: 5px; background: var(--metal); color: #251407;
+      font: 900 16px var(--serif); text-shadow: 0 1px #e9dfc6;
+      box-shadow: inset 0 2px #eee5cf99, inset 0 -4px #4d3a2499, 0 4px 6px #100602;
+    }
+    .continue::before { content: ""; position: absolute; inset: 4px; border: 1px solid #e9dfc666; pointer-events: none; }
+    .continue::after { content: ""; position: absolute; top: 0; bottom: 0; width: 18px; left: -24px; transform: skewX(-20deg); background: #e9dfc666; animation: none; opacity: 0; pointer-events: none; }
+    @keyframes sweep { 50%, 100% { left: 115%; } }
+    .chapters { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+    .story-group { margin: 8px 0 0; padding: 0 3px 5px; border-bottom: 1px solid #a7865080; color: #d4bb8e; font: 700 14px var(--serif); letter-spacing: .12em; }
+    .chapter-card {
+      display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(30px, auto);
+      align-items: center; gap: 10px; text-align: left; width: 100%; min-height: 88px; padding: 9px 12px;
+      background: repeating-linear-gradient(0deg, transparent 0 5px, #a7865006 6px, transparent 8px 12px),
+        linear-gradient(110deg, #452b19, #23140c 65%, #322014);
+    }
+    .chapter-card.is-current { border-color: #c9994b; background-color: var(--wood); box-shadow: inset 0 1px #cbb78a80, 0 4px 8px #100602ba; }
+    .portrait {
+      display: block; width: 52px; height: 52px; padding: 2px; border: 1px solid #cbb78ac0;
+      border-radius: 50%; background: var(--metal); box-shadow: 0 2px 5px #0b0603;
+    }
+    .portrait > span { display: block; width: 100%; height: 100%; overflow: hidden; border: 1px solid #29170d; border-radius: 50%; }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transform: scale(var(--crop, 1.14)); transform-origin: var(--origin, 50% 0%); }
+    .portrait img[data-person="hero"] { object-position: 50% 23%; --crop: 1; }
+    .portrait img[data-person="lin"] { --crop: 1.28; --origin: 100% 0%; }
+    .portrait img[data-person="wuxin"], .portrait img[data-person="gu"] { --crop: 1.48; }
+    .portrait img[data-person="ye"] { object-position: 50% 14%; }
+    .chapter-name { display: block; color: var(--paper); font: 700 17px var(--serif); }
+    .chapter-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .tag { border: 1px solid #7a5e3b80; border-radius: 3px; padding: 1px 5px; color: #dec184; }
+    .is-current .tag { border-color: var(--gold-deep); background: #6c481b77; color: var(--gold-hi); }
+    .chapter-mark { display: grid; justify-items: center; gap: 3px; color: var(--gold-hi); font-size: 12px; white-space: nowrap; }
+    .chapter-mark svg { width: 23px; height: 23px; }
+    .unread { color: var(--muted); }
+    .pending {
+      grid-template-columns: 32px minmax(0, 1fr); min-height: 74px;
+      border: 1px dashed #b28a4a; background: #170c0790; box-shadow: none; color: #d2ad69;
+    }
+    .pending::after { display: none; }
+    .pending svg { justify-self: center; }
+    .pending strong, .pending small { display: block; }
+    .pending strong { font-family: var(--serif); }
+    .pending small { margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+    .reader {
+      --text-size: 17px;
+      background: radial-gradient(ellipse at top, #4a2e1b66, transparent 65%),
+        repeating-linear-gradient(99deg, #e5b66d09 0 1px, transparent 2px 12px),
+        linear-gradient(110deg, #302014, var(--ink) 74%);
+    }
+    .reader[data-size="small"] { --text-size: 15px; }
+    .reader[data-size="large"] { --text-size: 19px; }
+    .reader-cover {
+      min-height: 150px; display: grid; align-content: end; justify-items: center; gap: 3px; padding: 16px 10px;
+      background: linear-gradient(180deg, #170c0726, #2a160f55 46%, #2e1d13 100%),
+        url("assets/scene_mountain.jpg") center 47% / cover;
+      color: var(--gold-hi); font: 700 14px var(--serif); letter-spacing: .14em;
+      text-shadow: -1px 0 #241309, 1px 0 #241309, 0 2px #120803, 0 0 9px #1f100a;
+    }
+    .reader-cover h1 { margin: 0; font-size: 32px; line-height: 1.12; }
+    .reader-cover p { margin: 0; }
+    .prose { padding: 12px 18px 22px; font: var(--text-size)/1.85 var(--serif); overflow-wrap: anywhere; }
+    .prose > p:not(.reading-end) { margin: 0 0 14px; text-indent: 2em; }
+    .speech { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 14px; }
+    .speech .portrait { flex: 0 0 40px; width: 40px; height: 40px; margin: 1px 0 0; }
+    .speech-copy { display: grid; min-width: 0; max-width: calc(100% - 49px); }
+    .speech-name { color: var(--gold-hi); font: 700 12px/1.4 var(--sans); margin-bottom: 4px; }
+    .speech p {
+      position: relative; margin: 0; padding: 7px 10px; border: 1px solid #7a5e3b; border-radius: 5px;
+      background: #1b100cce; box-shadow: inset 0 0 0 2px #e4b36520, 0 2px 5px #0d06044f;
+    }
+    .speech p::before { content: ""; position: absolute; width: 7px; height: 7px; top: 10px; left: -5px; transform: rotate(45deg); border-left: 1px solid #7a5e3b; border-bottom: 1px solid #7a5e3b; background: #20130d; }
+    .speech.right { flex-direction: row-reverse; text-align: right; }
+    .speech.right p { text-align: start; }
+    .speech.right p::before { left: auto; right: -5px; transform: rotate(225deg); }
+    .divider, .reading-end {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 14px;
+      color: var(--gold-hi); font: 700 12px var(--serif); letter-spacing: .12em;
+    }
+    .divider::before, .divider::after, .reading-end::before, .reading-end::after { content: ""; width: 27%; height: 1px; background: linear-gradient(90deg, transparent, #a78650ad); }
+    .divider::after, .reading-end::after { transform: scaleX(-1); }
+    .divider svg { width: 14px; height: 14px; }
+
+    .bottom-bar {
+      flex: none; position: relative; z-index: 5; display: grid; align-items: center;
+      padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid #7f6440;
+      background: linear-gradient(180deg, #2d1a0f, #170b06);
+      box-shadow: 0 -4px 12px #09040199, inset 0 1px #cbb78a44;
+    }
+    .bottom-nav { min-height: calc(70px + env(safe-area-inset-bottom, 0px)); grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 4px; }
+    .nav-btn {
+      position: relative; min-height: 46px; display: grid; justify-items: center; align-content: center; gap: 3px;
+      padding: 3px 0; border: 0; background: transparent; color: #c19a58; font-size: 12px;
+    }
+    .nav-btn.active { color: var(--gold-hi); text-shadow: 0 0 8px #b89a6288; }
+    .nav-btn.active::before { content: ""; position: absolute; top: -6px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 7px var(--gold-hi); }
+    .reader-bar {
+      min-height: calc(56px + env(safe-area-inset-bottom, 0px)); grid-template-columns: 1fr auto 1fr;
+      gap: 6px; padding-inline: 10px;
+    }
+    .reader-bar .continue { justify-self: end; height: 40px; min-width: 68px; font-size: 14px; }
+    .reader-bar .continue::after { animation: none; }
+    .reader-bar .at-end { box-shadow: inset 0 2px #eee5cf99, inset 0 -4px #4d3a2499, 0 0 9px #cbb78a83; }
+    .reading-tool {
+      min-width: 40px; min-height: 40px; padding: 0 6px; border: 1px solid var(--gold-deep); border-radius: 4px;
+      background: linear-gradient(#533319, #24140b); color: var(--gold-hi); font-size: 14px;
+      box-shadow: inset 0 1px #cbb78a55, 0 2px 4px #100602;
+    }
+    .reading-tool[aria-disabled="true"] { color: var(--muted); cursor: default; }
+    .previous { justify-self: start; min-width: 68px; }
+    .text-tools { display: flex; gap: 4px; }
+    :is(.round-btn, .nav-btn, .continue, .chapter-card, .segments button, .reading-tool):active {
+      transform: translateY(2px); box-shadow: inset 0 2px 5px #261205, 0 1px 2px #000;
+    }
+    .toast {
+      position: absolute; z-index: 25; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 8px); opacity: 0; pointer-events: none; padding: 7px 13px;
+      width: max-content; max-width: calc(100% - 24px); border: 1px solid var(--gold); border-radius: 4px;
+      background: #221109f5; font-size: 12px; box-shadow: 0 4px 12px #050201; transition: opacity .2s, transform .2s;
+    }
+    .shell.is-reading .toast { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 340px) {
+      .chapter-card { gap: 7px; padding-inline: 8px; }
+      .chapter-name { font-size: 15px; }
+      .resume-card { padding-inline: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    /* U6a: 與門人頁共用墨、紫檀、古銅與絹的框飾語彙。 */
+    :root { --ink:#17110c; --ink-2:#25190f; --wood:#3b2518; --gold:#8b6b46; --gold-hi:#e9dcc0; --gold-deep:#8b6b46; --paper:#e9dcc0; --red:#a63f2c; --celadon:#6e9088; --muted:#b7a58d; --metal:#e9dcc0; --metal-dark:#271a12; --wood-grain:repeating-linear-gradient(96deg,#110a0628 0 2px,transparent 3px 12px,#cbb78a09 14px,transparent 19px 30px); }
+    html { background:var(--ink); }
+    .shell { background:var(--ink); box-shadow:0 0 0 1px var(--gold); }
+    .shell::after { border-color:#e9dcc033; }
+    .topbar,.bottom-bar { background:#24180f; border-color:var(--gold); box-shadow:none; }
+    .banner { filter:none; }
+    .banner::before { background:#3b2518; border-color:var(--gold); box-shadow:inset 0 0 0 3px #17110c,inset 0 0 0 4px #e9dcc044; }
+    .banner::after { display:none; }
+    .banner strong,.nav-btn.active { color:var(--paper); text-shadow:none; }
+    .nav-btn { color:var(--muted); }
+    .nav-btn.active::before { background:var(--red); box-shadow:none; }
+    .round-btn { border-color:var(--gold); background:var(--wood); color:var(--paper); text-shadow:none; box-shadow:inset 0 0 0 3px var(--wood),inset 0 0 0 4px #e9dcc044; }
+    .round-btn svg { filter:none; }
+    .list-screen,.reader { background:radial-gradient(ellipse at 50% -10%,#8b6b4630,transparent 58%),radial-gradient(ellipse at 50% 110%,#a63f2c14,transparent 60%),var(--wood-grain),linear-gradient(160deg,#2c1c12,#17110c 58%,#22170f); }
+    .segments { gap:5px; margin:11px 12px 9px; padding:0; min-height:42px; border:0; border-radius:0; background:none; box-shadow:none; }
+    .segments :is(button,a),.segments button[aria-pressed="true"] { min-height:42px; border:1px solid var(--gold); border-radius:3px; background:var(--wood); color:var(--paper); box-shadow:inset 0 0 0 3px var(--wood),inset 0 0 0 4px #e9dcc044; font:700 14px var(--serif); }
+    .segments button[aria-pressed="true"] { background:var(--paper); color:var(--ink); box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #8b6b4677; }
+    .list-scroll { padding:2px 12px calc(24px + env(safe-area-inset-bottom,0px)); }
+    .frame { position:relative; border:1px solid var(--gold); border-radius:3px; background:linear-gradient(180deg,#4a3020,#2b1c13 55%,#1b130e); box-shadow:inset 0 0 0 3px #291b13,inset 0 0 0 4px #e9dcc050,inset 0 6px 12px #0c080766; }
+    .frame::after,.speech p::after { content:""; position:absolute; inset:2px; pointer-events:none; opacity:.8; background:linear-gradient(var(--gold),var(--gold)) left top/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left top/1px 9px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/1px 9px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/1px 9px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/1px 9px no-repeat; }
+    .resume-card { min-height:150px; align-items:flex-start; margin-bottom:12px; padding:15px; background:linear-gradient(90deg,#17110cf0 0%,#17110caa 57%,#17110c55),radial-gradient(ellipse at center,transparent 25%,#17110cbb 100%),url("assets/scene_mountain.jpg") center 46%/cover; }
+    .resume-copy { display:flex; flex-direction:column; align-items:flex-start; min-height:118px; width:100%; text-shadow:none; }
+    .eyebrow { color:var(--paper); font:700 11px var(--serif); letter-spacing:.18em; }
+    .resume-copy h1 { max-width:100%; margin:5px 0 3px; color:var(--paper); font:700 clamp(19px,5.5vw,24px) var(--serif); line-height:1.25; }
+    .resume-copy p { margin:0; color:var(--paper); font:12px var(--serif); font-variant-numeric:tabular-nums; }
+    .track { height:7px; border:1px solid var(--gold); border-radius:2px; background:#17110c; box-shadow:none; }
+    .track i { height:100%; background:var(--celadon); box-shadow:none; }
+    .resume-copy .track { width:min(52%,160px); margin-top:auto; }
+    .continue { min-width:78px; height:39px; border:1px solid var(--gold); border-radius:2px; background:var(--paper); color:var(--ink); text-shadow:none; box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #8b6b4677; font:700 15px var(--serif); }
+    .continue::before,.continue::after { display:none; }
+    .resume-card .continue { position:absolute; right:14px; bottom:14px; display:grid; place-items:center; }
+    .chapters { gap:9px; }
+    .chapter-card { grid-template-columns:56px minmax(0,1fr) 35px; gap:10px; min-height:86px; padding:11px 12px; background:linear-gradient(180deg,#4a3020,#2b1c13 55%,#1b130e); }
+    .chapter-card.is-current { border-color:var(--gold); background:linear-gradient(180deg,#4a3020,#2b1c13 55%,#1b130e); box-shadow:inset 3px 0 var(--red),inset 0 0 0 3px #291b13,inset 0 0 0 4px #e9dcc050,inset 0 6px 12px #0c080766; }
+    .portrait { width:56px; height:56px; padding:3px; border:1px solid var(--gold); border-radius:3px; background:#25190f; box-shadow:inset 0 0 0 2px #25190f,inset 0 0 0 3px #e9dcc066; overflow:hidden; }
+    .portrait > span { width:100%; height:100%; border:0; border-radius:1px; overflow:hidden; }
+    .portrait img,.portrait img[data-person] { display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; transform:none; }
+    .chapter-name { font:700 16px/1.3 var(--serif); overflow-wrap:anywhere; }
+    .chapter-meta { gap:5px; margin-top:5px; font-variant-numeric:tabular-nums; }
+    .tag { padding:1px 5px; border:1px solid var(--celadon); border-radius:2px; background:#17110c88; color:#b8cfc8; font:700 10px/1.5 var(--serif); white-space:nowrap; }
+    .is-current .tag { border-color:var(--red); background:var(--red); color:var(--paper); }
+    .chapter-card[data-state="unread"] .tag { border-color:var(--gold); background:transparent; color:var(--muted); }
+    .chapter-mark { color:var(--celadon); font-variant-numeric:tabular-nums; }
+    .chapter-card.is-current .chapter-mark { color:var(--red); }
+    .chapter-mark.unread { color:var(--gold); opacity:.7; }
+    .chapter-mark svg { width:22px; height:22px; }
+    .story-group { position:relative; display:flex; align-items:center; gap:9px; margin:9px 0 0; padding:4px 2px 7px; border:0; color:var(--paper); font:700 14px var(--serif); }
+    .story-group::before { content:""; flex:none; width:7px; height:7px; margin-left:3px; background:var(--gold); transform:rotate(45deg); }
+    .story-group::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--gold),transparent); }
+    .chapter-card.pending { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:84px; margin-bottom:10px; padding:12px; border:1px dashed var(--gold); background:#25190faa; box-shadow:inset 0 0 0 3px #291b13,inset 0 0 0 4px #e9dcc033; color:var(--muted); text-align:center; }
+    .pending::after { display:block; }
+    .pending svg { display:none; }
+    .pending strong { color:var(--muted); font:700 14px var(--serif); }
+    .pending small { margin-top:3px; color:var(--muted); }
+    .reading-meter span { color:var(--paper); font-variant-numeric:tabular-nums; }
+    .reader-cover { color:var(--paper); text-shadow:none; background:linear-gradient(180deg,#17110c33,#17110cdd),url("assets/scene_mountain.jpg") center 47%/cover; border-bottom:1px solid var(--gold); }
+    .reader-cover h1 { font-family:var(--serif); }
+    .speech .portrait { flex:0 0 40px; width:40px; height:40px; }
+    .speech-name { justify-self:start; width:max-content; margin-bottom:5px; padding:2px 7px; border:1px solid var(--red); border-radius:2px; background:var(--red); color:var(--paper); font:700 12px/1.4 var(--serif); }
+    .speech.right .speech-name { justify-self:end; }
+    .speech p { border:1px solid var(--gold); border-radius:3px; background:linear-gradient(180deg,#4a3020,#2b1c13 55%,#1b130e); box-shadow:inset 0 0 0 3px #291b13,inset 0 0 0 4px #e9dcc050,inset 0 6px 12px #0c080766; }
+    .speech p::before { border-color:var(--gold); background:#2b1c13; }
+    .reading-tool { border:1px solid var(--gold); border-radius:3px; background:var(--wood); color:var(--paper); box-shadow:inset 0 0 0 3px var(--wood),inset 0 0 0 4px #e9dcc044; }
+    .reader-bar .at-end { box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #8b6b4677; }
+    .toast { border-color:var(--gold); background:#17110cf5; box-shadow:none; }
+    :is(a,button,.scroller):focus-visible { outline:2px solid var(--paper); outline-offset:2px; }
+    :is(.round-btn,.continue,.chapter-card,.segments button,.reading-tool):active { transform:scale(.97); }
+    .nav-btn:active { transform:scale(.97); }
+    @media (max-width:370px) { .segments { gap:4px; }.segments :is(button,a) { font-size:13px; }.chapter-card { gap:8px; padding:9px; }.chapter-name { font-size:15px; }.chapter-meta { font-size:11px; }.resume-copy h1 { font-size:19px; } }
+    @media (prefers-reduced-motion:reduce) { :is(.round-btn,.continue,.chapter-card,.segments button,.reading-tool,.nav-btn):active { transform:none; } }
+    /* U6a 驗收修正（Claude Code 12-05）：章節插圖對準臉部 */
+    .chapter-card .portrait img { object-position:50% 10%; transform:scale(1.9); transform-origin:50% 14%; }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h13"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15.2a2 2 0 0 0 .4 2.2l.1.1-1.5 1.5-.1-.1a2 2 0 0 0-2.2-.4l-.1.1a2 2 0 0 0-1.2 1.8v.2h-2.1v-.2a2 2 0 0 0-1.2-1.8 2 2 0 0 0-2.2.4l-.1.1-1.5-1.5.1-.1a2 2 0 0 0 .4-2.2 2 2 0 0 0-1.8-1.2h-.2v-2.1h.2a2 2 0 0 0 1.8-1.2 2 2 0 0 0-.4-2.2l-.1-.1L8.7 7l.1.1a2 2 0 0 0 2.2.4 2 2 0 0 0 1.2-1.8V5h2.1v.2a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2.2-.4l.1-.1 1.5 1.5-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2v2.1h-.2a2 2 0 0 0-1.6 1.6Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H4zM9 20v-5h6v5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C9.2 4.5 6.5 4.5 3.5 5v13c3-.5 5.7-.5 8.5 1.5 2.8-2 5.5-2 8.5-1.5V5c-3-.5-5.7-.5-8.5 1.5v13M6.4 9c1.2 0 2.4.3 3.4.8m-3.4 2.6c1.2 0 2.4.3 3.4.8m4.4-3.4c1-.5 2.2-.8 3.4-.8m-3.4 4.2c1-.5 2.2-.8 3.4-.8"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.3-5 5.5-5s5 2 5.5 5M15 6.5a2.5 2.5 0 0 1 0 5M16 14c2.5.3 4 2 4.5 4"/></symbol>
+    <symbol id="i-wine" viewBox="0 0 24 24"><path d="M7 4h10l-1 6a4 4 0 0 1-8 0zM12 14v6M8 20h8"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m5 19 2-4L17 5l2 2L9 17zM4 20h4M14 8l2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.3 2.3 4.9-4.9"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 16l-5.5 4zM9.5 8h5"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="m12 13 7.2-8.2 2 2L13 14m-3-2 4 4M3 21l2-4 5-5 3.5 3.5-5 5L3 21Zm6 0h11"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="m12 4 8 8-8 8-8-8z"/></symbol>
+  </svg>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="topline">
+        <a class="round-btn" id="back" href="story.html" aria-label="返回故事列表" style="visibility:hidden"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+        <div class="banner"><strong id="screen-title">故事</strong></div>
+        <button class="round-btn" type="button" aria-label="設定" data-toast="設定尚未開放" style="visibility:hidden" aria-hidden="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+      <div class="reading-meter" id="reading-meter" hidden>
+        <div class="track" id="scroll-progress" role="progressbar" aria-label="本節閱讀進度" aria-valuenow="0"><i></i></div><span>2／5</span>
+      </div>
+    </header>
+
+    <section class="screen list-screen" id="story-list" aria-label="故事列表">
+      <div class="segments" id="segments" data-track="main" role="group" aria-label="故事類別">
+        <button type="button" data-track="main" aria-pressed="true" aria-controls="chapters">主線</button>
+        <button type="button" data-track="side" aria-pressed="false" aria-controls="chapters">支線</button>
+        <a href="map.html">歷練</a>
+        <a href="commission.html">委託</a>
+      </div>
+      <div class="scroller list-scroll" id="list-scroll" tabindex="0" aria-label="故事卷軸">
+        <section class="resume-card frame">
+          <div class="resume-copy">
+            <div class="eyebrow">續讀</div>
+            <h1>第三章 · 山樓夜雨</h1>
+            <p>第 2 節／共 5 節</p>
+            <div class="track" role="progressbar" aria-label="章節進度" aria-valuenow="40"><i></i></div>
+          </div>
+          <a class="continue" href="#read" id="resume-link">續讀</a>
+        </section>
+        <ul class="chapters" id="chapters"></ul>
+      </div>
+    </section>
+
+    <section class="screen reader" id="reader" aria-label="閱讀畫面" hidden>
+      <div class="scroller" id="reading-scroll" tabindex="0" aria-label="本節正文">
+        <div id="reading-content">
+          <header class="reader-cover">
+            <span>第三章</span>
+            <h1>山樓夜雨</h1>
+            <p>第 2 節　燈下</p>
+          </header>
+          <article class="prose" id="prose">
+            <p class="reading-end" id="reading-end">本節完</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <nav class="bottom-bar bottom-nav" id="bottom-nav" aria-label="主要分頁">
+      <a class="nav-btn active" aria-current="page" href="story.html"><svg aria-hidden="true"><use href="#i-book"/></svg><span>故事</span></a>
+      <a class="nav-btn" href="roster.html"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人</span></a>
+      <a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a>
+      <a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a>
+      <a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a>
+    </nav>
+    <nav class="bottom-bar reader-bar" id="reader-bar" aria-label="閱讀工具" hidden>
+      <button class="reading-tool previous" type="button" data-toast="樣品：載入第 1 節">上一節</button>
+      <div class="text-tools" role="group" aria-label="調整正文字級">
+        <button class="reading-tool" type="button" id="smaller" aria-label="縮小正文字級">A−</button>
+        <button class="reading-tool" type="button" id="larger" aria-label="放大正文字級">A+</button>
+      </div>
+      <button class="continue" type="button" id="next-section" data-toast="樣品：載入第 3 節">下一節</button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-atomic="true"></div>
+  </main>
+
+  <template id="chapter-template">
+    <li>
+      <button class="chapter-card frame" type="button">
+        <span class="portrait"><span><img alt="" width="52" height="52"></span></span>
+        <span><strong class="chapter-name"></strong><span class="chapter-meta"><span class="chapter-count"></span><span class="tag"></span></span></span>
+        <span class="chapter-mark"><svg aria-hidden="true"><use/></svg><span class="chapter-position" hidden></span></span>
+      </button>
+    </li>
+  </template>
+  <template id="pending-template">
+    <li class="chapter-card pending frame">
+      <svg aria-hidden="true"><use href="#i-brush"/></svg>
+      <span><strong>後續章節撰寫中</strong><small>故事會依作者的節奏更新，不依遊戲進度</small></span>
+    </li>
+  </template>
+  <template id="speech-template">
+    <div class="speech">
+      <span class="portrait"><span><img alt="" width="40" height="40"></span></span>
+      <div class="speech-copy"><div class="speech-name"></div><p></p></div>
+    </div>
+  </template>
+  <template id="divider-template">
+    <div class="divider" role="separator"><svg aria-hidden="true"><use href="#i-diamond"/></svg></div>
+  </template>
+
+  <script>
+    const chapters = {
+      main: [
+        { name: '序章 · 山樓初開', count: 3, state: 'done', person: 'hero' },
+        { name: '第一章 · 舊友來訪', count: 4, state: 'done', person: 'chu' },
+        { name: '第二章 · 酒館風聲', count: 5, state: 'done', person: 'miao' },
+        { name: '第三章 · 山樓夜雨', count: 5, state: 'current', person: 'lin', section: 2, hasSample: true },
+        { name: '第四章 · 故人歸隊', count: 4, state: 'unread', person: 'ye' }
+      ],
+      side: [
+        { name: '顧曉陽 · 初陽', count: 3, state: 'done', person: 'gu', group: '人物故事' },
+        { name: '洛軒 · 青囊', count: 4, state: 'current', person: 'luo', section: 1, group: '人物故事' },
+        { name: '厲雨 · 紅羅', count: 3, state: 'unread', person: 'liyu', group: '人物故事' },
+        { name: '雨夜客棧（示意）', count: 2, state: 'unread', person: 'hero', group: '江湖故事' }
+      ]
+    };
+    const statusLabels = {
+      done: { text: '已讀', icon: '#i-check' },
+      current: { text: '閱讀中', icon: '#i-bookmark' },
+      unread: { text: '未讀', icon: '#i-circle' }
+    };
+    const samplePassage = [
+      { text: '夜雨初歇，山樓的燈火卻未熄。簷下積水一滴一滴落在青石上，像是有人在數著更漏。' },
+      { text: '樓中人影不多，案前一盞孤燈，映著攤開的舊卷。' },
+      { person: 'chu', name: '楚流雲', text: '這麼晚了，你還不歇著？' },
+      { person: 'hero', name: '樓主', right: true, text: '睡不著。有些事，總得想明白。' },
+      { text: '窗外風過竹梢，沙沙作響。他沒有回頭，只是將卷軸輕輕合上。' },
+      { person: 'lin', name: '林靜詩', text: '外頭的消息，我都打聽過了。' },
+      { person: 'hero', name: '樓主', right: true, text: '說吧。' },
+      { sceneBreak: true },
+      { text: '三更鼓響，雨又下了起來。' }
+    ];
+
+    const chapterList = document.querySelector('#chapters');
+    const segments = document.querySelector('#segments');
+    const tracks = [...segments.querySelectorAll('button')];
+    const list = document.querySelector('#story-list');
+    const listScroll = document.querySelector('#list-scroll');
+    const reader = document.querySelector('#reader');
+    const readingScroll = document.querySelector('#reading-scroll');
+    const readingContent = document.querySelector('#reading-content');
+    const readingEnd = document.querySelector('#reading-end');
+    const progress = document.querySelector('#scroll-progress');
+    const nextSection = document.querySelector('#next-section');
+    const smaller = document.querySelector('#smaller');
+    const larger = document.querySelector('#larger');
+    const back = document.querySelector('#back');
+    const resume = document.querySelector('#resume-link');
+    const screenTitle = document.querySelector('#screen-title');
+    const shell = document.querySelector('.shell');
+    const readingMeter = document.querySelector('#reading-meter');
+    const bottomNav = document.querySelector('#bottom-nav');
+    const readerBar = document.querySelector('#reader-bar');
+    const toast = document.querySelector('#toast');
+    const sizes = ['small', 'medium', 'large'];
+    let sizeIndex = 1;
+    let isReading = false;
+    let readingBuilt = false;
+    let opener = resume;
+    let toastTimer;
+
+    function cloneTemplate(id) {
+      return document.getElementById(id).content.firstElementChild.cloneNode(true);
+    }
+
+    function setPortrait(container, person) {
+      const image = container.querySelector('img');
+      image.dataset.person = person;
+      image.src = 'assets/portrait_' + person + '.jpg';
+    }
+
+    function showChapters(track) {
+      segments.dataset.track = track;
+      tracks.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.track === track)));
+      document.querySelector('.resume-card').hidden = track !== 'main';
+
+      let previousGroup = '';
+      const cards = chapters[track].flatMap(chapter => {
+        const card = cloneTemplate('chapter-template');
+        const button = card.querySelector('button');
+        const status = statusLabels[chapter.state];
+        button.dataset.state = chapter.state;
+        setPortrait(card, chapter.person);
+        card.querySelector('.chapter-name').textContent = chapter.name;
+        card.querySelector('.chapter-count').textContent = '共 ' + chapter.count + ' 節';
+        card.querySelector('.tag').textContent = status.text;
+        card.querySelector('use').setAttribute('href', status.icon);
+        card.querySelector('.chapter-mark').classList.toggle('unread', chapter.state === 'unread');
+        button.classList.toggle('is-current', chapter.state === 'current');
+        if (chapter.section) {
+          const position = card.querySelector('.chapter-position');
+          position.hidden = false;
+          position.textContent = chapter.section + '／' + chapter.count;
+        }
+        if (chapter.hasSample) {
+          button.addEventListener('click', () => {
+            opener = button;
+            location.hash = 'read';
+          });
+        } else {
+          button.dataset.toast = '樣品：此章尚無示意正文';
+        }
+        const items = [];
+        if (chapter.group && chapter.group !== previousGroup) {
+          const heading = document.createElement('li');
+          heading.className = 'story-group';
+          heading.textContent = chapter.group;
+          items.push(heading);
+          previousGroup = chapter.group;
+        }
+        items.push(card);
+        return items;
+      });
+      chapterList.replaceChildren(...cards, cloneTemplate('pending-template'));
+      listScroll.scrollTop = 0;
+    }
+
+    function buildReading() {
+      const body = document.createDocumentFragment();
+      for (let block = 0; block < 5; block++) {
+        for (const entry of samplePassage) {
+          if (entry.sceneBreak) {
+            body.append(cloneTemplate('divider-template'));
+          } else if (entry.person) {
+            const speech = cloneTemplate('speech-template');
+            setPortrait(speech, entry.person);
+            speech.classList.toggle('right', Boolean(entry.right));
+            speech.querySelector('.speech-name').textContent = entry.name;
+            speech.querySelector('p').textContent = entry.text;
+            body.append(speech);
+          } else {
+            const paragraph = document.createElement('p');
+            paragraph.textContent = entry.text;
+            body.append(paragraph);
+          }
+        }
+      }
+      readingEnd.before(body);
+      readingBuilt = true;
+    }
+
+    function updateProgress() {
+      if (!isReading) return;
+      const range = readingScroll.scrollHeight - readingScroll.clientHeight;
+      const fraction = range > 0 ? Math.max(0, Math.min(1, readingScroll.scrollTop / range)) : 1;
+      progress.querySelector('i').style.transform = 'scaleX(' + fraction + ')';
+      progress.setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
+      nextSection.classList.toggle('at-end', readingScroll.scrollTop >= range - 1);
+    }
+
+    function renderScreen(restoreFocus = false) {
+      const read = location.hash === '#read';
+      if (read && !readingBuilt) buildReading();
+      const switched = isReading !== read;
+      isReading = read;
+      shell.classList.toggle('is-reading', read);
+      list.hidden = read;
+      reader.hidden = !read;
+      readingMeter.hidden = !read;
+      bottomNav.hidden = read;
+      readerBar.hidden = !read;
+      screenTitle.textContent = read ? '第三章 · 山樓夜雨' : '故事';
+      back.setAttribute('href', read ? '#main' : 'story.html');back.style.visibility = read ? 'visible' : 'hidden';
+      back.setAttribute('aria-label', '返回故事列表');
+      if (switched && read) {
+        readingScroll.scrollTop = 0;
+        if (restoreFocus) readingScroll.focus({ preventScroll: true });
+      } else if (switched && restoreFocus) {
+        opener.focus({ preventScroll: true });
+      }
+      updateProgress();
+    }
+
+    function setTextSize(index) {
+      sizeIndex = Math.min(sizes.length - 1, Math.max(0, index));
+      reader.dataset.size = sizes[sizeIndex];
+      smaller.setAttribute('aria-disabled', String(sizeIndex === 0));
+      larger.setAttribute('aria-disabled', String(sizeIndex === sizes.length - 1));
+      updateProgress();
+    }
+
+    tracks.forEach(button => button.addEventListener('click', () => {
+      if (segments.dataset.track !== button.dataset.track) { showChapters(button.dataset.track); history.replaceState(null, '', '#' + button.dataset.track); }
+    }));
+    resume.addEventListener('click', () => { opener = resume; });
+    window.addEventListener('hashchange', () => { if (location.hash === '#main' || location.hash === '#side') showChapters(location.hash.slice(1)); renderScreen(true); });
+    readingScroll.addEventListener('scroll', updateProgress, { passive: true });
+    const readingResize = new ResizeObserver(updateProgress);
+    readingResize.observe(readingScroll);
+    readingResize.observe(readingContent);
+    smaller.addEventListener('click', () => setTextSize(sizeIndex - 1));
+    larger.addEventListener('click', () => setTextSize(sizeIndex + 1));
+    shell.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-toast]');
+      if (!trigger) return;
+      toast.textContent = trigger.dataset.toast;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+        toast.textContent = '';
+      }, 2000);
+    });
+
+    showChapters(location.hash === '#side' ? 'side' : 'main');
+    setTextSize(1);
+    renderScreen();
+  </script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>金風細雨樓｜歷練大地圖</title>
+  <style>
+    :root {
+      --ink: #1c120b; --ink-2: #2a1a10; --wood: #3b2415;
+      --gold: #a78650; --gold-hi: #cbb78a; --gold-deep: #6c5535;
+      --paper: #efe4cb; --red: #b8332a; --muted: #b3a283;
+      --metal: linear-gradient(180deg, #d8c9a4, #bfae84);
+      --metal-dark: linear-gradient(180deg, #6a5336, #4c3a25);
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #100a06; color: var(--paper); }
+    body { display: grid; place-items: center; font-family: var(--sans); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .shell { position: relative; width: min(390px, 100vw); height: 100dvh; max-height: 844px; overflow: hidden; overflow: clip; background: var(--ink); box-shadow: 0 0 0 1px #5b3b1d, 0 18px 60px #000b; isolation: isolate; }
+    .shell::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid #cbb78a44; z-index: 20; }
+    .topbar { position: relative; z-index: 9; height: 92px; padding: 8px 10px 0; background: linear-gradient(180deg, #24150c 0%, #1b100a 80%, transparent); }
+    .topline { height: 53px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .banner { position: relative; min-width: 0; flex: 1; height: 42px; display: grid; place-items: center; filter: drop-shadow(0 4px 3px #080503); }
+    .banner::before { content: ""; position: absolute; inset: 3px 7px 4px; background: linear-gradient(180deg, #633a19, #2b180d 62%, #432514); border: 1px solid var(--gold); box-shadow: inset 0 1px #d8c69799, inset 0 -3px #130b06; clip-path: polygon(0 0,100% 0,94% 76%,84% 100%,75% 76%,25% 76%,16% 100%,6% 76%); }
+    .banner::after { content: ""; position: absolute; width: 70%; height: 1px; top: 11px; background: linear-gradient(90deg, transparent, #cbb78a99, transparent); }
+    .banner strong { z-index: 1; padding-bottom: 5px; font-family: var(--serif); font-size: 19px; letter-spacing: .18em; text-shadow: 1px 2px #120803, 0 0 8px #cbb78a55; white-space: nowrap; }
+    .round-btn { position: relative; width: 40px; height: 40px; padding: 9px; border: 1px solid #e4d6b466; border-radius: 50%; background: var(--metal-dark); box-shadow: inset 0 1px #e9dfc655, 0 3px 5px #0a0502; }
+    .round-btn:active, .nav-btn:active, .continue:active, .plaque:active { transform: translateY(2px); box-shadow: inset 0 2px 5px #261205, 0 1px 2px #000; }
+    svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .resources { display: flex; gap: 8px; margin: 2px 32px 0 56px; }
+    .resource { min-width: 0; flex: 1; display: flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid #7f6440; border-radius: 99px; background: #211309d9; box-shadow: inset 0 1px #cbb78a40; color: var(--paper); font-size: 12px; white-space: nowrap; }
+    .resource svg { width: 16px; height: 16px; color: var(--gold-hi); }
+    .resource b { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .continue { position: relative; overflow: hidden; width: 86px; height: 45px; border: 2px solid #cdb88a; border-radius: 5px; background: var(--metal); color: #251407; font-family: var(--serif); font-size: 17px; font-weight: 900; text-shadow: 0 1px #e9dfc6; box-shadow: inset 0 2px #eee5cf99, inset 0 -4px #4d3a2499, 0 4px 6px #100602; } .continue::before { content:""; position:absolute; inset: 5px; border:1px solid #e9dfc666; } .continue::after { content:""; position:absolute; top:0; bottom:0; width:18px; left:-24px; transform:skewX(-20deg); background:#e9dfc666; animation: none; opacity: 0; } @keyframes sweep { 50%,100% { left:115%; } }
+    .bottom-nav { position: absolute; z-index: 15; left: 0; right: 0; bottom: 0; height: 56px; display: grid; grid-template-columns: repeat(5,1fr); padding: 4px 5px max(4px, env(safe-area-inset-bottom)); border-top: 1px solid #7f6440; background: linear-gradient(180deg, #2d1a0f, #170b06); box-shadow: 0 -4px 12px #09040199, inset 0 1px #cbb78a44; }
+    .nav-btn { position: relative; display: grid; place-items: center; gap: 1px; padding: 3px 0; border: 0; background: transparent; color: #9a753a; font-size: 11px; transition: transform .1s, color .2s; } .nav-btn svg { width: 22px; height: 22px; } .nav-btn.active { color: var(--gold-hi); text-shadow: 0 0 8px #b89a6288; } .nav-btn.active::before { content:""; position:absolute; top:-5px; width: 5px; height:5px; border-radius:50%; background:var(--gold-hi); box-shadow: 0 0 7px var(--gold-hi); }
+    .toast { position:absolute; z-index:30; left:50%; bottom:67px; transform:translate(-50%, 14px); opacity:0; pointer-events:none; padding:7px 13px; border:1px solid var(--gold); border-radius:4px; background:#221109ee; color:var(--paper); font-size:12px; box-shadow:0 4px 12px #050201; transition:opacity .2s, transform .2s; white-space:nowrap; } .toast.show { opacity:1; transform:translate(-50%,0); }
+
+    body { min-height: 100dvh; }
+    .shell { --top-height: 124px; --nav-height: 56px; --panel-height: 164px; }
+    .topbar { height: var(--top-height); }
+    .segments { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2px; min-height: 48px; margin: 2px 0 0; padding: 3px; border: 1px solid #80643f; border-radius: 5px; background: linear-gradient(#170c06, #382215); box-shadow: inset 0 1px 4px #090402; }
+    .segments a { display: grid; place-items: center; min-width: 0; min-height: 40px; border-radius: 3px; color: #d5b275; font: 700 14px var(--serif); text-decoration: none; }
+    .segments a.active { color: #251407; background: linear-gradient(#e8d9b8, #c6ad80); box-shadow: inset 0 0 0 1px #9e7b48, inset 0 1px #fff5d5; }
+    .topline .round-btn { flex: 0 0 auto; }
+    .banner strong { letter-spacing: .36em; text-indent: .36em; }
+    .resources { justify-content: center; margin: 2px 0 0; }
+    .resource { flex: 0 0 auto; padding-inline: 11px; }
+    .bottom-nav { height: var(--nav-height); padding-bottom: clamp(4px, env(safe-area-inset-bottom), 11px); }
+    .nav-btn { min-height: 40px; font-size: 12px; color: var(--muted); }
+    :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+    .nav-btn:focus-visible { outline-offset: -2px; }
+
+    .map-viewport {
+      position: absolute; inset: var(--top-height) 0 var(--nav-height); overflow: clip;
+      touch-action: none; cursor: grab; user-select: none; background: #312318;
+    }
+    .map-viewport:focus-visible { outline-offset: -3px; }
+    .map-viewport.dragging, .map-viewport.dragging .location { cursor: grabbing; }
+    .world { position: absolute; top: 0; left: 0; will-change: transform; }
+    .landscapes, .landscapes::after, .map-shade, .mist { position: absolute; inset: 0; pointer-events: none; }
+    .landscapes { display: block; }
+    .landscapes img { display: block; width: 100%; height: 100%; }
+    .landmark {
+      position: absolute; z-index: 0; transform: translate(-50%, -50%); pointer-events: none; white-space: nowrap;
+      padding: 1px 7px 2px; border: 1px solid #6c5535; border-radius: 3px; background: #241409d9; color: #efe4cb;
+      font: 700 12px/1.35 var(--serif); letter-spacing: .12em; text-shadow: 0 1px #120803;
+      box-shadow: inset 0 1px #cbb78a38, 0 2px 4px #100802aa;
+    }
+    .landmark.capital { padding: 2px 10px 3px; border-color: var(--gold-hi); color: #fff0bd; font-size: 14px; background: linear-gradient(#5a3519e8, #2a170be8); box-shadow: inset 0 1px #ffe299aa, 0 0 10px #c9ae7866, 0 2px 5px #100802cc; }
+    .landmark.far { opacity: .85; font-size: 12px; font-style: normal; border-style: dashed; }
+    .landscapes::after {
+      content: "";
+      background: radial-gradient(ellipse at 50% 49%, transparent 44%, #2a140b99 100%), #ad6e2c20;
+    }
+    .seam {
+      position: absolute; inset: 0 auto 0 50%; width: 160px; transform: translateX(-50%); pointer-events: none;
+      background: linear-gradient(90deg, transparent, #b7a08492 25%, #d6c4a5 49%, #c3ae90 52%, #b7a08492 75%, transparent);
+    }
+    .map-grid {
+      position: absolute; inset: 0; pointer-events: none; opacity: .34;
+      background-image: linear-gradient(90deg, #cbb78a44 1px, transparent 1px), linear-gradient(#cbb78a44 1px, transparent 1px);
+      background-size: 112px 112px;
+    }
+    .map-shade { background: linear-gradient(180deg, #1c120b70 0%, transparent 13% 81%, #1c120b91 100%); }
+    .mist {
+      inset: -4% -35%; opacity: .48;
+      background: radial-gradient(ellipse 42% 9% at 30% 23%, #f1d9b88c, transparent 100%),
+        radial-gradient(ellipse 44% 10% at 69% 74%, #e8d0b191, transparent 100%),
+        radial-gradient(ellipse 25% 6% at 61% 80%, #e8d0b175, transparent 100%);
+      animation: drift 19s ease-in-out infinite alternate;
+    }
+    @keyframes drift { to { transform: translate3d(13%, 3%, 0); opacity: .74; } }
+    .petal {
+      position: absolute; top: -18px; left: var(--left); width: 7px; height: 11px; pointer-events: none;
+      border-radius: 75% 25% 65% 40%; background: linear-gradient(140deg, #f0c5ad, #a84251);
+      box-shadow: 0 1px 3px #45211670; animation: fall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      12%, 77% { opacity: .7; }
+      100% { transform: translate3d(-110px, 760px, 0) rotate(280deg); opacity: 0; }
+    }
+    .rose {
+      position: absolute; top: 12px; right: 12px; width: 57px; height: 57px; pointer-events: none;
+      color: var(--gold-hi); filter: drop-shadow(0 1px 3px #0d0704); opacity: .88;
+    }
+
+    .location {
+      position: absolute; z-index: 1; transform: translate(-50%, -24px); display: grid; justify-items: center;
+      min-width: 44px; min-height: 44px; padding: 3px 7px 4px; border: 0; background: transparent;
+      color: var(--gold-hi); text-align: center; white-space: nowrap;
+    }
+    .location[aria-pressed="true"], .location:focus-visible { z-index: 2; }
+    .pin-wrap { position: relative; display: grid; place-items: center; width: 31px; height: 30px; }
+    .pin {
+      width: 29px; height: 30px; filter: drop-shadow(0 2px 2px #110802);
+      animation: float 3.8s ease-in-out infinite alternate; animation-delay: var(--phase, 0s);
+    }
+    @keyframes float { to { transform: translateY(-3px); } }
+    .pin-wrap::before {
+      content: ""; position: absolute; inset: -18px; border-radius: 50%; opacity: 0; pointer-events: none;
+      background: radial-gradient(circle, #e9dfc6f2, #ffc94fa0 38%, #f2b64940 58%, transparent 72%);
+      border: 2px solid #ffe79c; box-shadow: 0 0 14px #c9ae78cc, inset 0 0 10px #c9ae7899;
+    }
+    .location[aria-pressed="true"] .pin-wrap { transform: scale(1.4); }
+    .location[aria-pressed="true"] .pin-wrap::before { opacity: 1; animation: glow 1.4s ease-in-out infinite alternate; }
+    @keyframes glow { to { opacity: .62; transform: scale(1.22); } }
+    .nameplate {
+      padding: 3px 8px; border: 1px solid var(--gold-deep); border-radius: 3px;
+      background: linear-gradient(180deg, #4a2b18, #211209); box-shadow: inset 0 1px #cbb78a50, 0 2px 5px #100802cc;
+      font: 700 13px/1.2 var(--serif); letter-spacing: .08em; text-shadow: 0 1px #130a05;
+    }
+    .location[aria-pressed="true"] .nameplate {
+      border-color: var(--gold-hi); color: #fff0bd; background: linear-gradient(#75491e, #3a2110);
+      box-shadow: inset 0 1px #ffe299aa, 0 0 12px #c9ae7885;
+    }
+    .location:active .nameplate { transform: translateY(2px); }
+    .stars {
+      margin-top: 2px; border-radius: 9px; padding: 0 6px; background: #1c120be8;
+      color: #c4baa2; font-size: 12px; line-height: 17px; font-variant-numeric: tabular-nums;
+    }
+    .cleared .stars { color: var(--gold-hi); }
+    .locked .pin { filter: grayscale(1) drop-shadow(0 2px 2px #110802); animation: none; }
+    .locked .nameplate { color: #dad0bb; border-color: #807868; background: linear-gradient(#4a4339, #29251f); }
+    .new-dot {
+      position: absolute; top: 1px; right: -2px; width: 8px; height: 8px; border-radius: 50%;
+      border: 1px solid #ffd198; background: var(--red); box-shadow: 0 0 0 2px #2a150d;
+    }
+
+    .selection-ui { position: absolute; z-index: 10; inset: auto 8px calc(var(--nav-height) + 8px); pointer-events: none; }
+    .return-tower { position: absolute; right: 4px; bottom: 0; pointer-events: auto; transition: bottom 240ms ease; }
+    .has-selection .return-tower { bottom: calc(var(--panel-height) + 8px); }
+    .details {
+      position: relative; height: var(--panel-height); display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center; gap: 8px; padding: 12px; overflow: auto; overscroll-behavior: contain;
+      border: 1px solid var(--gold); border-radius: 6px;
+      background: repeating-linear-gradient(177deg, #c2843a08 0 1px, transparent 1px 6px), linear-gradient(#442918, #29180e 80%, #362011);
+      box-shadow: inset 0 1px #ffe2a499, inset 0 0 0 4px #1e110a, inset 0 0 0 5px #b280464c, 0 5px 16px #110805cc;
+      opacity: 0; visibility: hidden; transform: translateY(16px);
+      transition: transform 240ms ease, opacity 240ms ease, visibility 240ms;
+    }
+    .has-selection .details { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+    .details-copy { display: grid; gap: 8px; }
+    .details-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; }
+    .details h1 { margin: 0; color: var(--gold-hi); font: 800 19px/1.15 var(--serif); }
+    .encounter-note { margin: -2px 0 0; color: #d9c7a6; font: 11px/1.4 var(--serif); }
+    .difficulty, .trait {
+      display: inline-block; padding: 1px 5px; border: 1px solid #ac7b3f; border-radius: 3px;
+      background: #1e120c; color: var(--paper); white-space: nowrap;
+    }
+    .difficulty { border-radius: 99px; color: #ffe5a2; font-size: 12px; }
+    .difficulty.hard { border-color: #b56550; background: #54271f; color: #ffd2b9; }
+    .detail-row, .reward { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+    .detail-row { flex-wrap: wrap; }
+    .row-label { color: var(--muted); }
+    .reward svg { width: 15px; height: 15px; flex: 0 0 15px; color: var(--gold-hi); }
+    .reward { gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .depart { width: clamp(64px, 22vw, 86px); }
+    .toast { bottom: calc(var(--nav-height) + 18px); max-width: calc(100% - 24px); text-align: center; white-space: normal; width: max-content; }
+    .has-selection .toast { bottom: calc(var(--nav-height) + var(--panel-height) + 19px); }
+    @media (max-height: 465px) {
+      .shell { --top-height: 82px; --panel-height: 136px; }
+      .topbar { padding-top: 3px; }
+      .details { padding-block: 8px; }
+      .details-copy { gap: 5px; }
+      .has-selection .return-tower { bottom: calc(var(--panel-height) + 5px); }
+    }
+    @media (max-height: 375px) {
+      .shell { --top-height: 77px; --panel-height: 108px; }
+      .resources { margin-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .petal, .mist { display: none; }
+    }
+  a.nav-btn{text-decoration:none}</style>
+</head>
+<body>
+  <main class="shell" aria-label="金風細雨樓歷練大地圖">
+    <header class="topbar">
+      <div class="topline">
+        <a class="round-btn" href="story.html" aria-label="返回故事" style="visibility:hidden" aria-hidden="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+        <div class="banner"><strong>歷練</strong></div>
+        <button class="round-btn" type="button" aria-label="設定" data-toast="設定尚未開放" style="visibility:hidden" aria-hidden="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+      <div class="segments" role="navigation" aria-label="故事類別"><a href="story.html#main">主線</a><a href="story.html#side">支線</a><a class="active" aria-current="page" href="map.html">歷練</a><a href="commission.html">委託</a></div>
+    </header>
+
+    <div class="map-viewport" role="region" aria-label="江湖地圖，可拖曳或用方向鍵移動" tabindex="0">
+      <div class="world">
+        <div class="landscapes" aria-hidden="true">
+          <img src="assets/world_map_v2.png" alt="" draggable="false">
+        </div>
+      </div>
+      <div class="map-shade"></div>
+      <div class="mist"></div>
+      <span class="petal" aria-hidden="true" style="--left:76%;--delay:-7s;--duration:16s"></span>
+      <span class="petal" aria-hidden="true" style="--left:93%;--delay:-11s;--duration:19s"></span>
+      <span class="petal" aria-hidden="true" style="--left:49%;--delay:-2s;--duration:14s"></span>
+      <svg class="rose" viewBox="0 0 60 60" aria-hidden="true">
+        <circle cx="30" cy="30" r="19" fill="#25170e70" stroke-width=".65"/>
+        <circle cx="30" cy="30" r="16" stroke-width=".45" stroke-dasharray="1 2"/>
+        <path d="M30 12l3 14 13 4-13 3-3 14-3-14-13-3 13-4z" stroke-width=".8"/>
+        <path d="m30 12 3 14-3 4-3-4z" fill="currentColor" stroke="none"/>
+        <path d="m19 19 7 7m15-7-7 7m7 15-7-7m-15 7 7-7" stroke-width=".7"/>
+        <text x="30" y="9" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="serif">北</text>
+      </svg>
+    </div>
+
+    <div class="selection-ui">
+      <section class="details" aria-labelledby="place-name" aria-hidden="true" inert>
+        <div class="details-copy">
+          <div class="details-heading"><h1 id="place-name"></h1><span class="difficulty"></span></div>
+          <p class="encounter-note">此地有機率觸發奇遇</p>
+          <div class="detail-row"><span class="row-label">敵人屬性</span><span class="trait"></span><span class="trait"></span><span class="trait"></span></div>
+          <div class="detail-row"><span class="row-label">推薦</span><span class="reward"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="recommendation"></span></span></div>
+          <div class="detail-row">
+            <span class="row-label">獎勵</span>
+            <span class="reward" role="img" title="銀兩"><svg aria-hidden="true"><use href="#i-coin"/></svg><span data-reward="銀兩"></span></span>
+            <span class="reward" role="img" title="威望"><svg aria-hidden="true"><use href="#i-star"/></svg><span data-reward="威望"></span></span>
+            <span class="reward" role="img" title="素材"><svg aria-hidden="true"><use href="#i-chest"/></svg><span data-reward="素材"></span></span>
+          </div>
+        </div>
+        <button type="button" class="continue depart" data-toast="樣品：此處將進入出發編隊">出發</button>
+      </section>
+      <button type="button" class="round-btn return-tower" aria-label="回到本樓" title="回到本樓"><svg aria-hidden="true"><use href="#i-compass"/></svg></button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="story.html"><svg aria-hidden="true"><use href="#i-book"/></svg><span>故事</span></a><a class="nav-btn" href="roster.html"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人</span></a><a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a></nav>
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <template id="location-template">
+    <button type="button" class="location">
+      <span class="pin-wrap"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg></span>
+      <span class="nameplate"></span>
+      <span class="stars"></span>
+    </button>
+  </template>
+
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15.2a2 2 0 0 0 .4 2.2l.1.1-1.5 1.5-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8v.2h-2.1v-.2a2 2 0 0 0-1.2-1.8 2 2 0 0 0-2.2.4l-.1.1-1.5-1.5.1-.1a2 2 0 0 0 .4-2.2 2 2 0 0 0-1.8-1.2h-.2v-2.1h.2a2 2 0 0 0 1.8-1.2 2 2 0 0 0-.4-2.2l-.1-.1 1.5-1.5.1.1a2 2 0 0 0 2.2.4 2 2 0 0 0 1.2-1.8V5h2.1v.2a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2.2-.4l.1-.1 1.5 1.5-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2V13.6h-.2a2 2 0 0 0-1.8 1.2Z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C9.2 4.5 6.5 4.5 3.5 5v13c3-.5 5.7-.5 8.5 1.5 2.8-2 5.5-2 8.5-1.5V5c-3-.5-5.7-.5-8.5 1.5v13"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H4z"/><path d="M9 20v-5h6v5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.3-5 5.5-5s5 2 5.5 5"/><path d="M15 6.5a2.5 2.5 0 0 1 0 5M16 14c2.5.3 4 2 4.5 4"/></symbol>
+    <symbol id="i-wine" viewBox="0 0 24 24"><path d="M7 4h10l-1 6a4 4 0 0 1-8 0zM12 14v6M8 20h8"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m5 19 2-4L17 5l2 2L9 17zM4 20h4M14 8l2 2"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM4 8l2-3h12l2 3M4 12h16M12 8v4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m13 5-7 7 7 7M6 12h13"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></symbol>
+    <linearGradient id="pin-metal" x2="100%" y2="100%">
+      <stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#c18936"/><stop offset="1" stop-color="#66431c"/>
+    </linearGradient>
+    <symbol id="i-pin" viewBox="0 0 28 30">
+      <path d="M14 2 25 12 14 27 3 12Z" fill="url(#pin-metal)" stroke="#3b230e" stroke-width="2"/>
+      <path d="M14 5 22 12 14 23 6 12Z" fill="#392010" stroke="#fff0b1" stroke-width=".8"/>
+      <path d="m14 8 4 4-4 5-4-5z" fill="#cbb78a" stroke="none"/>
+    </symbol>
+    <symbol id="i-locked-pin" viewBox="0 0 28 30">
+      <path d="M14 2 25 12 14 27 3 12Z" fill="url(#pin-metal)" stroke="#3b230e" stroke-width="2"/>
+      <path d="M11.5 12v-1.4a2.5 2.5 0 0 1 5 0V12M10 12h8v6h-8z" fill="#362b21" stroke="#fff0b1" stroke-width="1.25"/>
+    </symbol>
+  </defs></svg>
+  <script>
+    'use strict';
+
+    // 2026-12-03 H5：世界底圖改為 assets/world_map_v2.png（1536×1024 的江湖古地圖）。
+    // 座標一律用圖上百分比 (px,py)，載入時換算成世界像素。位置依 Codex H4 報告的目視估計，驗收後再微調。
+    const MAP_ZOOM = 1.1;
+    const WORLD = { width: Math.round(1536 * MAP_ZOOM), height: Math.round(1024 * MAP_ZOOM) };
+    const DRAG_THRESHOLD = 6;
+    const INERTIA_MS = 400;
+    const VELOCITY_WINDOW = 90;
+    // 歷練地點：10 個，等級區間沿用 4.0（西湖1~5…懸棺谷46~50），推薦等級取區間上限；星數／難度／敵人屬性／獎勵為示意
+    const places = [
+      { name: '西湖', px: 72, py: 65, stars: 14, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 5, rewards: [180, 6, 1] },
+      { name: '梅林', px: 69, py: 55, stars: 12, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 10, rewards: [320, 12, 2] },
+      { name: '虎丘', px: 94, py: 51, stars: 9, cleared: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 15, rewards: [480, 18, 2] },
+      { name: '黑風嶺', px: 45, py: 32, stars: 3, fresh: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 20, rewards: [680, 24, 3] },
+      { name: '伏牛山', px: 51, py: 41, stars: 0, locked: true },
+      { name: '野豬林', px: 83, py: 19, stars: 0, locked: true },
+      { name: '北邙峯', px: 60, py: 21, stars: 0, locked: true },
+      { name: '賀蘭山', px: 50, py: 16, stars: 0, locked: true },
+      { name: '劍門關', px: 37, py: 54, stars: 0, locked: true },
+      { name: '懸棺谷', px: 82, py: 76, stars: 0, locked: true },
+    ];
+    // 地標（城市／據點）：只顯示名牌，不可點選。type: capital＝京城；far＝極遠據點
+    const landmarks = [
+      { name: '南京（京城）', px: 79, py: 45, type: 'capital' },
+      { name: '杭州', px: 86, py: 62 }, { name: '楓林港', px: 96, py: 61 }, { name: '蘇州', px: 90, py: 47 },
+      { name: '洛陽', px: 58, py: 33 }, { name: '開封', px: 72, py: 32 }, { name: '襄陽', px: 55, py: 49 },
+      { name: '長安', px: 36, py: 33 }, { name: '終南山', px: 38, py: 44 }, { name: '成都', px: 20, py: 60 },
+      { name: '長沙', px: 59, py: 71 }, { name: '大理', px: 17, py: 82 }, { name: '昆明', px: 33, py: 84 },
+      { name: '平南城', px: 47, py: 87 }, { name: '冥蠱魔教', px: 59, py: 92, type: 'far' },
+      { name: '崑崙山', px: 10, py: 34, type: 'far' }, { name: '西域', px: 15, py: 18, type: 'far' }, { name: '北域', px: 82, py: 5, type: 'far' },
+    ];
+    // 本樓（金風細雨樓，太湖畔）：回到本樓鈕的目標，也是開啟時的置中點
+    const tower = { name: '金風細雨樓', px: 76, py: 55, type: 'capital' };
+    landmarks.push(tower);
+    for (const p of [...places, ...landmarks]) { p.x = Math.round(p.px / 100 * WORLD.width); p.y = Math.round(p.py / 100 * WORLD.height); }
+
+    const shell = document.querySelector('.shell');
+    const viewport = document.querySelector('.map-viewport');
+    const world = document.querySelector('.world');
+    const panel = document.querySelector('.details');
+    const placeName = panel.querySelector('#place-name');
+    const difficulty = panel.querySelector('.difficulty');
+    const traits = panel.querySelectorAll('.trait');
+    const recommendation = panel.querySelector('.recommendation');
+    const rewards = panel.querySelectorAll('[data-reward]');
+    const toast = document.querySelector('.toast');
+    const template = document.querySelector('#location-template');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const markerPlaces = new Map();
+    const camera = { x: 0, y: 0 };
+    const view = { width: 0, height: 0, minX: 0, minY: 0 };
+    let selected = null;
+    let gesture = null;
+    let frame = null;
+    let toastTimer;
+
+    world.style.width = `${WORLD.width}px`;
+    world.style.height = `${WORLD.height}px`;
+
+    function clampTranslation(value, minimum) {
+      return Math.min(0, Math.max(minimum, value));
+    }
+
+    function paintCamera(x, y) {
+      camera.x = clampTranslation(x, view.minX);
+      camera.y = clampTranslation(y, view.minY);
+      world.style.transform = `translate3d(${camera.x}px, ${camera.y}px, 0)`;
+    }
+
+    function stopCamera() {
+      if (frame === null) return;
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
+
+    function animateCamera(x, y, duration) {
+      stopCamera();
+      if (reducedMotion.matches) {
+        paintCamera(x, y);
+        return;
+      }
+      const startX = camera.x;
+      const startY = camera.y;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - (1 - progress) ** 3;
+        paintCamera(startX + (x - startX) * ease, startY + (y - startY) * ease);
+        frame = progress < 1 ? requestAnimationFrame(tick) : null;
+      }
+
+      frame = requestAnimationFrame(tick);
+    }
+
+    function measureViewport() {
+      const width = viewport.clientWidth;
+      const height = viewport.clientHeight;
+      if (width === view.width && height === view.height) return;
+      stopCamera();
+      const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - tower.x;
+      const y = view.height ? camera.y + (height - view.height) / 2 : height / 2 - tower.y;
+      Object.assign(view, { width, height, minX: Math.min(0, width - WORLD.width), minY: Math.min(0, height - WORLD.height) });
+      paintCamera(x, y);
+      if (gesture) {
+        gesture.startX = camera.x - (gesture.lastX - gesture.pointerX);
+        gesture.startY = camera.y - (gesture.lastY - gesture.pointerY);
+        gesture.samples = [];
+      }
+    }
+
+    function centerPlace(place, raised = false) {
+      const panelClearance = Math.max(24, view.height - panel.offsetHeight - 8 - 58);
+      const y = raised ? Math.min(view.height * .35, panelClearance) : view.height / 2;
+      const x = clampTranslation(view.width / 2 - place.x, view.minX);
+      animateCamera(x, clampTranslation(y - place.y, view.minY), 360);
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add('show');
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+        toast.textContent = '';
+      }, 1800);
+    }
+
+    function setSelection(place) {
+      selected?.button.setAttribute('aria-pressed', 'false');
+      const focusWasInPanel = panel.contains(document.activeElement);
+      selected = place;
+      shell.classList.toggle('has-selection', Boolean(place));
+      if (!place && focusWasInPanel) viewport.focus({ preventScroll: true });
+      panel.inert = !place;
+      panel.setAttribute('aria-hidden', String(!place));
+      if (!place) return;
+
+      place.button.setAttribute('aria-pressed', 'true');
+      placeName.textContent = place.name;
+      difficulty.textContent = place.difficulty;
+      difficulty.classList.toggle('hard', place.difficulty === '困難');
+      traits.forEach((trait, index) => { trait.textContent = place.traits[index]; });
+      recommendation.textContent = `門人 Lv. ${place.level}`;
+      rewards.forEach((reward, index) => {
+        reward.textContent = place.rewards[index].toLocaleString('zh-TW');
+        reward.parentElement.setAttribute('aria-label', `${reward.dataset.reward} ${reward.textContent}`);
+      });
+      centerPlace(place, true);
+    }
+
+    function activatePlace(place) {
+      if (place?.locked) {
+        showToast('尚未開放');
+        return;
+      }
+      setSelection(place === selected ? null : place);
+    }
+
+    for (const mark of landmarks) {
+      const el = document.createElement('span');
+      el.className = `landmark${mark.type ? ' ' + mark.type : ''}`;
+      el.textContent = mark.name;
+      el.style.left = `${mark.x}px`;
+      el.style.top = `${mark.y}px`;
+      el.setAttribute('aria-hidden', 'true');
+      world.append(el);
+    }
+
+    for (const [index, place] of places.entries()) {
+      const button = template.content.firstElementChild.cloneNode(true);
+      button.style.left = `${place.x}px`;
+      button.style.top = `${place.y}px`;
+      button.style.setProperty('--phase', `${index * -.55}s`);
+      button.classList.toggle('cleared', Boolean(place.cleared));
+      button.classList.toggle('locked', Boolean(place.locked));
+      button.querySelector('.nameplate').textContent = place.name;
+      button.querySelector('.stars').textContent = place.locked ? '尚未開放' : `★ × ${place.stars}`;
+      const status = place.locked ? '，尚未開放' : place.fresh ? '，新' : '';
+      button.setAttribute('aria-label', place.locked ? `${place.name}，尚未開放` : `${place.name}，${place.stars} 星${status}`);
+      if (place.locked) {
+        button.querySelector('use').setAttribute('href', '#i-locked-pin');
+      } else {
+        button.setAttribute('aria-pressed', 'false');
+      }
+      if (place.fresh) {
+        const dot = document.createElement('span');
+        dot.className = 'new-dot';
+        dot.title = '新';
+        dot.setAttribute('aria-hidden', 'true');
+        button.querySelector('.pin-wrap').append(dot);
+      }
+      place.button = button;
+      markerPlaces.set(button, place);
+      world.append(button);
+    }
+
+    function updateGesture(event) {
+      const dx = event.clientX - gesture.pointerX;
+      const dy = event.clientY - gesture.pointerY;
+      gesture.lastX = event.clientX;
+      gesture.lastY = event.clientY;
+      if (!gesture.dragged && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+        gesture.dragged = true;
+        viewport.classList.add('dragging');
+      }
+      if (gesture.dragged) paintCamera(gesture.startX + dx, gesture.startY + dy);
+
+      const cutoff = event.timeStamp - VELOCITY_WINDOW;
+      gesture.samples = gesture.samples.filter((sample) => sample.time >= cutoff);
+      gesture.samples.push({ x: event.clientX, y: event.clientY, time: event.timeStamp });
+    }
+
+    function finishGesture(event, cancelled = false) {
+      if (event.pointerId !== gesture?.id) return;
+      if (!cancelled) updateGesture(event);
+      const completed = gesture;
+      gesture = null;
+      viewport.classList.remove('dragging');
+      if (cancelled) return;
+      if (!completed.dragged) {
+        activatePlace(markerPlaces.get(completed.button) ?? null);
+        return;
+      }
+      if (reducedMotion.matches || completed.samples.length < 2) return;
+
+      const first = completed.samples[0];
+      const last = completed.samples.at(-1);
+      const elapsed = Math.max(16, last.time - first.time);
+      const velocityX = (last.x - first.x) / elapsed;
+      const velocityY = (last.y - first.y) / elapsed;
+      if (Math.hypot(velocityX, velocityY) < .04) return;
+      // Cubic ease-out begins at three times its average speed.
+      animateCamera(camera.x + velocityX * INERTIA_MS / 3, camera.y + velocityY * INERTIA_MS / 3, INERTIA_MS);
+    }
+
+    viewport.addEventListener('pointerdown', (event) => {
+      if (gesture || !event.isPrimary || event.button !== 0) return;
+      stopCamera();
+      const button = event.target.closest('.location');
+      gesture = {
+        id: event.pointerId, button, startX: camera.x, startY: camera.y,
+        pointerX: event.clientX, pointerY: event.clientY, lastX: event.clientX, lastY: event.clientY,
+        dragged: false, samples: [],
+      };
+      updateGesture(event);
+      (button ?? viewport).setPointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointermove', (event) => {
+      if (event.pointerId === gesture?.id) updateGesture(event);
+    });
+    viewport.addEventListener('pointerup', (event) => finishGesture(event));
+    viewport.addEventListener('pointercancel', (event) => finishGesture(event, true));
+    viewport.addEventListener('lostpointercapture', (event) => finishGesture(event, true));
+    viewport.addEventListener('click', (event) => {
+      // Pointer taps are resolved on release. Native button clicks still serve keyboard and assistive input.
+      if (event.detail !== 0 || event.pointerType) return;
+      const place = markerPlaces.get(event.target.closest('.location'));
+      if (place) activatePlace(place);
+    });
+    viewport.addEventListener('focusin', (event) => {
+      const place = markerPlaces.get(event.target);
+      if (!place || gesture || !place.button.matches(':focus-visible')) return;
+      const x = place.x + camera.x;
+      const y = place.y + camera.y;
+      const visibleHeight = selected ? view.height - panel.offsetHeight - 8 : view.height;
+      if (x < 64 || x > view.width - 64 || y < 25 || y > visibleHeight - 58) {
+        centerPlace(place, Boolean(selected));
+      }
+    });
+
+    const arrowSteps = { ArrowLeft: [100, 0], ArrowRight: [-100, 0], ArrowUp: [0, 100], ArrowDown: [0, -100] };
+    viewport.addEventListener('keydown', (event) => {
+      const step = arrowSteps[event.key];
+      if (!step) return;
+      event.preventDefault();
+      stopCamera();
+      paintCamera(camera.x + step[0], camera.y + step[1]);
+    });
+    shell.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !selected) return;
+      stopCamera();
+      setSelection(null);
+    });
+
+    document.querySelector('.return-tower').addEventListener('click', () => {
+      setSelection(null);
+      centerPlace(tower);
+    });
+    document.querySelectorAll('[data-toast]').forEach((button) => {
+      button.addEventListener('click', () => showToast(button.dataset.toast));
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) stopCamera();
+    });
+
+    measureViewport();
+    new ResizeObserver(measureViewport).observe(viewport);
+  </script>
+</body>
+</html>

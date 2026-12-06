@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>金風細雨樓 · 山道交鋒</title>
+<!-- T1c: portrait battlefield HUD, matte cinnabar and celadon. -->
+<style>
+:root{color-scheme:dark;--ink:#252925;--paper:#ded6bf;--teal:#779e91;--red:#8a4a3c;--bronze:#8a6a3a;--appw:min(390px,100vw);--apph:min(844px,100dvh);--cell:min(calc((var(--appw) - 24px)/5),calc((var(--apph) - 178px)/7),80px);--cellh:clamp(var(--cell),calc((var(--apph) - 178px)/7),calc(var(--cell) * 1.35))}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#181f1b;color:var(--paper);font-family:"Microsoft JhengHei",sans-serif;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible{outline:2px solid #ded6bf;outline-offset:2px}[hidden]{display:none!important}
+.app{position:relative;width:var(--appw);height:var(--apph);flex:none;box-shadow:0 0 0 1px #3a4038,0 10px 40px #000a;overflow:hidden;isolation:isolate;background:url('assets/maps/map_01_mountain_road.png') center/cover}
+.app:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#15221dd9,transparent 26%,transparent 62%,#15221deb)}
+.hud{height:52px;position:relative;z-index:85;display:flex;align-items:center;justify-content:space-between;padding:0 10px}.wave{font:900 23px "DFKai-SB",serif;line-height:24px;text-shadow:2px 2px #20251e,-1px -1px #20251e}.wave small{display:block;font:11px "Microsoft JhengHei",sans-serif;line-height:15px;letter-spacing:2px}.controls{display:flex;gap:6px}.controls button{width:62px;height:44px;padding:0 0 3px;border:0;background:transparent;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:4px;font:700 13px/1 "DFKai-SB","Microsoft JhengHei",serif;letter-spacing:1px;transition:transform .08s}.controls button svg{width:15px;height:15px;flex:none;display:block}.controls button span{display:block;line-height:1}.controls button:active{transform:translateY(2px)}.controls button:active:before{border-bottom-width:3px}.controls button:after{content:"";position:absolute;inset:9px 4px 9px;z-index:-1;border-radius:14px;border:1px solid #fff3;border-bottom-color:transparent;pointer-events:none}.controls button:before{content:"";position:absolute;inset:5px 0;z-index:-2;border:2px solid #1d211c;border-bottom-width:5px;border-radius:18px;background:linear-gradient(#e6dec7,#cfc4a5);box-shadow:inset 0 0 0 2px #f3ecd9aa,inset 0 -3px 0 #a89a76,0 3px 6px #0007}.controls button{color:#2b302a}.controls button[aria-pressed=true]{color:#eee4ca}.controls button[aria-pressed=true]:before{background:linear-gradient(#9a5747,#7a3d31);box-shadow:inset 0 0 0 2px #c08a6f88,inset 0 -3px 0 #5a2a21,0 3px 6px #0007}
+.field-space{height:calc(7 * var(--cellh) + 20px);padding-top:20px;position:relative}.battlefield{width:calc(5 * var(--cell));height:calc(7 * var(--cellh));position:relative;margin:auto}.battlefield:before,.battlefield:after{position:absolute;left:-10px;font:11px "DFKai-SB",serif;writing-mode:vertical-rl;text-shadow:1px 1px #17231d;pointer-events:none}.battlefield:before{content:"敵";top:20%}.battlefield:after{content:"我";top:78%;left:auto;right:-10px}.cells,.pieces,.effects{position:absolute;inset:0}.cells{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(7,1fr);border-top:1px solid #ded6bf80;border-left:1px solid #ded6bf80}.cell{position:relative;border:0;border-right:1px solid #ded6bf80;border-bottom:1px solid #ded6bf80;background:transparent;border-radius:0;padding:0;min-width:0;min-height:0}.cell:before{content:"";position:absolute;left:-4px;top:-4px;width:7px;height:7px;background:linear-gradient(#ded6bfb0,#ded6bfb0) center/1px 7px no-repeat,linear-gradient(#ded6bfb0,#ded6bfb0) center/7px 1px no-repeat;pointer-events:none}.cell.move{background:#779e9145}.cell.in-range{background:#8a4a3c38}.cell.move:after,.cell.target:after{content:"";position:absolute;inset:3px;--bracket:#9bbcac;background:linear-gradient(var(--bracket),var(--bracket)) left top/12px 3px no-repeat,linear-gradient(var(--bracket),var(--bracket)) left top/3px 12px no-repeat,linear-gradient(var(--bracket),var(--bracket)) right top/12px 3px no-repeat,linear-gradient(var(--bracket),var(--bracket)) right top/3px 12px no-repeat,linear-gradient(var(--bracket),var(--bracket)) left bottom/12px 3px no-repeat,linear-gradient(var(--bracket),var(--bracket)) left bottom/3px 12px no-repeat,linear-gradient(var(--bracket),var(--bracket)) right bottom/12px 3px no-repeat,linear-gradient(var(--bracket),var(--bracket)) right bottom/3px 12px no-repeat;pointer-events:none}.cell.target:after{--bracket:#b96b55}.pieces,.effects{pointer-events:none}.unit{position:absolute;width:20%;height:calc(100% / 7);transform-origin:50% 90%;pointer-events:none}.unit:before{content:"";position:absolute;width:66%;height:19%;left:17%;bottom:5px;background:#15201878;border-radius:50%;border:2px solid transparent}.unit.active:before{border-color:var(--bronze);background:#15201855}.unit.selected:before{border-color:var(--teal)}.unit img{position:absolute;width:130%;height:auto;left:-15%;bottom:calc(6px - var(--cell) * .56875);user-select:none}.unit .tag{position:absolute;bottom:calc(var(--cell) * 1.32 + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;line-height:14px;color:#eee5ce;text-shadow:1px 1px #172019,-1px -1px #172019,1px -1px #172019,-1px 1px #172019}.hp{position:absolute;bottom:calc(var(--cell) * 1.32);left:10%;width:80%;height:8px;background:#212b24;border:2px solid #20261f;box-shadow:0 0 0 1px #d1c8a477}.hp:before{content:"";position:absolute;left:-6px;top:-4px;width:10px;height:10px;border:2px solid #253028;border-radius:50%;background:var(--teal)}.hp i{display:block;height:100%;background:#97b77d}.rage-bar{position:absolute;bottom:calc(var(--cell) * 1.32 - 7px);left:10%;width:80%;height:5px;background:#1d211c;border:1px solid #20261f;box-shadow:0 0 0 1px #d1c8a455}.rage-bar i{display:block;height:100%;background:#b07a34;transition:width .25s}.rage-bar.full{box-shadow:0 0 0 1px #e8c27a}.rage-bar.full i{background:#d99a3e}.enemy .hp i,.enemy .hp:before{background:var(--red)}
+.queue{position:relative;z-index:80;height:52px;display:flex;align-items:center;justify-content:center;gap:5px}.portrait{width:min(40px,calc((var(--appw) - 55px)/8));height:min(40px,calc((var(--appw) - 55px)/8));border:3px solid var(--teal);border-radius:50%;background:#33443b;box-shadow:0 2px 4px #0008;overflow:hidden;flex:none}.portrait.enemy{border-color:var(--red)}.portrait.current{transform:scale(1.15);outline:2px solid var(--bronze);outline-offset:1px}.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.martial{position:relative;z-index:80;height:44px;display:flex;align-items:center;gap:4px;padding:0 10px}.nameplate{flex:1;min-width:0;height:40px;background:var(--ink);padding:3px;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);filter:drop-shadow(0 3px 2px #0005)}.nameplate strong{display:flex;align-items:center;justify-content:center;height:100%;background:var(--paper);color:#344136;font:700 18px "DFKai-SB",serif;letter-spacing:1px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}.matte{min-height:44px;border:3px solid #292b25;border-bottom-width:6px;background:var(--red);box-shadow:inset 0 0 0 1px #af8269,0 3px 5px #0005;color:#ede1c4;font-weight:bold}.matte:active{transform:translateY(2px);border-bottom-width:4px}.range{width:48px;font-size:13px}.range[aria-pressed=true]{background:#526e61}.wait{width:44px;font-size:12px;background:#465b50}.cooldown{font-size:10px;width:39px;line-height:14px;text-align:center}.cooldown b{font-size:15px;display:block}
+.bottom{height:calc(100% - 124px - 7 * var(--cellh));min-height:0;position:relative;padding:4px 10px;z-index:79}.guidance{position:relative;z-index:2;font-size:11px;line-height:17px;margin:0 0 5px;text-shadow:1px 1px #14221a}.guidance b{font-weight:normal;color:#c6b391}.bottom-tools{display:flex;gap:8px;align-items:flex-start;position:relative;z-index:2}.ultimate-wrap{width:104px;display:flex;align-items:center;gap:6px;flex:none}.rage{width:12px;height:78px;border:2px solid #8a6a3a;background:#27342d;position:relative}.rage span{font-size:10px;position:absolute;top:5px;left:0;writing-mode:vertical-rl}.rage i{position:absolute;bottom:0;height:0;width:100%;background:#8a4a3c}.ultimate{width:84px;height:84px;position:relative;border:0;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);background:#766443;padding:6px;flex:none}.ultimate:before{content:"";position:absolute;inset:6px;background:#62554a;clip-path:inherit;box-shadow:inset 0 -8px #363b32}.ultimate:after{content:"";position:absolute;inset:10px;border:1px solid #a49a7b;clip-path:inherit}.ultimate span{position:relative;z-index:1;font:700 25px "DFKai-SB",serif;color:#c3b9a3}.ultimate small{display:block;font:10px sans-serif;margin-top:4px}.start{width:104px;min-height:70px;font:700 23px "DFKai-SB",serif;flex:none}.start small{display:block;font:10px sans-serif;letter-spacing:2px;margin-top:5px}.log{width:calc(100% - 242px);max-width:calc(100% - 242px);min-width:0;min-height:80px;padding:5px 7px;text-align:left;background:#18271fbc;border:1px solid #8a8d6b77;border-radius:2px;color:var(--paper)}.log-label{font-size:10px;line-height:14px;letter-spacing:1px;color:#c1b795}.logline{font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}.ally-name{color:#bcd1bd}.enemy-name{color:#d29982}.closeup{position:absolute;right:0;bottom:0;width:130px;height:170px;pointer-events:none;z-index:0;opacity:.9;transition:opacity .2s;mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,transparent,#000 16%);mask-composite:intersect}.closeup img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}.closeup.changed{animation:portrait-in .2s ease-out}@keyframes portrait-in{from{opacity:0}to{opacity:.9}}
+.effects{z-index:75;overflow:visible}.fx{position:absolute;white-space:nowrap;pointer-events:none;font:bold 34px Georgia,serif;color:white;-webkit-text-stroke:3px #252920;paint-order:stroke fill;text-shadow:0 2px 1px #20251c;transform:translate(-50%,-50%);animation:float-number .9s ease-out forwards}.fx.heavy{font-size:40px;-webkit-text-stroke-color:#713a31}.fx.heal{color:#97c459;-webkit-text-stroke-color:#25482c}.fx.combo{font-size:40px;color:#e24b4a;-webkit-text-stroke-color:#642a27}.fx.status{font:700 16px "Microsoft JhengHei",sans-serif;min-width:80px;text-align:center;padding:5px 10px;color:#d7c3a0;background:#19261dd9;-webkit-text-stroke:0;text-shadow:1px 1px #19241b;animation:status-float .9s ease-out forwards}@keyframes float-number{0%{transform:translate(-50%,-50%) scale(.8);opacity:1}16%{transform:translate(-50%,calc(-50% - 4px)) scale(1.2)}28%{transform:translate(-50%,calc(-50% - 7px)) scale(1)}70%{opacity:1}100%{transform:translate(-50%,calc(-50% - 24px));opacity:0}}@keyframes status-float{0%{opacity:0;transform:translate(-50%,-50%) scale(.9)}15%,70%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-50% - 24px))}}
+.overlay{position:absolute;inset:0;z-index:100;background:#17251ff5;display:flex;flex-direction:column;padding:20px 16px;gap:16px}.overlay h2{font:26px "DFKai-SB",serif;margin:0;letter-spacing:3px}.overlay-head{display:flex;justify-content:space-between;align-items:center}.overlay button{min-height:44px;border:2px solid #8a6a3a;background:#354b3f;color:var(--paper)}.overlay-head button{width:60px}.history{overflow:auto;flex:1;min-height:0}.history .logline{white-space:normal;line-height:24px}.result{justify-content:center;text-align:center}.seal{font:32px "DFKai-SB",serif;letter-spacing:5px;color:#d6bd95}.result p{font-size:14px;line-height:26px}.result button{width:100%;margin-bottom:8px}.pause-label{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:90;background:#20332ee8;border:1px solid #abb397;padding:12px 24px;pointer-events:none;letter-spacing:4px}
+@media(prefers-reduced-motion:reduce){.fx,.fx.status{animation:none}.closeup{transition:none}.closeup.changed{animation:none}}
+.bottom{display:flex;gap:6px;align-items:flex-start}.guidance{flex:1;min-width:0;margin:0;line-height:14px}.guidance #hint{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:14px}.guidance br{display:none}.guidance b{white-space:nowrap;font-size:10px;line-height:12px}.bottom-tools{flex:none}
+.martial-key{width:120px;height:42px;padding:2px 3px 4px;flex:none;border:3px solid #252920;border-bottom-width:5px;border-radius:12px;background:linear-gradient(#e6dec7,#cfc4a5);box-shadow:inset 0 0 0 2px #f3ecd999,inset 0 -2px #a89a76,0 2px 4px #0007;color:#2b302a;line-height:1.1}.martial-key strong{display:block;font:700 18px/19px "DFKai-SB",serif;white-space:nowrap}.martial-key small{display:block;font:10px/12px "Microsoft JhengHei",sans-serif}.martial-key.ultimate-ready{border-width:3px 3px 5px;background:linear-gradient(#975342,#713b32);color:#eee4ca;box-shadow:inset 0 0 0 2px #bd8b73,0 2px 4px #0007}.martial-key.ultimate-ready strong{font-size:16px}.martial-key:disabled{background:#777b70;color:#c1c1b3;box-shadow:inset 0 0 0 2px #93978b,0 2px 4px #0007}.martial-key[aria-pressed=true]{outline:2px solid #ba8d6c;outline-offset:-5px}
+.cell.skill-range{background:#84998955;border:1px solid #b9c3ad}.cell.skill-range:after{content:attr(data-direction);position:absolute;inset:auto 2px 1px;text-align:right;font:700 15px "DFKai-SB",serif;color:#e0d6bc;pointer-events:none}.cell.skill-enemy{box-shadow:inset 0 0 0 3px #a55743;background:#8a4a3c66}.cell.skill-range:focus-visible{outline-offset:-5px}
+.fx-sprite{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:600% 100%;mix-blend-mode:screen;transform-origin:center;z-index:2}.skill-stroke{position:absolute;width:20%;height:calc(100% / 7);pointer-events:none;border-radius:45%;background:linear-gradient(90deg,transparent,#b49c7d99,#e2dac6bb,transparent);border-top:3px solid #d5c9ac;transform-origin:center}.skill-stroke.fan{border-radius:50%;border-top-width:5px;background:linear-gradient(transparent,#c6ae8d99,transparent)}
+.martial-banner{position:absolute;top:27%;left:4%;width:92%;z-index:88;text-align:center;padding:14px 4px;border-block:2px solid #b7a381;background:#202820ed;color:#ded6bf;letter-spacing:4px;font:700 27px "Microsoft JhengHei",sans-serif;pointer-events:none}
+@media(max-width:375px){.martial-key{width:110px}.martial-key strong{font-size:17px}.martial-key.ultimate-ready strong{font-size:15px}.martial-banner{font-size:24px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hud"><div class="wave">波次 1/1<small>行動 <span id="count">0</span> · <span id="phase">擺位</span></small></div><div class="controls"><button id="auto" aria-label="自動戰鬥" aria-pressed="false"><span>AUTO</span></button><button id="pause" aria-label="暫停" aria-pressed="false"></button><button id="speed" aria-label="切換兩倍速度"><span>×1</span></button></div></header>
+<div class="field-space"><div class="battlefield" id="board"><div class="cells" id="cells"></div><div class="pieces" id="pieces"></div><div class="effects" id="effects" aria-hidden="true"></div></div></div>
+<div class="queue" id="queue" aria-label="出手順序"></div>
+<section class="bottom"><p class="guidance"><span id="hint">點角色，再點格子換位置</span><br><b id="stats">我方六人 · 敵方六人</b></p><div class="bottom-tools"><button id="martial" class="martial-key" hidden aria-pressed="false"><strong id="martial-name">軍槍訣</strong><small id="martial-state">可施放</small></button></div></section>
+<div id="martial-banner" class="martial-banner" hidden>摧鋒裂軍陣</div>
+<div class="pause-label" id="paused" hidden>已暫停</div>
+<section class="overlay result" id="result" hidden role="dialog" aria-modal="true" aria-label="戰鬥結算"><span class="seal" id="outcome"></span><h2>山道一役</h2><p id="summary"></p><div><button id="retry">再戰一次</button></div></section>
+
+</main>
+<script>
+const ICON={auto:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6.5A5.2 5.2 0 0 0 3.6 4.6M3 9.5a5.2 5.2 0 0 0 9.4 1.9"/><path d="M13.2 2.6v3.9H9.3M2.8 13.4V9.5h3.9"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>',play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8c0 .6.6.9 1.1.6l8.3-5.4a.7.7 0 0 0 0-1.2L5.6 2c-.5-.3-1.1 0-1.1.6z"/></svg>',fast:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.2v9.6c0 .5.6.8 1 .5L8 9V12.8c0 .5.6.8 1 .5l6-4.8a.6.6 0 0 0 0-1L9 2.7c-.4-.3-1 0-1 .5V7L2.5 2.7c-.4-.3-1 0-1 .5z"/></svg>'};
+
+'use strict';
+// T3: 4.0 character formulas; unrelated equipment/status bonuses are zero.
+const RULES = Object.freeze({rageAct:8,rageHurt:15,rageAllyDown:10,size:7,cols:5,rows:7,move:1,gauge:100,moveMs:220,attackMs:250,hurtMs:180,downMs:350,aiWait:350,logLimit:200});
+const LEVEL_ALLY=10, MIN_DAMAGE_PCT=.09;
+const MARTIAL = Object.freeze({range:2,rageMax:100,hpBonus:1.1,hurtRage:1.2,parryBonus:.2,castMs:800});
+const SKILL_DEFS=Object.freeze({
+ nie:{cooldown:2,art:'軍槍訣',moves:['列陣引鋒芒','橫戈破敵陣','貫戟卷朔煙','沉戈掩來勢','卷旌擊敵翼'],kind:'damage',shape:'line2',range:[1,2],hits:[.45,.45,.45],ult:{name:'摧鋒裂軍陣',shape:'fan',range:[1,2],hits:[1.6]}},
+ gu:{cooldown:3,art:'初陽劍法',moves:['晨曦','清輝'],kind:'damage',shape:'single',range:[1,1],hits:[.7,.7],ult:{name:'引光',shape:'single',range:[1,1],hits:[1.1,1.1],ignoreDef:.5}},
+ wu:{cooldown:3,art:'伏虎棍法',moves:['伏虎','當頭一杖','渡厄伏魔','沉厄鎮嶽','喝散妄雲'],kind:'damage',shape:'single',range:[1,2],hits:[1.4],ult:{name:'杖印山河',shape:'single',range:[1,2],hits:[2]}},
+ luo:{cooldown:1,art:'青囊回春針',moves:['青囊回春針'],kind:'heal',shape:'single',range:[0,2],hits:[1],ult:{name:'青囊定脈息',shape:'single',range:[0,2],hits:[2.2]}},
+ feng:{cooldown:3,art:'正一古書本篇',moves:['引風化劍','清泉映月'],kind:'damage',shape:'single',range:[1,4],hits:[1.3],ult:{name:'枯木迎霜',shape:'single',range:[1,4],hits:[1.4,.84]}},
+ li:{cooldown:2,art:'紅羅血刃',moves:['血羅穿喉','鴆羽穿肌','枯魂噬骨','血羅蝕魂','紅羅血痕'],kind:'damage',shape:'single',range:[1,1],hits:[1.4],ult:{name:'夜影噬心',shape:'single',range:[1,3],hits:[2.2]}},
+ blade:{cooldown:3,art:'家傳刀法',moves:['砍刀','斜劈','反手刀'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:null},
+ bow:{cooldown:3,art:'家傳弓術',moves:['放箭','連珠箭','穿心箭'],kind:'damage',shape:'single',range:[3,5],hits:[.7,.7],ult:null},
+ boss:{cooldown:4,art:'怒牛破嶽刀',moves:['怒牛連斬','破嶽連環','怒牛踏嶽','裂嶽連斬'],kind:'damage',shape:'single',range:[1,1],hits:[2],ult:{name:'怒牛歸嶽斬',shape:'single',range:[1,1],hits:[2.8]}}
+});
+const BASE_SKILLS=Object.freeze({daofa:['str','cou',1.5],jianfa:['str','agi',1.5],anqi:['agi','will',1],gunfa:['str','will',1.5],cishu:['agi','cou',1.2],dianxue:['agi','wis',1],qiangfa:['str','cou',1.5],gongshu:['agi','will',1.2]});
+const ALLY_STATS=Object.freeze({
+ nie:{str:18,agi:18,con:9,wis:7,spr:6,will:18,cou:18,app:13,luk:13},
+ gu:{str:20,con:9,agi:16,cou:12,will:11,wis:18,spr:18,app:8,luk:8},
+ wu:{str:20,agi:12,con:16,wis:9,spr:8,will:16,cou:18,luk:8,app:13},
+ luo:{str:9,agi:15,con:16,wis:20,spr:13,will:15,cou:8,luk:12,app:12},
+ feng:{str:8,con:10,agi:14,cou:18,will:10,wis:20,spr:20,app:12,luk:8},
+ li:{str:13,agi:19,con:13,wis:8,spr:16,will:16,cou:16,luk:10,app:9}
+});
+const ENEMY_STATS=Object.freeze({
+ blade:{str:16,con:13,agi:12,cou:16,will:13,wis:12,spr:12,app:13,luk:13},
+ bow:{str:12,con:11,agi:16,cou:13,will:16,wis:13,spr:13,app:13,luk:13},
+ boss:{str:19,con:16,agi:11,cou:18,will:14,wis:10,spr:10,app:11,luk:11}
+});
+const ALLY_SKILLS=Object.freeze({nie:'qiangfa',gu:'jianfa',wu:'gunfa',luo:'dianxue',feng:'jianfa',li:'cishu'});
+function combatProfile(u){const kind=u.boss?'boss':u.weapon==='弓'?'bow':'blade';return {stats:ALLY_STATS[u.id]||ENEMY_STATS[kind],level:u.side==='ally'?LEVEL_ALLY:u.boss?12:9,combat:ALLY_SKILLS[u.id]||(kind==='bow'?'gongshu':'daofa')};}
+function attackValue(u){const [a,b,m]=BASE_SKILLS[u.combat];return (7+u.level)*(1+u.level/100)*m*(1+(u.stats[a]+u.stats[b])/100);}
+function defenseValue(u){return u.level*(1+2*u.stats.con/100)*(1+u.level/100);}
+function maxHp(u){if(u.side==='enemy')return 28+u.stats.con*4+u.level*4;return Math.round((60+u.stats.con*6+u.level*8)*(u.id==='nie'?MARTIAL.hpBonus:1));}
+function isRanged(u){return ['anqi','gongshu','dianxue'].includes(u.combat);}
+function hitChance(u){return isRanged(u)?Math.min(1,.70+u.level*.0015*(1+(u.stats.cou+u.stats.agi)/100)):1;}
+// 4.0 dodgeSlotLevel：依門派模組決定兩門身法等級（[閃躲縱躍,聽聲辨位]，1＝等於角色等級，0＝沒有）；敵人一般為0
+const DODGE_SLOTS={nie:[0,0],gu:[1,0],wu:[0,1],luo:[1,0],feng:[1,0],li:[1,1]};
+function dodgeChance(v,u){const ds=v.stats,as=u.stats,l=v.level,sl=v.side==='enemy'?[0,0]:(DODGE_SLOTS[v.id]||[1,0]);
+ const shanduo=.82*l*(ds.luk+ds.agi)/100+l*sl[0]*(1+(ds.luk+ds.agi)/100);
+ const tingsheng=.82*l*(ds.agi+ds.will)/100+l*sl[1]*(1+(ds.agi+ds.will)/100);
+ const ranged=['anqi','gongshu'].includes(u.combat),defenderPower=ranged?tingsheng*.7+shanduo*.3:tingsheng*.3+shanduo*.7;
+ const [a,b]=BASE_SKILLS[u.combat],attackerPower=u.level*(1+(as[a]+as[b])/100);
+ return Math.min(.99,.6*defenderPower/(defenderPower+attackerPower+.001));
+}
+function critChance(u){return ['anqi','gongshu'].includes(u.combat)?Math.max(.03,Math.min(.10,u.level/20/100)):0;}
+function chaizhaoReduction(v,u,arrayBonusPct,rng){const dl=v.side==='enemy'?0:v.level,al=u.level;
+ const activateRate=Math.min(100,dl/10+Math.max(0,dl-al)*((v.stats.will+v.stats.cou)/3)/100+(arrayBonusPct||0)*100);
+ if(rng()*100>activateRate)return 0;
+ return Math.max(0,Math.min(100,Math.max(0,Math.min(100,dl-al/2))*(.85+rng()*.3)))/100;
+}
+function cooldownActions(u){return u.skillCd;}
+const DIRECTIONS = Object.freeze([{id:'up',dx:0,dy:-1,label:'↑'},{id:'down',dx:0,dy:1,label:'↓'},{id:'left',dx:-1,dy:0,label:'←'},{id:'right',dx:1,dy:0,label:'→'}]);
+// 角色專屬圖：檔名 assets/chibi/{key}4_{dir}_{pose}.png；尚未產好的角色暫用聶寒圖＋色調
+const SPRITE_READY=['nie','gu','wu','luo','feng','li','blade','bow','boss'];const SPRITE_NO_BACK=['blade','bow','boss'];
+// 暫缺的方向改用其他方向的圖（弓手側面尚未產出，2026-12-05 Codex 額度用完）
+const SPRITE_DIR_FALLBACK={};const STANCE_READY=['nie','gu','wu','luo','feng','li','blade','bow','boss'];// 戰鬥架勢待機（S8）已切好的角色
+function spriteKey(u){return u.id.replace(/\d+$/,'');}
+function spriteSetFor(u){const k=SPRITE_READY.includes(spriteKey(u))?spriteKey(u):'nie';return Object.fromEntries(['front','back','side'].map(dir=>{const d=(SPRITE_DIR_FALLBACK[k]||{})[dir]||(SPRITE_NO_BACK.includes(k)&&dir==='back'?'front':dir),f=n=>`assets/chibi/${k}4_${d}_${n}.png`;return [dir,{idle:[0,1,2,3].map(i=>STANCE_READY.includes(k)?`assets/chibi/${k}5_${d}_idle${i}.png`:f('idle'+i)),step:f('step'),step2:f('step2'),attackPrep:f('thrustprep'),attack:f('thrust'),sweepPrep:f('sweepprep'),sweep:f('sweep'),hurt:f('hurt'),down:f('down')}];}));}
+const SPRITES=spriteSetFor({id:'nie'});
+const ART={nie:['portrait_nie.jpg','基礎槍法'],gu:['portrait_gu.jpg','基礎劍法'],wu:['portrait_wuxin.jpg','基礎棍法'],luo:['portrait_luo.jpg','基礎拳腳'],feng:['portrait_fengxuan.png','基礎劍法'],li:['portrait_liyu.jpg','基礎刺術']};
+const UNIT_DATA = [
+ {id:'nie',name:'聶寒',side:'ally',weapon:'槍',range:2,sprite:'nie_back',tint:'none',x:2,y:4,skill:'軍槍訣',ultName:'摧鋒裂軍陣',passives:['定心訣','穿陣步']},
+ {id:'gu',name:'顧曉陽',side:'ally',weapon:'劍',range:1,sprite:'nie_back',tint:'hue-rotate(40deg) saturate(.7)',x:3,y:4},
+ {id:'wu',name:'無心',side:'ally',weapon:'棍',range:2,sprite:'nie_back',tint:'hue-rotate(100deg) saturate(.55)',x:1,y:4},
+ {id:'luo',name:'洛軒',side:'ally',weapon:'無（其他）',range:1,sprite:'nie_back',tint:'hue-rotate(180deg) saturate(.65)',x:2,y:6},
+ {id:'feng',name:'封玄',side:'ally',weapon:'劍',range:1,sprite:'nie_back',tint:'hue-rotate(230deg) saturate(.6)',x:4,y:5},
+ {id:'li',name:'厲雨',side:'ally',weapon:'短刃',range:1,sprite:'nie_back',tint:'hue-rotate(290deg) saturate(.75)',x:0,y:5},
+ ...['甲','乙','丙'].map((v,i)=>({id:'blade'+i,name:'刀客'+v,side:'enemy',weapon:'刀',range:1,sprite:'nie_front',tint:'sepia(.65) saturate(.7) hue-rotate(330deg) brightness(.75)',x:1+i,y:2})),
+ ...['甲','乙'].map((v,i)=>({id:'bow'+i,name:'弓手'+v,side:'enemy',weapon:'弓',range:5,sprite:'nie_front',tint:'sepia(.8) saturate(.55) hue-rotate(340deg) brightness(.8)',x:4*i,y:1})),
+ {id:'boss',name:'頭目',side:'enemy',weapon:'刀',range:1,sprite:'nie_front',tint:'sepia(.85) saturate(.75) hue-rotate(330deg) brightness(.65)',x:2,y:0,boss:true}
+].map(u=>({...combatProfile(u),move:RULES.move+(u.id==='li'?1:0),skill:'',skillCd:0,skillArea:null,ultName:'',rage:0,passives:[],...u,sprite:spriteSetFor(u),tint:SPRITE_READY.includes(spriteKey(u))?'none':u.tint,facing:u.side==='ally'?'back':'front',flip:false,portrait:ART[u.id]?'assets/'+ART[u.id][0]:null,actionName:ART[u.id]?.[1]||(u.boss?'重擊':u.weapon==='弓'?'射':'斬')}));
+const DEFAULT_PLACEMENT = UNIT_DATA.filter(u=>u.side==='ally').map(({id,x,y})=>({id,x,y}));
+// 站位讀自門人頁「編隊」第 1 隊（5 欄×3 排：前排＝離敵最近的 y=4，中 y=5，後 y=6）；沒存過就用編隊頁預設隊伍
+const TEAM_KEY='jfxyl6_teams',FORMATION_DEFAULT={1:'wu',2:'nie',3:'gu',5:'li',9:'feng',12:'luo'};
+function formationPlacement(){let t=null;try{t=JSON.parse(localStorage.getItem(TEAM_KEY)||'null')?.[0];}catch(e){t=null;}if(!t||typeof t!=='object'||!Object.keys(t).length)t=FORMATION_DEFAULT;const list=Object.entries(t).map(([i,id])=>({id,x:Number(i)%5,y:4+Math.floor(Number(i)/5)})).filter(p=>Number.isInteger(p.x)&&p.y>=4&&p.y<=6&&UNIT_DATA.some(u=>u.id===p.id&&u.side==='ally'));return list.length?list:DEFAULT_PLACEMENT;}
+const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+const alive=s=>s.units.filter(u=>u.hp>0);
+const current=s=>s.units.find(u=>u.id===s.actor);
+const at=(s,x,y)=>alive(s).find(u=>u.x===x&&u.y===y);
+function makeState(seed,placement=DEFAULT_PLACEMENT){return {phase:'setup',seed:seed>>>0,rng:seed>>>0,units:UNIT_DATA.filter(u=>u.side!=='ally'||placement.some(p=>p.id===u.id)).map((u,i)=>({...u,stats:{...u.stats},atk:attackValue(u),def:defenseValue(u),spd:u.stats.agi,passives:[...u.passives],statuses:[],sureBless:false,...(placement.find(p=>p.id===u.id)||{}),hp:maxHp(u),maxHp:maxHp(u),gauge:0,index:i})),actor:null,count:0,moved:false,afterActionMove:false,effects:[],events:{dodges:0,crits:0,parries:0},logs:[],winner:null,placement:placement.map(p=>({...p}))};}
+function random(s){let t=s.rng=(s.rng+0x6D2B79F5)>>>0;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}
+function attackRange(u){return spriteKey(u)==='bow'?[3,5]:[1,u.range];}
+function inRange(u,v,range){const d=distance(u,v);return d>=range[0]&&d<=range[1];}
+function targets(s,u){return alive(s).filter(v=>v.side!==u.side&&inRange(u,v,attackRange(u))).sort((a,b)=>a.hp-b.hp||distance(u,a)-distance(u,b)||a.index-b.index);}
+function moves(s,u){const out=[],seen=new Set([`${u.x},${u.y}`]),q=[{x:u.x,y:u.y,d:0}];for(let i=0;i<q.length;i++){const p=q[i];if(p.d>=u.move)continue;for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){const x=p.x+dx,y=p.y+dy,key=`${x},${y}`;if(x<0||y<0||x>=RULES.cols||y>=RULES.rows||seen.has(key)||at(s,x,y))continue;seen.add(key);const next={x,y,d:p.d+1};out.push({x,y});q.push(next);}}return out;}
+function selectNext(s){const list=alive(s);if(!list.length)return null;const speed=u=>u.spd*(u.id==='gu'?1.1:1);const dt=Math.max(0,Math.min(...list.map(u=>(100-u.gauge)/speed(u))));for(const u of list)u.gauge=Math.min(100,u.gauge+speed(u)*dt);const ready=list.filter(u=>u.gauge>=100-1e-8).sort((a,b)=>speed(b)-speed(a)||(a.side===b.side?0:a.side==='ally'?-1:1)||a.index-b.index);s.actor=ready[0].id;s.moved=false;s.afterActionMove=false;s.count++;return ready[0];}
+function preview(s,n=8){const clone={...s,units:s.units.map(u=>({...u}))},out=[];if(clone.actor&&current(clone)?.hp>0){out.push(clone.actor);current(clone).gauge=0;clone.actor=null;}while(out.length<n&&alive(clone).length){const u=selectNext(clone);out.push(u.id);u.gauge=0;clone.actor=null;}return out;}
+function writeLog(s,parts){s.logs.push(parts);if(s.logs.length>RULES.logLimit)s.logs.shift();}
+function namePart(u){return {text:u.name,side:u.side};}
+function moveUnit(s,u,x,y){if(s.phase!=='battle'||s.actor!==u.id||(s.moved&&!s.afterActionMove)||!moves(s,u).some(p=>p.x===x&&p.y===y))return false;u.x=x;u.y=y;s.moved=true;s.afterActionMove=false;return true;}
+function gainRage(u,n){u.rage=Math.min(100,(u.rage||0)+n);}
+const PASSIVE_NAMES={nie:{parry:['橫盾引朔風','旋身合戍陣','側步讓鋒芒','沉腰避重擊','卷戈化來勢','引雁避鋒銳'],dodge:['穿陣避鋒','遊隙步','穿陣遊龍']},gu:{parry:['沐光','含輝','凝曦'],dodge:['躍曦','掠光','追暉']},wu:{parry:['鎮嶽','聽鐸辨機','歸靜','杖底無爭','卸厄渡劫','一杖忘機'],dodge:['渡雲身法']},luo:{dodge:['青囊縱','懸壺躍','渡厄步']},feng:{dodge:['天一引','罡風引步','虛步引罡','罡氣隱形','道訣引罡','天罡遁跡']},li:{dodge:['血影遁形','夜羅隱蹤','鴆羽翻身','枯影遁光','血羅遁影','紅羅夜遁']}};
+function passive(s,u,seal,name,effectText){s.effects.push({type:'passive',id:u.id,seal,name,effectText});}
+function passiveDefense(s,u,type,effectText){const names=PASSIVE_NAMES[u.id]?.[type]||(type==='dodge'?null:[SKILL_DEFS[spriteKey(u)].art]);if(!names)return;passive(s,u,'防',names[((s.rng^(u.index*2654435761))>>>0)%names.length],effectText);}
+function status(u,key){return u.statuses?.find(x=>x.key===key);}
+function applyStatus(s,u,key,name,kind,value,remain,tag){let x=status(u,key);if(x){x.value=value;x.remain=remain;x.fresh=s.actor===u.id;}else{ x={key,name,kind,value,remain,fresh:s.actor===u.id};if(tag)x.tag=tag;u.statuses.push(x);}s.effects.push({type:'status',id:u.id,text:name});return x;}
+function removeStatus(u,key){u.statuses=u.statuses.filter(x=>x.key!==key);}
+function tickStatuses(u){for(const x of u.statuses){if(x.fresh)x.fresh=false;else x.remain--;}u.statuses=u.statuses.filter(x=>x.remain>0);}
+function actualTarget(s,u,v){if(u.side==='enemy'&&v.side==='ally'&&v.id!=='wu'){const w=s.units.find(x=>x.id==='wu'&&x.hp>0);if(w&&status(w,'guard')&&distance(w,v)===1){passive(s,w,'攻','杖印山河','承傷');return w;}}return v;}
+function onTurnStart(s){while(s.phase==='battle'&&s.actor){const u=current(s);if(!u||u.hp<=0){if(checkEnd(s))return;selectNext(s);continue;}
+  if(u.id==='feng'&&random(s)<.3){applyStatus(s,u,'clear','清心守一','buff',.15,2).fresh=false;passive(s,u,'輔','清心守一','傷害+15%');}
+  if(status(u,'poison')){const n=Math.max(1,Math.round(u.maxHp*.04));u.hp=Math.max(0,u.hp-n);s.effects.push({type:'poison',id:u.id,amount:n});if(u.hp===0){writeLog(s,[namePart(u),{text:' 中毒倒下'}]);for(const w of alive(s))if(w.side===u.side)gainRage(w,RULES.rageAllyDown);u.gauge=0;s.actor=null;if(checkEnd(s))return;selectNext(s);continue;}}
+  if(status(u,'stun')){s.effects.push({type:'status',id:u.id,text:'暈眩'});removeStatus(u,'stun');finishTurn(s);return;}return;}}
+function damageAmount(u,v,roll,critical=false,reduction=0,ignoreDef=0){const reducedAttack=u.atk*(critical?1.5:1)*(1-reduction);
+ const minDamage=Math.max(1,Math.round(reducedAttack*MIN_DAMAGE_PCT));
+  const defense=v.def*(1+(status(v,'staffDef')?.value||0))*(v.id==='wu'?1.15:1);
+  return Math.max(1,Math.round(Math.max(minDamage,reducedAttack-defense*(1-ignoreDef))*(.85+roll*.3)));
+}
+function dealDamage(s,u,v,multipliers=[1],ignoreDef=0,skillKey='normal'){
+  v=actualTarget(s,u,v);
+ v.lastBlocked=false;v.lastCritical=false;v.lastAvoided=null;
+ // 4.0: hit -> dodge -> crit -> parry attack reduction -> defense/floor -> variance.
+ const missed=random(s)>hitChance(u),dodged=!missed&&random(s)<dodgeChance(v,u);
+  if(missed||dodged){v.lastAvoided=dodged?'閃避':'未命中';if(dodged){s.events.dodges++;if(v.id==='feng')v.sureBless=true;let effect='閃避';if(v.id==='luo'&&random(s)<.25){const healed=Math.min(v.maxHp-v.hp,healAmount(v,1));v.hp+=healed;if(healed>0)effect=`閃避·療傷 ${healed}`;}passiveDefense(s,v,'dodge',effect);}
+  writeLog(s,[namePart(u),{text:' → '},namePart(v),{text:' '+v.lastAvoided}]);
+   return {id:v.id,amount:0,parts:[],blocked:false,critical:false,avoided:v.lastAvoided};
+ }
+ const critical=random(s)<critChance(u);
+  const reduction=chaizhaoReduction(v,u,v.id==='nie'?MARTIAL.parryBonus:0,()=>random(s));
+  const blocked=reduction>0,base=damageAmount(u,v,random(s),critical,reduction,ignoreDef),parts=[];
+  if(critical)s.events.crits++;if(blocked){s.events.parries++;passiveDefense(s,v,'parry','拆招');}
+  v.lastBlocked=blocked;v.lastCritical=critical;
+   const attackBonus=1+(status(u,'bless')?.value||0),clearBonus=u.id==='feng'&&skillKey!=='normal'&&status(u,'clear')?1.15:1,damageReduce=1-(status(v,'bossShield')?.value||0);
+   for(const multiplier of multipliers){if(v.hp<=0)break;const amount=Math.max(1,Math.round(base*multiplier*attackBonus*clearBonus*damageReduce));v.hp=Math.max(0,v.hp-amount);parts.push(amount);}
+  const amount=parts.reduce((n,x)=>n+x,0);
+ if(v.hp>0)gainRage(v,RULES.rageHurt*(v.id==='nie'?MARTIAL.hurtRage:1));
+ else for(const w of alive(s))if(w.side===v.side)gainRage(w,RULES.rageAllyDown);
+ writeLog(s,[namePart(u),{text:' → '},namePart(v),{text:` −${amount}${blocked?' 格擋':''}`}]);
+  if(amount>0&&u.id==='li'&&random(s)<.3){applyStatus(s,v,'poison','中毒','debuff',.04,3,'poison');passive(s,u,'輔','蝕骨毒經','中毒');}
+  if(amount>0&&v.id==='wu'&&distance(u,v)===1){const reflected=Math.max(1,Math.round(amount*.2));u.hp=Math.max(0,u.hp-reflected);passive(s,v,'防','渡雲身法',`反彈 ${reflected}`);s.effects.push({type:'reflect',id:u.id,amount:reflected});if(u.hp===0){writeLog(s,[namePart(u),{text:' 倒下'}]);for(const w of alive(s))if(w.side===u.side)gainRage(w,RULES.rageAllyDown);}}
+  if(v.hp===0)writeLog(s,[namePart(v),{text:' 倒下'}]);return {id:v.id,amount,parts,blocked,critical,reduction,avoided:null};
+}
+function hit(s,u,v){if(s.phase!=='battle'||s.castThisTurn||u.id!==s.actor||u.hp<=0||v.hp<=0||u.side===v.side||!inRange(u,v,attackRange(u)))return null;const result=dealDamage(s,u,v);s.lastHitTarget=result.id;gainRage(u,RULES.rageAct);if(u.id==='gu'&&result.amount>0){gainRage(u,6);passive(s,u,'輔','納陽蓄銳','怒氣+6');}return result.amount;}
+function healAmount(u,mult){return Math.round((20+u.level*2)*(1+(u.stats.will+u.stats.wis)/40)*mult*(u.id==='luo'?1.1:1));}
+function canMartial(s,u){return s.phase==='battle'&&!!SKILL_DEFS[spriteKey(u)]&&s.actor===u.id&&u.hp>0&&u.skillCd<=0&&!s.castThisTurn;}
+function activeSkill(u){const def=SKILL_DEFS[spriteKey(u)];return u.rage>=MARTIAL.rageMax&&def.ult?def.ult:def;}
+function blinkLanding(s,u,v){const enemies=alive(s).filter(w=>w.side!==u.side&&w.id!==v.id);return [[0,-1],[0,1],[-1,0],[1,0]].map(([dx,dy])=>({x:v.x+dx,y:v.y+dy})).filter(p=>p.x>=0&&p.y>=0&&p.x<RULES.cols&&p.y<RULES.rows&&!at(s,p.x,p.y)).sort((a,b)=>enemies.filter(w=>distance(a,w)===1).length-enemies.filter(w=>distance(b,w)===1).length||distance(b,u)-distance(a,u)||a.y-b.y||a.x-b.x)[0]||null;}
+function skillTargetable(s,u,v,skill){return inRange(u,v,skill.range)&&!(SKILL_DEFS[spriteKey(u)].kind==='heal'&&v.hp>=v.maxHp)&&!(u.id==='li'&&skill===SKILL_DEFS.li.ult&&!blinkLanding(s,u,v));}
+function skillCells(u,direction,ultimate=u.rage>=MARTIAL.rageMax){
+ const d=DIRECTIONS.find(d=>d.id===direction);if(!d)return [];
+ const out=[];for(let depth=1;depth<=MARTIAL.range;depth++){
+  const width=ultimate?depth:0;for(let offset=-width;offset<=width;offset++){
+   const x=u.x+d.dx*depth-d.dy*offset,y=u.y+d.dy*depth+d.dx*offset;
+   if(x>=0&&x<RULES.cols&&y>=0&&y<RULES.rows)out.push({x,y,depth});
+  }
+ }return out;
+}
+function skillTargets(s,u,direction){const cells=skillCells(u,direction);return alive(s).filter(v=>v.side!==u.side&&cells.some(p=>p.x===v.x&&p.y===v.y));}
+function bestMartial(s,u){if(!canMartial(s,u))return null;
+  const def=SKILL_DEFS[spriteKey(u)],skill=activeSkill(u);
+  if(skill.shape==='single'){
+   const list=alive(s).filter(v=>v.side===(def.kind==='heal'?u.side:(u.side==='ally'?'enemy':'ally'))&&skillTargetable(s,u,v,skill));
+   if(def.kind==='heal')return list.filter(v=>v.hp<v.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.index-b.index).map(v=>({targetId:v.id}))[0]||null;
+   return list.map(v=>({targetId:v.id,estimated:damageAmount(u,v,.5,false,0,skill.ignoreDef||0)*skill.hits.reduce((n,x)=>n+x,0),hp:v.hp,index:v.index,rear:u.id==='li'&&skill===SKILL_DEFS.li.ult&&spriteKey(v)==='bow'?1:0,priority:u.id==='boss'&&skill===def.ult&&(v.id==='luo'||v.id==='feng')?1:0})).sort((a,b)=>b.priority-a.priority||b.rear-a.rear||Number(b.estimated>=b.hp)-Number(a.estimated>=a.hp)||a.hp-b.hp||a.index-b.index)[0]||null;
+  }
+  return DIRECTIONS.map(d=>({direction:d.id,targets:skillTargets(s,u,d.id)})).filter(p=>p.targets.length).map(p=>({...p,damage:p.targets.reduce((n,v)=>n+Math.min(v.hp,damageAmount(u,v,.5)*skill.hits.reduce((a,b)=>a+b,0)),0)})).sort((a,b)=>b.damage-a.damage||b.targets.length-a.targets.length)[0]||null;
+}
+function castSkill(s,u,choice){
+  if(!canMartial(s,u))return null;
+  const def=SKILL_DEFS[spriteKey(u)],skill=activeSkill(u),ultimate=skill===def.ult;
+  let cells=[],victims=[],direction=choice?.direction,targetId=choice?.targetId;
+  if(skill.shape==='single'){
+   const v=alive(s).find(v=>v.id===targetId);
+    if(!v||v.side!==(def.kind==='heal'?u.side:(u.side==='ally'?'enemy':'ally'))||!(choice?.landing&&u.id==='li'&&ultimate&&distance(u,v)===1||skillTargetable(s,u,v,skill)))return null;
+    if(u.id==='li'&&ultimate&&!choice?.landing){const p=blinkLanding(s,u,v);u.x=p.x;u.y=p.y;}
+   victims=[v];cells=[{x:v.x,y:v.y}];const dx=v.x-u.x,dy=v.y-u.y;if(dx||dy){u.facing=Math.abs(dx)>Math.abs(dy)?'side':dy<0?'back':'front';u.flip=Math.abs(dx)>Math.abs(dy)&&dx<0;}
+  }else{
+   const d=DIRECTIONS.find(d=>d.id===direction);if(!d)return null;
+   cells=skillCells(u,direction,ultimate);victims=skillTargets(s,u,direction);
+   u.facing=d.dy<0?'back':d.dy>0?'front':'side';u.flip=d.dx<0;
+  }
+ u.skillCd=def.cooldown;s.castThisTurn=true;
+  const move=def.moves.includes(choice?.move)?choice.move:def.moves[Math.floor(random(s)*def.moves.length)];
+  const hits=victims.map(v=>{
+   if(def.kind==='damage')return dealDamage(s,u,v,skill.hits,skill.ignoreDef||0,ultimate?'ult':'art');
+   const parts=[];
+   for(const mult of skill.hits){if(v.hp>=v.maxHp)break;const amount=Math.min(v.maxHp-v.hp,healAmount(u,mult));v.hp+=amount;parts.push(amount);}
+   const amount=parts.reduce((n,x)=>n+x,0);if(amount>0&&u.id==='luo'&&random(s)<.5){const bad=v.statuses.find(x=>x.tag==='poison'||x.tag==='internal');if(bad){removeStatus(v,bad.key);passive(s,u,'輔','固本培元',`解除${bad.name}`);s.effects.push({type:'status',id:v.id,text:`解除${bad.name}`});}}writeLog(s,[namePart(u),{text:' → '},namePart(v),{text:` +${amount}`}]);return {id:v.id,amount,parts,heal:true,avoided:null};
+  });
+  if(u.hp>0&&u.id==='wu'){if(ultimate)applyStatus(s,u,'guard','杖印山河','buff',1,2);else if(hits.some(h=>h.amount>0)){applyStatus(s,u,'staffDef','防禦+20%','buff',.2,2);}}
+  if(u.hp>0&&u.id==='feng'&&!ultimate&&hits.some(h=>h.amount>0)){const blessed=u.sureBless||random(s)<.3;u.sureBless=false;if(blessed){applyStatus(s,u,'bless','正一增益','buff',.1,2);passive(s,u,'攻','正一增益','攻擊+10%');}}
+  if(u.id==='boss'){if(ultimate){for(const h of hits)if(h.amount>0)applyStatus(s,s.units.find(v=>v.id===h.id),'stun','暈眩','debuff',1,1);}else if(u.hp>0)applyStatus(s,u,'bossShield','受到傷害-20%','buff',.2,2);}
+ // A cast earns action rage once if it hits; an ultimate consumes all rage last.
+   if(hits.some(h=>h.amount>0)){gainRage(u,RULES.rageAct);if(u.id==='gu'&&def.kind==='damage'){gainRage(u,6);passive(s,u,'輔','納陽蓄銳','怒氣+6');}}if(ultimate)u.rage=0;
+   if(u.id==='li'&&!checkEnd(s))s.afterActionMove=true;
+  return {ultimate,direction,targetId,cells,hits,move,name:ultimate?skill.name:move,kind:def.kind};
+}
+function castMartial(s,u,direction){return castSkill(s,u,{direction});}
+function checkEnd(s){const sides=new Set(alive(s).map(u=>u.side));if(sides.size<2){s.phase='ended';s.winner=sides.has('ally')?'ally':'enemy';return true;}return false;}
+function finishTurn(s){const u=current(s);if(u){u.gauge=0;if(u.skillCd>0&&!s.castThisTurn)u.skillCd=Math.max(0,u.skillCd-1);tickStatuses(u);}s.castThisTurn=false;s.actor=null;if(!checkEnd(s)){selectNext(s);onTurnStart(s);}}
+function begin(s){if(s.phase!=='setup')return false;s.placement=s.units.filter(u=>u.side==='ally').map(({id,x,y})=>({id,x,y}));s.logs=[];s.phase='battle';selectNext(s);onTurnStart(s);return true;}
+function attackChoice(s,u){const list=targets(s,u);return list.map(v=>({v,damage:damageAmount(u,v,.5)})).sort((a,b)=>Number(b.damage>=b.v.hp)-Number(a.damage>=a.v.hp)||a.v.hp-b.v.hp||a.v.index-b.v.index)[0]?.v||null;}
+function postMoveChoice(s,u){const enemies=alive(s).filter(v=>v.side!==u.side),spots=[{x:u.x,y:u.y},...moves(s,u)];const best=spots.sort((a,b)=>enemies.filter(v=>distance(a,v)===1).length-enemies.filter(v=>distance(b,v)===1).length||Math.min(...enemies.map(v=>distance(b,v)))-Math.min(...enemies.map(v=>distance(a,v)))||a.y-b.y||a.x-b.x)[0];return best&&(best.x!==u.x||best.y!==u.y)?best:null;}
+function aiPlan(s,u){const enemies=alive(s).filter(v=>v.side!==u.side),friends=alive(s).filter(v=>v.side===u.side),key=spriteKey(u),injured=key==='luo'?friends.filter(v=>v.hp<v.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.index-b.index):[];
+ const adjacent=enemies.some(v=>distance(u,v)===1),skill=bestMartial(s,u),attack=attackChoice(s,u);
+ if(key==='luo'&&injured.length&&skill)return {skill};
+ if(key==='luo'&&!injured.length&&attack&&!adjacent)return {target:attack.id};
+ if(key!=='luo'&&skill&&!(key==='bow'&&adjacent))return {skill};
+ if(key!=='luo'&&attack&&!(key==='bow'&&adjacent))return {target:attack.id};
+ const spots=moves(s,u),focus=injured[0],weakFriend=friends.filter(v=>v.id!==u.id).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.index-b.index)[0];
+ const ranked=spots.map(p=>{const here={...u,x:p.x,y:p.y},near=Math.min(...enemies.map(v=>distance(p,v))),adj=enemies.filter(v=>distance(p,v)===1).length,canHeal=focus&&injured.some(v=>inRange(here,v,activeSkill(u).range)),canHit=enemies.some(v=>inRange(here,v,canMartial(s,u)?activeSkill(u).range:attackRange(u))&&(!canMartial(s,u)||key!=='li'||activeSkill(u)!==SKILL_DEFS.li.ult||blinkLanding(s,here,v)));return {...p,near,adj,canHeal,canHit,guard:weakFriend&&distance(p,weakFriend)===1,ideal:enemies.some(v=>distance(p,v)>=1&&distance(p,v)<=4)&&!adj};});
+ let pick;
+ if(key==='luo'){pick=ranked.filter(p=>!p.adj&&(focus?p.canHeal:p.canHit)).sort((a,b)=>focus?distance(a,focus)-distance(b,focus)||b.near-a.near:b.near-a.near)[0];if(!pick&&focus)pick=ranked.filter(p=>!p.adj).sort((a,b)=>distance(a,focus)-distance(b,focus))[0];if(!pick)pick=ranked.filter(p=>!p.adj).sort((a,b)=>a.near-b.near)[0]||'stay';}
+ else if(key==='bow'&&adjacent){pick=ranked.filter(p=>p.canHit&&!p.adj).sort((a,b)=>b.near-a.near)[0]||ranked.sort((a,b)=>a.adj-b.adj||b.near-a.near)[0];}
+ else if(key==='feng')pick=ranked.filter(p=>p.ideal&&p.canHit).sort((a,b)=>b.near-a.near)[0]||ranked.filter(p=>p.ideal).sort((a,b)=>b.near-a.near)[0];
+ else if(key==='bow'){const cur=Math.min(...enemies.map(v=>distance(u,v)));pick=ranked.filter(p=>p.canHit).sort((a,b)=>a.adj-b.adj||b.near-a.near)[0]||ranked.filter(p=>p.near>cur).sort((a,b)=>a.adj-b.adj||b.near-a.near)[0]||'stay';}
+ else if(key==='wu'&&weakFriend&&status(u,'guard'))pick=ranked.filter(p=>p.guard&&p.canHit).sort((a,b)=>a.near-b.near)[0]||ranked.filter(p=>p.guard).sort((a,b)=>a.near-b.near)[0];
+ pick=pick||ranked.filter(p=>p.canHit).sort((a,b)=>a.near-b.near||a.y-b.y||a.x-b.x)[0]||ranked.sort((a,b)=>a.near-b.near||a.y-b.y||a.x-b.x)[0];
+ return pick&&pick!=='stay'?{move:{x:pick.x,y:pick.y}}:{};}
+function aiTurn(s){const u=current(s);if(!u||s.phase!=='battle')return;const plan=aiPlan(s,u);if(plan.move)moveUnit(s,u,plan.move.x,plan.move.y);const skill=bestMartial(s,u);if(skill)castSkill(s,u,skill);else{const v=attackChoice(s,u);if(v)hit(s,u,v);}if(s.afterActionMove){const p=postMoveChoice(s,u);if(p)moveUnit(s,u,p.x,p.y);}finishTurn(s);}
+function simulate(n,{auto=true}={},seed=1,placement=DEFAULT_PLACEMENT){if(!Number.isInteger(n)||n<1||n>10000)throw new RangeError('n 必須為 1～10000 的整數');if(!auto)throw new Error('sim 僅支援雙方 AUTO');let wins=0,actions=0,survivors=0,allySurvivors=0,draws=0,dodges=0,crits=0,parries=0;for(let i=0;i<n;i++){const s=makeState((seed+i)>>>0,placement);begin(s);while(s.phase==='battle'&&s.count<=5000)aiTurn(s);dodges+=s.events.dodges;crits+=s.events.crits;parries+=s.events.parries;if(s.phase!=='ended')draws++;if(s.winner==='ally')wins++;actions+=s.phase==='ended'?s.count:s.count-1;survivors+=alive(s).length;allySurvivors+=alive(s).filter(u=>u.side==='ally').length;}return {n,勝率:wins/n,平均行動次數:actions/n,平均閃避次數:dodges/n,平均暴擊次數:crits/n,平均拆招次數:parries/n,平均存活人數:survivors/n,平均我方存活人數:allySurvivors/n,未決場數:draws,seed:seed>>>0};}
+
+// Presentation adapter: simulation above never reads document, window, clocks or animation state.
+let initialSeed=(()=>{const raw=new URLSearchParams(window.location.search).get('seed');return raw!==null&&raw.trim()!==''&&Number.isFinite(Number(raw))?Number(raw)>>>0:(Date.now()^Math.floor(Math.random()*4294967296))>>>0;})();
+let state=makeState(initialSeed,formationPlacement()),selected=null,rangeVisible=false,attackMode=false,auto=false,paused=false,speed=1,busy=false,job=null,dying=null,damageView=null,idleTime=0,previousTime=null;
+const $=id=>document.getElementById(id);
+const nodes={};for(const id of ['cells','pieces','board','queue','count','auto','pause','speed','phase','stats','hint','effects','result','outcome','summary','paused','martial','martial-name','martial-state','martial-banner'])nodes[id]=$(id);
+const skillDying=new Set();
+// A fan can overlap another direction. Assign each clickable tile to the closest axis.
+function aimDirection(u,x,y){return DIRECTIONS.filter(d=>skillCells(u,d.id).some(p=>p.x===x&&p.y===y)).sort((a,b)=>(Math.abs((x-u.x)*a.dy-(y-u.y)*a.dx)-Math.abs((x-u.x)*b.dy-(y-u.y)*b.dx)))[0];}
+function skillAim(s,u,x,y){if(!u||!canMartial(s,u))return null;const def=SKILL_DEFS[spriteKey(u)],skill=activeSkill(u);if(skill.shape!=='single'){const d=aimDirection(u,x,y);return d?{direction:d.id}:null;}const v=at(s,x,y);return v&&v.side===(def.kind==='heal'?u.side:(u.side==='ally'?'enemy':'ally'))&&skillTargetable(s,u,v,skill)?{targetId:v.id}:null;}
+const pieceNodes=new Map(),poses=new Map();
+for(let y=0;y<RULES.rows;y++)for(let x=0;x<RULES.cols;x++){const cell=document.createElement('button');cell.className='cell '+(y<3?'enemyzone':y>3?'allyzone':'');cell.dataset.x=x;cell.dataset.y=y;cell.setAttribute('aria-label',`R${y+1} 第${x+1}欄`);nodes.cells.appendChild(cell);}
+function logLines(container,entries){container.replaceChildren();for(const parts of entries){const line=document.createElement('div');line.className='logline';for(const part of parts){const span=document.createElement('span');span.textContent=part.text;if(part.side)span.className=part.side+'-name';line.appendChild(span);}container.appendChild(line);}}
+function idlePose(){return 'idle'+(Math.floor(idleTime/260)%4);}
+function spritePath(u,pose){const s=u.sprite[u.facing];if(/^idle\d$/.test(pose)){const n=pose==='idle1'?0:pose==='idle2'?1:+pose.slice(4);return s.idle[n%s.idle.length];}return s[pose];}
+function setPose(u,pose){if((pose==='attack'||pose==='sweep')&&pieceNodes.get(u.id)&&u.sprite[u.facing]&&u.sprite[u.facing][pose+'Prep']){poses.set(u.id,pose+'Prep');const pe=pieceNodes.get(u.id).querySelector('img');pe.src=u.sprite[u.facing][pose+'Prep'];pe.style.transform=u.flip?'scaleX(-1)':'';setTimeout(()=>{if(poses.get(u.id)===pose+'Prep'){poses.set(u.id,pose);const el=pieceNodes.get(u.id);if(el){const im=el.querySelector('img');im.src=spritePath(u,pose);}}},110);return;}poses.set(u.id,pose);const el=pieceNodes.get(u.id);if(!el)return;const im=el.querySelector('img');im.src=spritePath(u,pose);im.style.transform=u.flip?'scaleX(-1)':'';}
+function homeFacing(u){return u.side==='ally'?'back':'front';}
+function faceToward(u,dx,dy){if(dx===0&&dy===0)return;if(Math.abs(dx)>Math.abs(dy)){u.facing='side';u.flip=dx<0;}else{u.facing=dy<0?'back':'front';u.flip=false;}}
+function render(){
+ const u=current(state),manual=state.phase==='battle'&&u?.side==='ally'&&!auto&&!busy&&!paused;
+ const reachable=manual&&!attackMode&&(!state.moved||state.afterActionMove)?moves(state,u):[];
+ const aim=manual&&!attackMode&&!state.afterActionMove?targets(state,u):[];
+  const showKey=state.phase==='battle'&&!!u&&!!SKILL_DEFS[spriteKey(u)]&&u.side==='ally'&&!auto;
+ nodes.martial.hidden=!showKey;nodes.martial.disabled=!manual||!canMartial(state,u);
+  const def=showKey?SKILL_DEFS[spriteKey(u)]:null,ultimate=showKey&&!!def.ult&&u.rage>=MARTIAL.rageMax&&u.skillCd<=0;
+ nodes.martial.classList.toggle('ultimate-ready',ultimate);nodes.martial.setAttribute('aria-pressed',String(attackMode));
+  nodes['martial-name'].textContent=ultimate?def.ult.name:(def?.art||'武學');nodes['martial-state'].textContent=u?.skillCd>0?'冷卻 '+cooldownActions(u):ultimate?'絕學':'可施放';
+ nodes.count.textContent=state.count;nodes.auto.innerHTML=ICON.auto+'<span>AUTO</span>';nodes.auto.setAttribute('aria-pressed',String(auto));nodes.pause.innerHTML=paused?ICON.play:ICON.pause;nodes.pause.setAttribute('aria-pressed',String(paused));nodes.speed.innerHTML=ICON.fast+'<span>×'+speed+'</span>';nodes.paused.hidden=!paused;nodes.pause.setAttribute('aria-label',paused?'繼續':'暫停');
+ nodes.phase.textContent=state.phase==='ended'?'結算':u?.side==='ally'?'我方行動':'敵方行動';
+  for(const cell of nodes.cells.children){const x=Number(cell.dataset.x),y=Number(cell.dataset.y),choice=manual&&attackMode?skillAim(state,u,x,y):null;cell.classList.toggle('move',reachable.some(p=>p.x===x&&p.y===y));cell.classList.toggle('target',aim.some(v=>v.x===x&&v.y===y));cell.classList.toggle('in-range',!attackMode&&(rangeVisible||manual)&&state.phase==='battle'&&u&&inRange(u,{x,y},attackRange(u)));const occupant=at(state,x,y);cell.classList.toggle('skill-range',!!choice);cell.classList.toggle('skill-enemy',!!choice&&!!occupant&&occupant.side!==u.side);cell.dataset.direction=choice?.direction?DIRECTIONS.find(d=>d.id===choice.direction).label:'';cell.setAttribute('aria-label',`R${y+1} 第${x+1}欄${occupant?' '+occupant.name:''}${choice?' 施放':''}`);}
+ nodes.pieces.replaceChildren();pieceNodes.clear();
+ for(const v of state.units.filter(v=>v.hp>0||v.id===dying||skillDying.has(v.id))){
+  const el=document.createElement('div');el.className=`unit ${v.side}${v.boss?' boss':''}${v.id===state.actor?' active':''}${v.id===selected?' selected':''}${aim.some(t=>t.id===v.id)?' attackable':''}`;el.style.left=`${v.x/RULES.cols*100}%`;el.style.top=`${v.y/RULES.rows*100}%`;el.style.zIndex=10+v.y*10+v.x;el.dataset.id=v.id;
+  const img=document.createElement('img');img.src=spritePath(v,v.hp<=0?'down':(poses.get(v.id)||idlePose()));img.alt='';img.style.filter=v.tint;if(v.flip)img.style.transform='scaleX(-1)';el.appendChild(img);
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=v.name;el.appendChild(tag);
+  const hp=document.createElement('div');hp.className='hp';const bar=document.createElement('i');bar.style.width=`${100*v.hp/v.maxHp}%`;hp.appendChild(bar);el.appendChild(hp);const rg=document.createElement('div');rg.className='rage-bar'+(v.rage>=100?' full':'');rg.title='怒氣 '+v.rage;const rf=document.createElement('i');rf.style.width=`${v.rage}%`;rg.appendChild(rf);el.appendChild(rg);
+  nodes.pieces.appendChild(el);pieceNodes.set(v.id,el);
+ }
+ nodes.queue.replaceChildren();for(const [i,id] of preview(state).entries()){const v=state.units.find(v=>v.id===id);const el=document.createElement('div');el.className=`portrait ${v.side}${i===0&&state.phase==='battle'?' current':''}`;el.title=v.name;el.setAttribute('aria-label',`${i+1} ${v.name}`);const head=document.createElement('img');head.src='assets/avatars/'+(v.side==='ally'?v.id:'mob')+'.png';head.alt=v.name;el.appendChild(head);nodes.queue.appendChild(el);}
+ const focus=u;
+  const ongoing=focus?.statuses.map(x=>`${x.name}·${x.remain}`)||[];if(focus?.id==='gu')ongoing.unshift('逐光身法 速度+10%');if(focus?.id==='wu')ongoing.unshift('洗塵明心訣 防禦+15%');if(focus?.id==='nie')ongoing.unshift('定心訣 HP+10%');if(focus?.id==='li')ongoing.unshift('紅羅夜影步 移動+1');
+  nodes.stats.textContent=focus?`HP ${focus.hp}/${focus.maxHp} · ${focus.weapon} · 射程 ${attackRange(focus)[0]>1?attackRange(focus).join('～'):focus.range}${ongoing.length?' · '+ongoing.join('／'):''}`:'我方六人 · 敵方六人';
+ nodes.hint.textContent=state.phase==='ended'?'此役已終，可再戰一次。':paused?'已暫停，按繼續恢復行動。':busy?'交鋒中…':u?.side==='enemy'?'敵方正在判斷形勢…':auto?'自動行動中，可隨時關閉 AUTO。':state.afterActionMove?'可再移動一次，點自己結束':state.moved?'點朱砂框敵人出招，或待機。':'點青瓷格移動，點朱砂框敵人出招，點自己待機。';
+  if(manual&&attackMode)nodes.hint.textContent=(sk=>(sk.shape==='single'?'點亮起的目標施放':'點選方向施放')+(sk.name||sk.art)+'，再按一次取消')(activeSkill(u));nodes.hint.title=nodes.hint.textContent;
+ 
+ nodes.result.hidden=state.phase!=='ended';if(state.phase==='ended'){nodes.outcome.textContent=state.winner==='ally'?'勝利':'敗北';nodes.summary.textContent=`行動 ${state.count} 次｜我方存活 ${alive(state).filter(v=>v.side==='ally').length}/${state.units.filter(v=>v.side==='ally').length}｜敵方存活 ${alive(state).filter(v=>v.side==='enemy').length}/${state.units.filter(v=>v.side==='enemy').length}`;}
+ if(job?.update)job.update(Math.min(1,job.elapsed/job.duration));
+  flushEffects(state);
+}
+
+// Effects are owned by the presentation layer, never by hit()/simulate().
+const floating=[];
+function clearFx(){floating.length=0;nodes.effects.replaceChildren();}
+function advanceFx(dt){for(let i=floating.length-1;i>=0;i--){floating[i].age+=dt;floating[i].el.style.animationDelay=-floating[i].age+'ms';if(floating[i].age>=900){nodes.effects.removeChild(floating[i].el);floating.splice(i,1);}}}
+function popFx(target,text,kind){const u=typeof target==='string'?state.units.find(v=>v.id===target):target;if(!u)return null;if(floating.length>=16){const old=floating.shift();nodes.effects.removeChild(old.el);}const el=document.createElement('span');el.className='fx '+kind;el.style.animationPlayState='paused';el.style.animationDelay='0ms';el.textContent=text;el.style.left=((u.x+.5)/RULES.cols*100)+'%';el.style.top=((u.y-.38)/RULES.rows*100)+'%';if(kind==='combo')el.style.marginLeft='20px';if(kind==='status')el.style.top=((u.y-.08)/RULES.rows*100)+'%';nodes.effects.appendChild(el);floating.push({el,age:0});return el;}
+function popDamage(target,amount,critical=false){const u=typeof target==='string'?state.units.find(v=>v.id===target):target;return popFx(u,String(amount),critical||amount>=u?.maxHp*.25?'damage heavy':'damage');}
+function popHitResult(v,h){if(h.avoided){popStatus(v,h.avoided);return;}popDamage(v,h.amount,h.critical);if(h.blocked)popStatus(v,'格擋');if(v.hp<=0)popStatus(v,'倒下');}
+function popHeal(target,amount){return popFx(target,'+'+amount,'heal');}
+function popCombo(target,n){return popFx(target,'×'+n,'combo');}
+function popStatus(target,text){const el=popFx(target,text,'status');if(el)el.style.color=({'倒下':'#d7c3a0','灼燒':'#e49b73','中毒':'#97c459','凍結':'#9fcbd4'})[text]||'#d7c3a0';return el;}
+function passiveTag(u,seal,name,effectText){if(typeof document==='undefined'||!nodes.effects)return null;ensureCutin();const el=document.createElement('div');el.className='passive-tag';const mark=document.createElement('i');mark.textContent=seal;el.appendChild(mark);el.appendChild(document.createTextNode(name+' · '+effectText));nodes.effects.appendChild(el);const c=boardPx(u.x+.5,u.y-.58),w=el.offsetWidth;const offset=[...nodes.effects.querySelectorAll('.passive-tag')].filter(x=>x!==el&&x.dataset.unit===u.id).length;el.dataset.unit=u.id;el.style.left=Math.max(4,Math.min(c.w-w-4,c.x-w/2))+'px';el.style.top=(c.y-offset*30)+'px';setTimeout(()=>el.remove(),1100);return el;}
+function flushEffects(s){if(!s.effects?.length)return;for(const fx of s.effects.splice(0)){const u=s.units.find(x=>x.id===fx.id);if(!u)continue;if(fx.type==='passive')passiveTag(u,fx.seal,fx.name,fx.effectText);else if(fx.type==='poison'){const el=popDamage(u,fx.amount);if(el)el.style.color='#a5cf62';}else if(fx.type==='reflect'){const el=popDamage(u,fx.amount);if(el)el.style.color='#d9ad72';}else if(fx.type==='status')popStatus(u,fx.text);}}
+function demoFx(){const list=alive(state);popDamage(list[0],36);popHeal(list[1]||list[0],24);popCombo(list[2]||list[0],4);popStatus(list[3]||list[0],'中毒');return floating.length;}
+
+function animate(duration,update,done){job={duration,elapsed:0,update,done};if(update)update(0);}
+function resetBattle(){clearFx();skillDying.clear();nodes['martial-banner'].hidden=true;rangeVisible=false;job=null;poses.clear();busy=false;dying=null;damageView=null;attackMode=false;selected=null;paused=false;state=makeState(initialSeed,state.placement);begin(state);render();kickAI();}
+function endAction(wasAI){rangeVisible=false;attackMode=false;if(state.afterActionMove&&state.phase==='battle'){if(wasAI){const u=current(state),p=postMoveChoice(state,u);if(p){showMove(u,p,()=>endAction(true));return;}}else{busy=false;render();return;}state.afterActionMove=false;}const finish=()=>{busy=false;finishTurn(state);render();kickAI();};if(wasAI)animate(RULES.aiWait,null,finish);else finish();}
+function showMove(u,p,done){const old={x:u.x,y:u.y};if(!moveUnit(state,u,p.x,p.y)){done();return;}faceToward(u,u.x-old.x,u.y-old.y);busy=true;render();setPose(u,'step');animate(RULES.moveMs,t=>{const el=pieceNodes.get(u.id);if(t>=.5&&poses.get(u.id)==='step')setPose(u,'step2');if(el){el.style.transform=`translate(${(old.x-u.x)*(1-t)*100}%,${(old.y-u.y)*(1-t)*100}%)`;el.style.zIndex=10+Math.max(old.y,u.y)*10+u.x;}},()=>{render();done();});}
+const FX_FOR_WEAPON={'槍':'spear','劍':'slash','刀':'slash','短刃':'slash','棍':'blunt','弓':'arrow'};
+function playFx(name,cx,cy,{angle=0,scale=1,frameMs=45,delay=0}={}){
+ const box=nodes.effects;if(!box||typeof document==='undefined')return;
+ setTimeout(()=>{const r=box.getBoundingClientRect(),cw=r.width/RULES.cols,ch=r.height/RULES.rows,size=cw*scale;
+  const el=document.createElement('div');el.className='fx-sprite';el.style.width=el.style.height=size+'px';
+  el.style.left=(cx*cw-size/2)+'px';el.style.top=(cy*ch-size/2)+'px';el.style.backgroundImage=`url(assets/fx/fx_${name}.png)`;
+  el.style.transform=`rotate(${angle}deg)`;box.appendChild(el);let i=0;
+  const step=()=>{if(i>5){el.remove();return;}el.style.backgroundPosition=(i*20)+'% 0';i++;setTimeout(step,frameMs);};step();},delay);
+}
+function fxAngle(dx,dy){return Math.atan2(dy,dx)*180/Math.PI;}
+function attackFx(u,v){const dx=v.x-u.x,dy=v.y-u.y,dist=Math.hypot(dx,dy)||1,name=FX_FOR_WEAPON[u.weapon]||'palm',ang=fxAngle(dx,dy);
+ if(name==='blunt'){playFx('blunt',v.x+.5,v.y+.6,{scale:1.3,delay:90});return;}
+ if(name==='arrow'){playFx('arrow',u.x+.5+dx*.5,u.y+.5+dy*.5,{angle:ang,scale:Math.max(1.2,dist*.9),delay:60,frameMs:40});return;}
+ if(name==='spear'){playFx('spear',u.x+.5+dx/dist*Math.min(dist,2)*.6,u.y+.5+dy/dist*Math.min(dist,2)*.6,{angle:ang,scale:1.1+Math.min(dist,2)*.35,delay:90});return;}
+ playFx(name,v.x+.5-dx/dist*.25,v.y+.5-dy/dist*.25,{angle:ang,scale:1.25,delay:90});}
+function hitFx(v,h){if(!h||h.avoided)return;playFx('spark',v.x+.5,v.y+.45,{scale:h.critical?1.5:1.1,frameMs:40});}
+function showAttack(u,v,wasAI){
+ faceToward(u,v.x-u.x,v.y-u.y);busy=true;attackMode=false;render();const marks=markCells([{x:v.x,y:v.y}]);setPose(u,'attack');attackFx(u,v);
+ const dx=v.x-u.x,dy=v.y-u.y,mag=Math.hypot(dx,dy)||1;
+ animate(RULES.attackMs,t=>{const el=pieceNodes.get(u.id);if(el)el.style.transform=`translate(${Math.sin(Math.PI*t)*dx/mag*40}%,${Math.sin(Math.PI*t)*dy/mag*40}%)`;},()=>{
+  setPose(u,'idle1');clearCells(marks);const amount=hit(state,u,v);if(amount===null){if(wasAI)endAction(true);else{busy=false;render();}return;}
+   v=state.units.find(x=>x.id===state.lastHitTarget)||v;popHitResult(v,{amount,blocked:v.lastBlocked,critical:v.lastCritical,avoided:v.lastAvoided});hitFx(v,{critical:v.lastCritical,avoided:v.lastAvoided});dying=v.hp<=0?v.id:null;render();if(!v.lastAvoided)setPose(v,v.hp<=0?'down':'hurt');
+  animate(v.hp<=0?RULES.downMs:RULES.hurtMs,t=>{const el=pieceNodes.get(v.id);if(!el)return;const img=el.querySelector('img');img.style.filter=(v.tint==='none'?'':v.tint)+(t<.4?' brightness(2.7)':'');if(v.hp<=0)el.style.opacity=1-t;},()=>{setPose(v,'idle1');dying=null;damageView=null;render();endAction(wasAI);});
+ });
+}
+// ===== 絕學 Cut-in（古樸版：墨＋朱砂、絹紙字、白速度線）、出招紅底格、畫面震動 =====
+const CUTIN_ART={nie:'assets/cutin/nie.png',gu:'assets/cutin/gu.png',wu:'assets/cutin/wu.png',luo:'assets/cutin/luo.png',feng:'assets/cutin/feng.png',li:'assets/cutin/li.png',boss:'assets/cutin/boss.png'};
+const ULT={cutinMs:1150,castMs:1900,hitStart:.42,hitGap:.07};
+let cutinNodes=null;
+function ensureCutin(){if(cutinNodes||typeof document==='undefined')return cutinNodes;
+ const st=document.createElement('style');st.textContent=`
+.cutin{position:absolute;inset:0;z-index:87;pointer-events:none;overflow:hidden}
+.cutin-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#141a15cc,#060806f2)}
+.cutin-band{position:absolute;left:-25%;width:150%;top:30%;height:27%;transform-origin:0 50%;background:linear-gradient(180deg,#2a1410 0 7%,#8f2a1d 7% 14%,#7a2117 14% 86%,#8f2a1d 86% 93%,#2a1410 93%);box-shadow:0 0 0 3px #15130f,0 10px 30px #000c}
+.cutin-lines{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 22px,#f3ead31f 22px 24px,transparent 24px 61px,#f3ead314 61px 62px);mix-blend-mode:screen}
+.cutin-art{position:absolute;bottom:31%;left:-4%;height:66%;filter:drop-shadow(6px 0 0 #15130f) drop-shadow(0 8px 18px #000c)}
+.cutin-mark{position:absolute;right:6%;top:24%;width:58px;height:58px;border:3px solid #b9322a;color:#b9322a;font:700 20px "DFKai-SB",serif;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);background:#efe4c8e6;letter-spacing:0}
+.martial-banner.ult{top:34%;left:auto;right:3%;width:62%;padding:6px 0;border:0;background:none;color:#f1e6c9;font:700 38px "DFKai-SB","KaiTi",serif;letter-spacing:6px;text-shadow:3px 3px 0 #15130f,-1px -1px 0 #15130f,1px -1px 0 #15130f,-1px 1px 0 #15130f,0 0 12px #000}
+.martial-tag{position:absolute;z-index:6;display:flex;align-items:center;gap:6px;padding:3px 12px 3px 4px;white-space:nowrap;background:linear-gradient(180deg,#f3ead3,#e2d4b2);border:2px solid #15130f;box-shadow:0 4px 10px #000a;color:#15130f;font:700 22px "DFKai-SB","KaiTi",serif;letter-spacing:3px;pointer-events:none;transform-origin:center}.martial-tag i{font-style:normal;display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:#a8261b;color:#f3ead3;font-size:13px;letter-spacing:0;line-height:1}.spear-streak{position:absolute;z-index:3;height:12px;margin-top:-6px;border-radius:6px;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,#f3ead300,#f3ead3cc 25%,#fffdf6 75%,#c33b2e);box-shadow:0 0 10px #f3ead399,0 0 3px #15130f}.strike-cell{position:absolute;width:20%;height:calc(100% / 7);background:#a8261b55;box-shadow:inset 0 0 0 2px #c33b2ecc,inset 0 0 14px #c33b2e88;pointer-events:none;z-index:1}
+.passive-tag{position:absolute;z-index:8;display:flex;align-items:center;gap:4px;padding:2px 7px 2px 3px;white-space:nowrap;background:#eee1c8;border:1px solid #271d18;box-shadow:0 2px 8px #0009;color:#281e19;font:700 13px "DFKai-SB","KaiTi",serif;pointer-events:none}.passive-tag i{font-style:normal;background:#a8261b;color:#fff4da;padding:1px 4px}
+@media (max-width:370px){.martial-banner.ult{font-size:32px;letter-spacing:4px}}`;document.head.appendChild(st);
+ const root=document.createElement('div');root.className='cutin';root.hidden=true;
+ root.innerHTML='<div class="cutin-dim"></div><div class="cutin-band"><div class="cutin-lines"></div></div><img class="cutin-art" alt=""><div class="cutin-mark">絕學</div>';
+ nodes['martial-banner'].before(root);
+ cutinNodes={root,dim:root.children[0],band:root.children[1],lines:root.querySelector('.cutin-lines'),art:root.querySelector('.cutin-art'),mark:root.querySelector('.cutin-mark')};return cutinNodes;}
+function ease(t){return 1-Math.pow(1-Math.max(0,Math.min(1,t)),3);}
+function playCutin(u,name,done){const c=ensureCutin();if(!c){done();return;}
+  const art=CUTIN_ART[u.id]||u.portrait||'';c.art.hidden=!art;if(art)c.art.src=art;c.root.hidden=false;const b=nodes['martial-banner'];b.textContent=name;b.classList.add('ult');b.hidden=false;
+ animate(ULT.cutinMs,t=>{const inn=ease(t/.22),out=t>.84?ease((t-.84)/.16):0;
+  c.dim.style.opacity=String(Math.min(inn,1-out));
+  c.band.style.transform=`rotate(-11deg) scaleX(${inn}) translateX(${out*60}%)`;c.band.style.opacity=String(1-out);
+  c.lines.style.backgroundPosition=`${-t*900}px 0`;
+  c.art.style.transform=`translateX(${(1-ease((t-.04)/.24))*-90+out*-60+t*4}%)`;c.art.style.opacity=String(Math.min(1,t/.08)*(1-out));
+  const nt=ease((t-.18)/.16);b.style.opacity=String(nt*(1-out));b.style.transform=`scale(${1.35-.35*nt}) translateX(${out*40}%)`;
+  c.mark.style.opacity=String(ease((t-.3)/.1)*(1-out));c.mark.style.transform=`rotate(-8deg) scale(${1.6-.6*ease((t-.3)/.1)})`;
+ },()=>{c.root.hidden=true;b.hidden=true;b.classList.remove('ult');b.style.transform='';done();});}
+function showBlink(u,p,done){const old={x:u.x,y:u.y},a=boardPx(old.x+.5,old.y+.5),b=boardPx(p.x+.5,p.y+.5),line=document.createElement('div');line.style.cssText='position:absolute;z-index:7;height:4px;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,#46101600,#7f1727,#ba4550);box-shadow:0 0 10px #8c1d2b;';line.style.left=a.x+'px';line.style.top=a.y+'px';line.style.width=Math.hypot(b.x-a.x,b.y-a.y)+'px';line.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)}rad) scaleX(0)`;nodes.effects.appendChild(line);animate(300,t=>{const el=pieceNodes.get(u.id);if(el)el.style.opacity=String(t<.48?1-t/.48:(t-.48)/.52);line.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)}rad) scaleX(${Math.min(1,t/.68)})`;line.style.opacity=String(t>.7?1-(t-.7)/.3:1);if(t>=.5&&u.x===old.x&&u.y===old.y){u.x=p.x;u.y=p.y;render();}},()=>{u.x=p.x;u.y=p.y;line.remove();render();done();});}
+function markCells(cells){if(typeof document==='undefined'||!nodes.board)return [];ensureCutin();return cells.map(p=>{const el=document.createElement('div');el.className='strike-cell';el.style.left=p.x/RULES.cols*100+'%';el.style.top=p.y/RULES.rows*100+'%';nodes.board.insertBefore(el,nodes.board.firstChild);return el;});}
+function clearCells(els){for(const el of els)el.remove();}
+function shakeBoard(t){const b=nodes.board;if(!b)return;b.style.transform=t>0&&t<1?`translate(${(Math.random()-.5)*8*(1-t)}px,${(Math.random()-.5)*6*(1-t)}px)`:'';}
+function showMartial(u,choice,wasAI){
+ if(!canMartial(state,u))return;
+  const def=SKILL_DEFS[spriteKey(u)],skill=activeSkill(u),ultimate=skill===def.ult;
+   if(skill.shape==='single'){
+    const v=alive(state).find(v=>v.id===choice?.targetId);if(!v||!skillAim(state,u,v.x,v.y))return;
+    busy=true;attackMode=false;faceToward(u,v.x-u.x,v.y-u.y);render();if(u.id==='li'&&ultimate){const p=blinkLanding(state,u,v);showBlink(u,p,()=>showSingleSkill(u,v,{...choice,landing:p},wasAI));}else showSingleSkill(u,v,choice,wasAI);return;
+  }
+  const direction=choice?.direction,cells=skillCells(u,direction,ultimate),d=DIRECTIONS.find(d=>d.id===direction);
+  if(!d)return;busy=true;attackMode=false;faceToward(u,d.dx,d.dy);render();
+  if(ultimate){showUltimate(u,direction,d,cells,wasAI);return;}
+  showMartialArt(u,direction,d,cells,wasAI);return;
+}
+function popSkillPart(v,h,amount,index){if(h.heal){const el=popHeal(v,amount);if(el)el.style.top=((v.y-.38-index*.22)/RULES.rows*100)+'%';playFx('spark',v.x+.5,v.y+.45,{scale:.9,frameMs:65});return;}
+ if(h.avoided){if(index===0)popStatus(v,h.avoided);return;}
+ const el=popDamage(v,amount,h.critical);if(el)el.style.top=((v.y-.38-index*.22)/RULES.rows*100)+'%';hitFx(v,h);if(h.blocked&&index===0)popStatus(v,'格擋');if(v.hp<=0&&index===h.parts.length-1)popStatus(v,'倒下');}
+function showSingleSkill(u,v,choice,wasAI){const def=SKILL_DEFS[spriteKey(u)],skill=activeSkill(u),ultimate=skill===def.ult;
+ const perform=()=>{const marks=markCells([{x:v.x,y:v.y}]),move=def.moves[Math.floor(random(state)*def.moves.length)],tag=ultimate?null:martialTag(u,{dy:v.y>=u.y?1:-1},move);
+  const result=castSkill(state,u,{...choice,move});if(!result){clearCells(marks);if(tag)tag.remove();busy=false;render();return;}
+   const h=result.hits[0];v=state.units.find(x=>x.id===h.id)||v;const parts=h.parts.length?h.parts:[0],duration=420+parts.length*260;let shown=0;
+  if(v.hp<=0)skillDying.add(v.id);setPose(u,'attack');render();if(tag){tag.style.opacity='1';tag.style.transform='scale(1)';}
+  animate(duration,t=>{const actor=pieceNodes.get(u.id);if(actor)actor.style.transform=`translateY(${-12*Math.sin(Math.PI*t)}%)`;
+   while(shown<parts.length&&t>=(shown+.35)/parts.length){const i=shown++;setPose(u,'attack');if(!h.heal)attackFx(u,v);popSkillPart(v,h,parts[i],i);if(!h.heal&&!h.avoided)setPose(v,v.hp<=0?'down':'hurt');}
+  },()=>{while(shown<parts.length){popSkillPart(v,h,parts[shown],shown);shown++;}clearCells(marks);if(tag)tag.remove();const actor=pieceNodes.get(u.id);if(actor)actor.style.transform='';setPose(u,'idle1');render();
+   animate(RULES.downMs,t=>{for(const id of skillDying){const el=pieceNodes.get(id);if(el)el.style.opacity=1-t;}},()=>{setPose(v,'idle1');skillDying.clear();endAction(wasAI);});});};
+ if(ultimate)playCutin(u,skill.name,perform);else perform();
+}
+const MARTIAL_FX={ms:1550,jabs:[{prep:0,hit:.1,share:.25,lunge:18,fx:1.7},{prep:.24,hit:.32,share:.3,lunge:22,fx:1.9},{prep:.48,hit:.62,share:.45,lunge:46,fx:3.3}],hitGap:.05};
+function boardPx(x,y){const r=nodes.effects.getBoundingClientRect();return {x:x/RULES.cols*r.width,y:y/RULES.rows*r.height,w:r.width,h:r.height};}
+function martialTag(u,d,name){if(typeof document==='undefined'||!nodes.effects)return null;ensureCutin();const el=document.createElement('div');el.className='martial-tag';el.innerHTML='<i>武學</i>'+name;nodes.effects.appendChild(el);
+ const ty=d.dy<0?u.y+1.08:u.y-.62;const c=boardPx(u.x+.5,Math.max(.05,Math.min(RULES.rows-.6,ty)));
+ const w=el.offsetWidth;el.style.left=Math.max(4,Math.min(c.w-w-4,c.x-w/2))+'px';el.style.top=c.y+'px';el.style.opacity='0';return el;}
+function spearStreak(u,d,len){if(typeof document==='undefined'||!nodes.effects)return null;const el=document.createElement('div');el.className='spear-streak';nodes.effects.appendChild(el);
+ const a=boardPx(u.x+.5,u.y+.5),b=boardPx(u.x+.5+d.dx*(len+.35),u.y+.5+d.dy*(len+.35));
+ el.style.left=a.x+'px';el.style.top=a.y+'px';el.dataset.len=String(Math.hypot(b.x-a.x,b.y-a.y));el.style.width='0px';el.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)}rad)`;el.style.opacity='0';return el;}
+function showMartialArt(u,direction,d,cells,wasAI){
+  // 聶寒武學三連刺：每段使用技能表倍率與同一組命中判定。
+ const J=MARTIAL_FX.jabs,last=J.length-1;
+  const move=SKILL_DEFS.nie.moves[Math.floor(random(state)*SKILL_DEFS.nie.moves.length)];
+  const marks=markCells(cells),tag=martialTag(u,d,move),len=Math.max(1,...cells.map(p=>Math.abs(p.x-u.x)+Math.abs(p.y-u.y))),streak=spearStreak(u,d,len);
+ const img=pose=>{poses.set(u.id,pose);const el=pieceNodes.get(u.id);if(el){const im=el.querySelector('img');im.src=spritePath(u,pose);im.style.transform=u.flip?'scaleX(-1)':'';}};
+ img('attackPrep');let result=null,order=[],stage=-1,popped=0;
+ J.forEach((j,i)=>{const side=i===last?0:(i?-.22:.22);playFx(i===last?'pierce':'spear',u.x+.5+d.dx*1.25+(d.dy?side:0),u.y+.5+d.dy*1.25+(d.dx?side:0),{angle:fxAngle(d.dx,d.dy),scale:j.fx,frameMs:i===last?85:55,delay:MARTIAL_FX.ms*j.hit});});
+  const parts=h=>h.avoided?J.map(()=>0):J.map((_,i)=>h.parts[i]||0);
+ animate(MARTIAL_FX.ms,t=>{
+  const actor=pieceNodes.get(u.id);
+  let cur=0;for(let i=0;i<J.length;i++)if(t>=J[i].prep)cur=i;
+  const j=J[cur],next=J[cur+1]?.prep??1;
+  if(t<j.hit){if(poses.get(u.id)!=='attackPrep')img('attackPrep');}else if(poses.get(u.id)!=='attack')img('attack');
+  const back=cur===last?14:6,k=t<j.hit?ease((t-j.prep)/(j.hit-j.prep)):Math.sin(Math.PI*Math.min(1,(t-j.hit)/Math.max(.08,next-j.hit)));
+  if(actor)actor.style.transform=t<j.hit?`translate(${-d.dx*back*k}%,${-d.dy*back*k}%)`:`translate(${d.dx*j.lunge*k}%,${d.dy*j.lunge*k}%)`;
+  if(tag){const i=ease(t/.12),o=t>.9?ease((t-.9)/.1):0;tag.style.opacity=String(i*(1-o));tag.style.transform=`scale(${1.35-.35*i})`;}
+  if(streak){const T=J[last].hit,g=ease((t-T)/.1),f=t>T+.18?ease((t-T-.18)/.15):0;streak.style.width=(+streak.dataset.len*g)+'px';streak.style.opacity=String(t<T?0:1-f);}
+   if(t>=J[0].hit&&!result){result=castSkill(state,u,{direction,move})||{hits:[]};for(const h of result.hits){const v=state.units.find(v=>v.id===h.id);if(v.hp<=0)skillDying.add(v.id);order.push({h,v,p:parts(h)});}order.sort((a,b)=>(Math.abs(a.v.x-u.x)+Math.abs(a.v.y-u.y))-(Math.abs(b.v.x-u.x)+Math.abs(b.v.y-u.y)));}
+  while(result&&stage<last&&t>=J[stage+1].hit){stage++;popped=0;}
+   while(result&&stage>=0&&popped<order.length&&t>=J[stage].hit+popped*MARTIAL_FX.hitGap){const {h,v,p}=order[popped++];
+    if(!h.avoided&&stage>=h.parts.length)continue;
+    popSkillPart(v,h,p[stage],stage);if(!h.avoided)setPose(v,v.hp<=0?'down':'hurt');}
+  const T=J[last].hit;shakeBoard(result&&order.length&&t>=T&&t<T+.14?(t-T)/.14:0);
+ },()=>{
+  shakeBoard(0);clearCells(marks);if(tag)tag.remove();if(streak)streak.remove();const actor=pieceNodes.get(u.id);if(actor)actor.style.transform='';
+  if(!result){busy=false;render();return;}
+   if(stage<last||popped<order.length)for(const {h,v,p} of order.slice(stage===last?popped:0)){const i=Math.min(stage+1,h.parts.length-1);if(i>=0)popSkillPart(v,h,p[i],i);if(!h.avoided)setPose(v,v.hp<=0?'down':'hurt');}
+  setPose(u,'idle1');render();
+  animate(RULES.downMs,t=>{for(const id of skillDying){const el=pieceNodes.get(id);if(el)el.style.opacity=1-t;}},()=>{for(const {v} of order)setPose(v,'idle1');skillDying.clear();endAction(wasAI);});
+ });
+}
+function showUltimate(u,direction,d,cells,wasAI){
+ const name=u.ultName||'絕學';
+ playCutin(u,name,()=>{
+  const marks=markCells(cells);setPose(u,'sweepPrep');let result=null,shown=0;const order=[];
+  playFx('sweep',u.x+.5+d.dx*1.3,u.y+.5+d.dy*1.3,{angle:fxAngle(d.dx,d.dy)+90,scale:3.9,frameMs:150,delay:ULT.castMs*.26});
+  animate(ULT.castMs,t=>{
+   const actor=pieceNodes.get(u.id);
+   if(t>=.28&&poses.get(u.id)==='sweepPrep'){poses.set(u.id,'sweep');const el=pieceNodes.get(u.id);if(el)el.querySelector('img').src=spritePath(u,'sweep');}
+   const k=t<.28?ease(t/.28):Math.sin(Math.PI*Math.min(1,(t-.28)/.5));
+   if(actor)actor.style.transform=t<.28?`translate(${-d.dx*8*k}%,${-d.dy*8*k}%) scale(${1+.06*k})`:`translate(${d.dx*30*k}%,${d.dy*30*k}%) scale(1.06)`;
+   if(t>=ULT.hitStart&&!result){result=castMartial(state,u,direction)||{hits:[]};for(const h of result.hits){const v=state.units.find(v=>v.id===h.id);if(v.hp<=0)skillDying.add(v.id);order.push([h,v]);}order.sort((a,b)=>Math.hypot(a[1].x-u.x,a[1].y-u.y)-Math.hypot(b[1].x-u.x,b[1].y-u.y));}
+   while(result&&shown<order.length&&t>=ULT.hitStart+shown*ULT.hitGap){const [h,v]=order[shown++];popHitResult(v,h);hitFx(v,{...h,critical:true});if(!h.avoided)setPose(v,v.hp<=0?'down':'hurt');}
+   shakeBoard(t>=ULT.hitStart&&t<ULT.hitStart+.3?(t-ULT.hitStart)/.3:0);
+  },()=>{
+   shakeBoard(0);clearCells(marks);const actor=pieceNodes.get(u.id);if(actor)actor.style.transform='';
+   if(!result){busy=false;render();return;}
+   while(shown<order.length){const [h,v]=order[shown++];popHitResult(v,h);hitFx(v,h);if(!h.avoided)setPose(v,v.hp<=0?'down':'hurt');}
+   setPose(u,'idle1');render();
+   animate(RULES.downMs,t=>{for(const id of skillDying){const el=pieceNodes.get(id);if(el)el.style.opacity=1-t;}},()=>{for(const [h,v] of order)setPose(v,'idle1');skillDying.clear();endAction(wasAI);});
+  });
+ });
+}
+function aiContinue(){const u=current(state);if(!u||state.phase!=='battle')return;if(u.side==='ally'&&!auto){busy=false;render();return;}if(state.castThisTurn){endAction(true);return;}const skill=bestMartial(state,u);if(skill){showMartial(u,skill,true);return;}const v=attackChoice(state,u);if(v)showAttack(u,v,true);else endAction(true);}
+function kickAI(){if(state.phase!=='battle'||busy||job||paused)return;const u=current(state);if(u.side==='ally'&&!auto)return;busy=true;render();animate(RULES.aiWait,null,()=>{if(u.side==='ally'&&!auto){busy=false;render();return;}if(state.castThisTurn){aiContinue();return;}const plan=aiPlan(state,u);if(plan.move&&!state.moved)showMove(u,plan.move,aiContinue);else aiContinue();});}
+function onCell(x,y){
+ if(paused||busy)return;
+ const v=at(state,x,y);
+ const u=current(state);if(state.phase!=='battle'||!u||u.side!=='ally'||auto)return;
+  if(attackMode){const choice=skillAim(state,u,x,y);if(choice)showMartial(u,choice,false);else if(v?.id===u.id){attackMode=false;render();}return;}
+ if(v&&v.id===u.id){if(state.afterActionMove)state.afterActionMove=false;endAction(false);return;}
+ if(state.afterActionMove){if(moves(state,u).some(p=>p.x===x&&p.y===y))showMove(u,{x,y},()=>endAction(false));return;}
+ if(v&&targets(state,u).some(t=>t.id===v.id)){showAttack(u,v,false);return;}
+ if(!state.moved&&moves(state,u).some(p=>p.x===x&&p.y===y))showMove(u,{x,y},()=>{busy=false;render();});
+}
+nodes.cells.addEventListener('click',e=>{const cell=e.target.closest('[data-x]');if(cell)onCell(Number(cell.dataset.x),Number(cell.dataset.y));});
+nodes.martial.addEventListener('click',()=>{const u=current(state);if(paused||busy||auto||!canMartial(state,u))return;attackMode=!attackMode;render();});
+nodes.auto.addEventListener('click',()=>{auto=!auto;attackMode=false;render();kickAI();});
+nodes.pause.addEventListener('click',()=>{paused=!paused;render();if(!paused)kickAI();});
+nodes.speed.addEventListener('click',()=>{speed=speed===1?2:1;render();});
+$('retry').addEventListener('click',()=>resetBattle());
+function tick(now){const dt=previousTime===null?0:Math.min(80,Math.max(0,now-previousTime));previousTime=now;if(!paused){advanceFx(dt*speed);idleTime+=dt*speed;if(job){const running=job;running.elapsed+=dt*speed;const t=Math.min(1,running.elapsed/running.duration);if(running.update)running.update(t);if(t>=1){job=null;running.done();}}else{for(const v of alive(state))setPose(v,idlePose());kickAI();}}window.requestAnimationFrame(tick);}
+window.__tactics={getState:()=>JSON.parse(JSON.stringify({...state,auto,paused,speed,busy,attackMode,rangeVisible,selected})),setSeed:n=>{if(!Number.isFinite(Number(n)))throw new TypeError('種子必須是有限數字');initialSeed=Number(n)>>>0;state.seed=initialSeed;state.rng=initialSeed;return initialSeed;},sim:(n,options)=>simulate(n,options,initialSeed,DEFAULT_PLACEMENT),popDamage,popHeal,popCombo,popStatus,demoFx};
+begin(state);render();kickAI();window.requestAnimationFrame(tick);
+</script>
+</body></html>
+
+

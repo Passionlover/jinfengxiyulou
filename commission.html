@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>金風細雨樓｜委託</title>
+  <style>
+    :root { --paper:#efe4cb; --muted:#c7b799; --line:#927451; --ink:#20130c; --serif:"Noto Serif TC","Songti TC","PMingLiU",serif; --sans:"PingFang TC","Microsoft JhengHei",sans-serif; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:#100a06; color:var(--paper); }
+    body { display:grid; place-items:center; font-family:var(--sans); }
+    button { font:inherit; cursor:pointer; }
+    svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .shell { position:relative; display:flex; flex-direction:column; width:min(390px,100vw); height:100dvh; max-height:844px; overflow:hidden; background:radial-gradient(ellipse at 80% 12%,#a7865024,transparent 48%),repeating-linear-gradient(95deg,#a7865008 0 1px,transparent 2px 13px),linear-gradient(150deg,#3b2415,#1c120b 68%); box-shadow:0 0 0 1px #5b3b1d,0 18px 60px #000b; }
+    .shell::after { content:""; position:absolute; inset:0; border:1px solid #cbb78a44; pointer-events:none; }
+    .topbar { flex:none; padding:8px 10px 0; background:linear-gradient(#24150c,#1b100a); }
+    .topline { height:53px; display:flex; align-items:center; gap:8px; }
+    .round-btn { flex:0 0 40px; width:40px; height:40px; display:grid; place-items:center; padding:9px; border:1px solid #b89d72; border-radius:50%; background:linear-gradient(#66482d,#352113); color:var(--paper); text-decoration:none; box-shadow:inset 0 1px #dbc89f70,0 3px 5px #0a0502; }
+    .banner { flex:1; min-width:0; text-align:center; font:700 20px var(--serif); letter-spacing:.25em; color:#f0dfbd; }
+    .segments { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; min-height:48px; margin:2px 0 8px; padding:3px; border:1px solid #80643f; border-radius:5px; background:linear-gradient(#170c06,#382215); box-shadow:inset 0 1px 4px #090402; }
+    .segments a { display:grid; place-items:center; min-width:0; min-height:40px; border-radius:3px; color:#d5b275; font:700 14px var(--serif); text-decoration:none; }
+    .segments a.active { color:#251407; background:linear-gradient(#e8d9b8,#c6ad80); box-shadow:inset 0 0 0 1px #9e7b48,inset 0 1px #fff5d5; }
+    .content { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:11px 12px 18px; scrollbar-width:thin; scrollbar-color:#80643f transparent; }
+    .intro { padding:2px 3px 12px; border-bottom:1px solid #917248; }
+    .intro h1 { margin:0 0 4px; font:700 18px var(--serif); letter-spacing:.12em; }
+    .intro p { margin:0; color:var(--muted); font-size:12px; }
+    .cards { display:grid; gap:10px; padding-top:12px; }
+    .task { position:relative; min-width:0; padding:14px 13px 12px; border:1px solid #aa8b5b; border-radius:6px; background:repeating-linear-gradient(0deg,transparent 0 5px,#7b58300a 6px,transparent 9px 13px),linear-gradient(145deg,#f1e5ce,#dec8a5); color:#382718; box-shadow:inset 0 0 0 4px #eadabc,inset 0 0 0 5px #b99b6d,0 5px 10px #0a0505a0; }
+    .task::before { content:""; position:absolute; top:7px; right:8px; bottom:7px; left:8px; border:1px solid #a78a594a; border-radius:2px; pointer-events:none; }
+    .task-top { display:flex; align-items:start; justify-content:space-between; gap:8px; }
+    .task h2 { min-width:0; margin:0; font:700 18px/1.3 var(--serif); letter-spacing:.07em; }
+    .type { flex:none; padding:2px 7px; border:1px solid #9b7445; border-radius:99px; color:#67452b; font-size:11px; white-space:nowrap; }
+    .facts { display:flex; gap:11px; margin:8px 0; color:#77563b; font-size:12px; }
+    .condition { margin:0; padding:8px 9px; border-left:3px solid #987046; background:#fff6e680; font-size:13px; line-height:1.5; }
+    .rewards { margin:10px 0 0; font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+    .rewards strong { color:#6a4328; }
+    .task-foot { display:flex; justify-content:flex-end; margin-top:10px; }
+    .dispatch { min-width:78px; min-height:35px; padding:4px 15px; border:1px solid #805638; border-radius:4px; background:linear-gradient(#6b452b,#3d2516); box-shadow:inset 0 1px #c4a178,0 2px 3px #3d271955; color:#f2e4ca; font:700 13px var(--serif); }
+    .active-task { border-color:#7b6644; }
+    .party { display:flex; align-items:center; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid #bfa57c; font-size:12px; }
+    .avatars { display:flex; margin-left:auto; }
+    .avatars img { width:29px; height:29px; margin-left:-5px; border:2px solid #eee0c1; border-radius:50%; object-fit:cover; background:#715235; }
+    .progress { height:7px; margin-top:8px; overflow:hidden; border:1px solid #9f8057; border-radius:8px; background:#cfbd9b; }
+    .progress i { display:block; width:58%; height:100%; background:linear-gradient(90deg,#81633d,#aa8651); }
+    .status { display:flex; justify-content:space-between; flex-wrap:wrap; gap:3px; margin-top:6px; color:#6b4a30; font-size:11px; }
+    .bottom-nav { flex:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); min-height:calc(70px + env(safe-area-inset-bottom,0px)); padding:3px 4px env(safe-area-inset-bottom,0px); border-top:1px solid #7f6440; background:linear-gradient(#2d1a0f,#170b06); box-shadow:0 -4px 12px #09040199,inset 0 1px #cbb78a44; }
+    .nav-btn { display:grid; justify-items:center; align-content:center; gap:3px; min-width:0; padding:3px 0; color:#c19a58; font-size:12px; text-decoration:none; }
+    .nav-btn svg { width:22px; height:22px; }
+    .nav-btn.active { color:#e4d3aa; }
+    .toast { position:absolute; z-index:20; left:50%; bottom:calc(78px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,8px); opacity:0; pointer-events:none; padding:8px 12px; border:1px solid #a78650; border-radius:4px; background:#221109f5; color:var(--paper); font-size:12px; transition:opacity .2s,transform .2s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .modal[hidden] { display:none; }
+    .modal { position:absolute; z-index:18; inset:0; display:grid; place-items:center; padding:16px; background:#100903b8; }
+    .dialog { width:min(100%,340px); padding:18px; border:1px solid #b99968; border-radius:6px; background:linear-gradient(#f0e2c7,#ddc6a0); box-shadow:0 12px 35px #0009; color:#362315; }
+    .dialog h2 { margin:0 0 5px; font:700 19px var(--serif); }
+    .dialog p { margin:0 0 12px; font-size:12px; }
+    .choices { display:grid; gap:7px; }
+    .choices label { display:flex; align-items:center; gap:8px; padding:9px; border:1px solid #ae9269; border-radius:4px; background:#fff7e9; font-size:13px; }
+    .choices label.locked { color:#806f5b; background:#e2d3b9; }
+    .dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+    .dialog-actions button { min-height:36px; padding:6px 14px; border:1px solid #815c39; border-radius:4px; background:#ead8b8; color:#362315; }
+    .dialog-actions .confirm { background:#654328; color:#f6ead6; }
+    :focus-visible { outline:2px solid #c39557; outline-offset:2px; }
+    @media (max-width:360px) { .content { padding-inline:9px; } .task { padding-inline:11px; } .task h2 { font-size:17px; } }
+    /* U6b: 與門人頁共用的墨色木框、木旗與絹紙長籤 */
+    :root { --ink:#17110c; --ink-2:#25190f; --wood:#3b2518; --gold:#8b6b46; --gold-hi:#e9dcc0; --gold-deep:#8b6b46; --paper:#e9dcc0; --red:#a63f2c; --celadon:#6e9088; --muted:#b7a58d; }
+    html { background:var(--ink); }
+    .shell { --wood-grain:repeating-linear-gradient(96deg,#110a0628 0 2px,transparent 3px 12px,#cbb78a09 14px,transparent 19px 30px); isolation:isolate; background:var(--ink); box-shadow:0 0 0 1px var(--gold); }
+    .shell::after { border-color:#e9dcc033; }
+    .topbar,.bottom-bar { position:relative; flex:none; z-index:5; background:#24180f; border-color:var(--gold); box-shadow:none; }
+    .topbar { padding:6px 10px 5px; border-bottom:1px solid var(--gold); }
+    .topline { height:49px; }
+    .banner { position:relative; min-width:0; flex:1; height:42px; display:grid; place-items:center; filter:none; }
+    .banner::before { content:""; position:absolute; inset:3px 7px 4px; background:#3b2518; border:1px solid var(--gold); box-shadow:inset 0 0 0 3px #17110c,inset 0 0 0 4px #e9dcc044; clip-path:polygon(0 0,100% 0,94% 76%,84% 100%,75% 76%,25% 76%,16% 100%,6% 76%); }
+    .banner .screen-title { position:relative; z-index:1; margin:0; padding-bottom:5px; color:var(--paper); font:700 19px var(--serif); letter-spacing:.18em; text-shadow:none; }
+    .section-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:2px 0 4px; }
+    .section-tabs a { display:grid; place-items:center; min-width:0; min-height:35px; border:1px solid var(--gold); border-radius:3px; background:#3b2518; color:var(--paper); box-shadow:inset 0 0 0 3px #3b2518,inset 0 0 0 4px #e9dcc044; font:700 14px var(--serif); text-decoration:none; }
+    .section-tabs a[aria-current="page"] { background:#e9dcc0; color:var(--ink); box-shadow:inset 0 0 0 3px #e9dcc0,inset 0 0 0 4px #8b6b4677; }
+    .content { background:radial-gradient(ellipse at 50% -10%,#8b6b4630,transparent 58%),radial-gradient(ellipse at 50% 110%,#a63f2c14,transparent 60%),var(--wood-grain),linear-gradient(160deg,#2c1c12,#17110c 58%,#22170f); padding:14px 12px 26px; scrollbar-color:var(--gold) transparent; }
+    .intro { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px; margin-bottom:3px; padding:3px 2px 10px; border:0; background:linear-gradient(90deg,var(--gold),transparent) left bottom/100% 1px no-repeat; }
+    .intro h2 { display:flex; align-items:center; gap:9px; margin:0; color:var(--paper); font:700 18px var(--serif); }
+    .intro h2::before { content:""; width:7px; height:7px; flex:none; background:var(--gold); transform:rotate(45deg); }
+    .refresh-pill { display:inline-flex; align-items:center; gap:5px; min-height:28px; padding:3px 9px; border:1px solid var(--gold); border-radius:16px; background:#3b2518; box-shadow:inset 0 0 0 3px #3b2518,inset 0 0 0 4px #e9dcc044; color:var(--paper); font-size:11px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .refresh-pill svg { width:14px; height:14px; color:var(--muted); }
+    .cards { gap:11px; padding-top:11px; }
+    .frame { position:relative; border:1px solid var(--gold); border-radius:3px; background:linear-gradient(180deg,#4a3020,#2b1c13 55%,#1b130e); box-shadow:inset 0 0 0 3px #291b13,inset 0 0 0 4px #e9dcc050,inset 0 6px 12px #0c080766; }
+    .frame::after { content:""; position:absolute; inset:2px; pointer-events:none; opacity:.8; background:linear-gradient(var(--gold),var(--gold)) left top/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left top/1px 9px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/1px 9px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/1px 9px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/9px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/1px 9px no-repeat; }
+    .task { padding:14px 13px 13px; color:var(--paper); }
+    .task::before { display:none; }
+    .task h2 { color:var(--paper); font:700 18px/1.3 var(--serif); }
+    .type { padding:3px 7px; border:1px solid #e9dcc077; border-radius:2px 1px 3px 1px; background:var(--red); color:var(--paper); font:700 11px var(--serif); transform:rotate(-2deg); }
+    .facts { gap:12px; margin:9px 0; color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+    .condition { padding:8px 10px; border-left:3px solid var(--red); background:var(--paper); color:var(--ink); font-size:12px; }
+    .rewards { margin:10px 0 0; color:var(--paper); }
+    .rewards strong { display:block; margin-bottom:2px; color:var(--muted); font:700 12px var(--serif); }
+    .reward-list { display:flex; flex-wrap:wrap; gap:3px 11px; }
+    .reward-item { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .reward-item svg { width:14px; height:14px; flex:none; color:var(--gold-hi); }
+    .skill-reward { display:flex; align-items:start; gap:3px; margin-top:2px; overflow-wrap:anywhere; }
+    .skill-reward svg { width:14px; height:14px; flex:none; margin-top:2px; color:var(--gold-hi); }
+    .dispatch,.dialog-actions .confirm { min-width:78px; min-height:35px; padding:4px 15px; border:1px solid var(--gold); border-radius:3px; background:var(--paper); box-shadow:inset 0 0 0 3px #e9dcc0,inset 0 0 0 4px #8b6b4677; color:var(--ink); font:700 13px var(--serif); }
+    .dispatch:active,.dialog-actions button:active { transform:scale(.97); }
+    .party { border-top:1px solid #e9dcc044; color:var(--paper); }
+    .party strong { font:700 12px var(--serif); }
+    .party > span { color:var(--muted); }
+    .avatars img { width:30px; height:30px; border:1px solid var(--gold); box-shadow:0 0 0 2px var(--ink); background:var(--ink); }
+    .progress { height:8px; border:1px solid var(--gold); background:var(--ink); }
+    .progress i { background:var(--celadon); }
+    .status { color:var(--muted); font-variant-numeric:tabular-nums; }
+    .bottom-bar { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; min-height:calc(70px + env(safe-area-inset-bottom,0px)); padding:3px 4px env(safe-area-inset-bottom,0px); border-top:1px solid var(--gold); }
+    .nav-btn { position:relative; min-height:46px; color:var(--muted); }
+    .nav-btn.active { color:var(--paper); text-shadow:none; }
+    .nav-btn.active::before { content:""; position:absolute; top:-6px; width:5px; height:5px; border-radius:50%; background:var(--red); box-shadow:none; }
+    .toast { border-color:var(--gold); background:#24180ff5; }
+    .dialog { color:var(--paper); }
+    .dialog h2 { display:flex; align-items:center; gap:9px; padding-bottom:9px; color:var(--paper); background:linear-gradient(90deg,var(--gold),transparent) left bottom/100% 1px no-repeat; }
+    .dialog h2::before { content:""; width:7px; height:7px; flex:none; background:var(--gold); transform:rotate(45deg); }
+    .dialog p { color:var(--muted); }
+    .choices label { border:1px solid var(--gold); border-radius:3px; background:#3b2518; box-shadow:inset 0 0 0 3px #3b2518,inset 0 0 0 4px #e9dcc044; color:var(--paper); }
+    .choices label.locked { background:#30251e; color:var(--muted); }
+    .choices input { accent-color:var(--red); }
+    .dialog-actions button:not(.confirm) { border:1px solid var(--gold); border-radius:3px; background:#3b2518; box-shadow:inset 0 0 0 3px #3b2518,inset 0 0 0 4px #e9dcc044; color:var(--paper); }
+    :focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+    @media (prefers-reduced-motion:reduce) { .toast { transition:none; } .dispatch,.dialog-actions button { transition:none; } }
+    @media (max-width:360px) { .content { padding-inline:9px; } .task { padding-inline:11px; } .task h2 { font-size:17px; } .intro { gap:6px; } }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C9.2 4.5 6.5 4.5 3.5 5v13c3-.5 5.7-.5 8.5 1.5 2.8-2 5.5-2 8.5-1.5V5c-3-.5-5.7-.5-8.5 1.5v13"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.3-5 5.5-5s5 2 5.5 5M15 6.5a2.5 2.5 0 0 1 0 5M16 14c2.5.3 4 2 4.5 4"/></symbol>
+    <symbol id="i-wine" viewBox="0 0 24 24"><path d="M7 4h10l-1 6a4 4 0 0 1-8 0zM12 14v6M8 20h8"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15.2a2 2 0 0 0 .4 2.2l.1.1-1.5 1.5-.1-.1a2 2 0 0 0-2.2-.4l-.1.1a2 2 0 0 0-1.2 1.8v.2h-2.1v-.2a2 2 0 0 0-1.2-1.8 2 2 0 0 0-2.2.4l-.1.1-1.5-1.5.1-.1a2 2 0 0 0 .4-2.2 2 2 0 0 0-1.8-1.2h-.2v-2.1h.2a2 2 0 0 0 1.8-1.2 2 2 0 0 0-.4-2.2l-.1-.1L8.7 7l.1.1a2 2 0 0 0 2.2.4 2 2 0 0 0 1.2-1.8V5h2.1v.2a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2.2-.4l.1-.1 1.5 1.5-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2v2.1h-.2a2 2 0 0 0-1.6 1.6Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m13 5-7 7 7 7M6 12h13"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h12v13H8a3 3 0 1 0 3 3h8V6a2 2 0 0 0-2-2M8 4v13M11 9h5M11 13h5"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="M5 4c-2 3 1 5 0 8s-2 5 0 8h14c-2-3 1-5 0-8s-2-5 0-8H5ZM8 8h8M8 16h8"/></symbol>
+  </defs></svg>
+  <main class="shell">
+    <header class="topbar"><div class="topline"><div class="banner"><h1 class="screen-title">委託</h1></div></div>
+      <div class="section-tabs" role="navigation" aria-label="故事類別"><a href="story.html#main">主線</a><a href="story.html#side">支線</a><a href="map.html">歷練</a><a aria-current="page" href="commission.html">委託</a></div>
+    </header>
+    <div class="content"><div class="intro"><h2>任務清單</h2><span class="refresh-pill"><svg aria-hidden="true"><use href="#i-clock"/></svg>下次刷新 42:10（示意）</span></div><div class="cards" id="cards"></div></div>
+    <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="story.html"><svg><use href="#i-book"/></svg><span>故事</span></a><a class="nav-btn" href="roster.html"><svg><use href="#i-people"/></svg><span>門人</span></a><a class="nav-btn" href="tavern.html"><svg><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg><use href="#i-gear"/></svg><span>設置</span></a></nav>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="modal" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">選擇派遣隊伍</h2><p id="chosen-task"></p><div class="choices"><label class="frame"><input type="radio" name="party" value="1" checked>第 1 隊</label><label class="frame locked"><input type="radio" name="party" value="2" disabled>第 2 隊・委託中</label><label class="frame"><input type="radio" name="party" value="3">第 3 隊</label></div><div class="dialog-actions"><button type="button" id="cancel">取消</button><button type="button" class="confirm" id="confirm">確定派遣</button></div></div></div>
+  </main>
+  <script>
+    const tasks = [
+      {name:'城郊送信',type:'鏢局',level:5,rp:10,condition:'存活觸發點 240',skill:'初陽劍法（純陽劍派）',xp:'120',material:'羊皮',money:'80'},
+      {name:'商隊護送',type:'鏢局',level:13,rp:20,condition:'存活觸發點 240',skill:'伏虎棍法（無相寺）',xp:'340',material:'狼皮',money:'220',active:true},
+      {name:'清剿獸患',type:'掃蕩',level:9,rp:10,condition:'擊敗 野貓 × 100',skill:'青囊回春針（藥王居）',xp:'240',material:'羊皮',money:'140'},
+      {name:'剿平匪寨',type:'掃蕩',level:17,rp:20,condition:'擊敗 崗哨嘍囉 × 100',skill:'軍槍訣（破軍府）',xp:'520',material:'狼皮',money:'380'},
+      {name:'藥材蒐集',type:'蒐集',level:3,rp:10,condition:'蒐集 羊皮 × 20',skill:'正一古書本篇（清虛觀）',xp:'90',material:'羊皮',money:'60'},
+      {name:'礦脈開採',type:'蒐集',level:27,rp:20,condition:'蒐集 狼皮 × 20',skill:'紅羅血刃（血羅聖教）',xp:'780',material:'狼皮',money:'550'}
+    ];
+    const cards = document.querySelector('#cards');
+    tasks.forEach(task => {
+      const article = document.createElement('article');
+      article.className = 'task frame' + (task.active ? ' active-task' : '');
+      article.innerHTML = '<div class="task-top"><h2></h2><span class="type"></span></div><div class="facts"><span class="level"></span><span class="rp"></span></div><p class="condition"></p><div class="rewards"><strong>可能獲得</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>經驗 <span class="xp"></span></span><span class="reward-item"><svg aria-hidden="true"><use href="#i-hide"/></svg>素材 <span class="material"></span></span><span class="reward-item"><svg aria-hidden="true"><use href="#i-coin"/></svg>錢 <span class="money"></span></span></div><span class="skill-reward"><svg aria-hidden="true"><use href="#i-scroll"/></svg>武學：<span class="skill"></span></span></div>';
+      article.querySelector('h2').textContent = task.name;
+      article.querySelector('.type').textContent = task.type;
+      article.querySelector('.level').textContent = '建議 Lv' + task.level;
+      article.querySelector('.rp').textContent = 'RP ' + task.rp;
+      article.querySelector('.condition').textContent = '完成條件　' + task.condition;
+      for (const key of ['xp','material','money','skill']) article.querySelector('.' + key).textContent = task[key];
+      if (task.active) {
+        const party = document.createElement('div');
+        party.innerHTML = '<div class="party"><strong>第 2 隊</strong><span>執行委託中</span><div class="avatars"><img src="assets/portrait_gu.jpg" alt="顧曉陽"><img src="assets/portrait_luo.jpg" alt="洛軒"><img src="assets/portrait_wuxin.jpg" alt="無心"></div></div><div class="progress" role="progressbar" aria-label="委託進度" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="status"><span>進度 58%・剩餘 24:18</span><span>委託中，隊伍鎖定</span></div>';
+        article.append(...party.children);
+      } else {
+        const foot = document.createElement('div'); foot.className = 'task-foot';
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'dispatch'; button.textContent = '派遣';
+        button.addEventListener('click', () => openDispatch(task.name)); foot.append(button); article.append(foot);
+      }
+      cards.append(article);
+    });
+    const modal = document.querySelector('#modal');
+    let opener = null;
+    function openDispatch(name) { opener = document.activeElement; document.querySelector('#chosen-task').textContent = name; modal.hidden = false; modal.querySelector('input:not(:disabled)').focus(); }
+    function closeDispatch() { modal.hidden = true; if (opener) opener.focus(); }
+    document.querySelector('#cancel').addEventListener('click', closeDispatch);
+    document.querySelector('#confirm').addEventListener('click', () => { closeDispatch(); const toast = document.querySelector('.toast'); toast.textContent = '（示意）已出發'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); });
+    modal.addEventListener('click', event => { if (event.target === modal) closeDispatch(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeDispatch(); });
+  </script>
+</body>
+</html>
