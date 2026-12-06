@@ -44,6 +44,18 @@ const ICON={auto:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" str
 const RULES = Object.freeze({rageAct:8,rageHurt:15,rageAllyDown:10,size:7,cols:5,rows:7,move:1,gauge:100,moveMs:220,attackMs:250,hurtMs:180,downMs:350,aiWait:350,logLimit:200});
 const LEVEL_ALLY=10, MIN_DAMAGE_PCT=.09;
 const MARTIAL = Object.freeze({range:2,rageMax:100,hpBonus:1.1,hurtRage:1.2,parryBonus:.2,castMs:800});
+const MARTIAL_LV=Object.fromEntries(['nie','gu','wu','luo','feng','li'].map(id=>[id,{atk:1,def:1,aux:1}]));
+const queryMartialLv=typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('mlv');
+if(queryMartialLv==='30'||queryMartialLv==='50')for(const id of ['nie','gu','wu'])MARTIAL_LV[id].def=MARTIAL_LV[id].aux=Number(queryMartialLv);
+function martialLevel(id,kind){return MARTIAL_LV[id]?.[kind]||1;}
+function martialValue(id,kind,base,cap=Infinity){return Math.min(cap,base*(1+martialLevel(id,kind)/200));}
+function martialPct(value){return Number((value*100).toFixed(2))+'%';}
+function setMartialLevel(id,kind,n){if(!MARTIAL_LV[id]||!['def','aux'].includes(kind)||!Number.isFinite(Number(n)))throw new TypeError('無效武學等級');MARTIAL_LV[id][kind]=Math.max(1,Math.min(100,Math.trunc(Number(n))));return MARTIAL_LV[id][kind];}
+function martialOngoing(u){if(!u)return [];const d=martialLevel(u.id,'def'),a=martialLevel(u.id,'aux'),out=[];
+ if(u.id==='nie'){out.push(`穿陣步 拆招+${martialPct(martialValue('nie','def',.2,1))}`,`定心訣 HP+${martialPct(martialValue('nie','aux',.1))} 受傷怒氣×${Number(martialValue('nie','aux',1.2).toFixed(3))}`);if(d>=30)out.push(`穿陣步 前方友軍減傷-${martialPct(martialValue('nie','def',.08,.3))}`);if(d>=50)out.push(`穿陣步 拆招推條-${10*Math.min(3,Math.floor((d-25)/25))}`);if(a>=30)out.push(`定心訣 開場怒氣+${Math.round(martialValue('nie','aux',20))}`);if(a>=50)out.push(`定心訣 友軍倒下全隊怒氣+${martialValue('nie','aux',5)} 自身再+${martialValue('nie','aux',10)}`);}
+ if(u.id==='gu'){out.push(`逐光身法 速度+${martialPct(martialValue('gu','def',.1))}`,`納陽訣 傷害怒氣+${Math.round(martialValue('gu','aux',6))}`);if(d>=30)out.push(`逐光身法 移動後首擊+${martialPct(martialValue('gu','def',.15))}`);if(d>=50)out.push(`逐光身法 擊殺行動條+${martialValue('gu','def',30,60)}`);if(a>=30)out.push('納陽訣 半血以下怒氣×2');if(a>=50)out.push(`納陽訣 大招隊友怒氣+${martialValue('gu','aux',5)}`);}
+ if(u.id==='wu'){out.push(`渡雲身法 近戰反彈${martialPct(martialValue('wu','def',.2))}`,`洗塵明心訣 防禦+${martialPct(martialValue('wu','aux',.15))}`);if(d>=30)out.push(`渡雲身法 下次傷害-${martialPct(martialValue('wu','def',.1,.3))}`);if(d>=50)out.push('渡雲身法 低於30%血量反彈×2');if(a>=30)out.push(`洗塵明心訣 HP+${martialPct(martialValue('wu','aux',.1))}`);if(a>=50)out.push(`洗塵明心訣 行動淨化${martialPct(martialValue('wu','aux',.3,1))}`);}
+ return out;}
 const SKILL_DEFS=Object.freeze({
  nie:{cooldown:2,art:'軍槍訣',moves:['列陣引鋒芒','橫戈破敵陣','貫戟卷朔煙','沉戈掩來勢','卷旌擊敵翼'],kind:'damage',shape:'line2',range:[1,2],hits:[.45,.45,.45],ult:{name:'摧鋒裂軍陣',shape:'fan',range:[1,2],hits:[1.6]}},
  gu:{cooldown:3,art:'初陽劍法',moves:['晨曦','清輝'],kind:'damage',shape:'single',range:[1,1],hits:[.7,.7],ult:{name:'引光',shape:'single',range:[1,1],hits:[1.1,1.1],ignoreDef:.5}},
@@ -73,7 +85,7 @@ const ALLY_SKILLS=Object.freeze({nie:'qiangfa',gu:'jianfa',wu:'gunfa',luo:'dianx
 function combatProfile(u){const kind=u.boss?'boss':u.weapon==='弓'?'bow':'blade';return {stats:ALLY_STATS[u.id]||ENEMY_STATS[kind],level:u.side==='ally'?LEVEL_ALLY:u.boss?12:9,combat:ALLY_SKILLS[u.id]||(kind==='bow'?'gongshu':'daofa')};}
 function attackValue(u){const [a,b,m]=BASE_SKILLS[u.combat];return (7+u.level)*(1+u.level/100)*m*(1+(u.stats[a]+u.stats[b])/100);}
 function defenseValue(u){return u.level*(1+2*u.stats.con/100)*(1+u.level/100);}
-function maxHp(u){if(u.side==='enemy')return 28+u.stats.con*4+u.level*4;return Math.round((60+u.stats.con*6+u.level*8)*(u.id==='nie'?MARTIAL.hpBonus:1));}
+function maxHp(u){if(u.side==='enemy')return 28+u.stats.con*4+u.level*4;const bonus=u.id==='nie'?martialValue('nie','aux',.1):u.id==='wu'&&martialLevel('wu','aux')>=30?martialValue('wu','aux',.1):0;return Math.round((60+u.stats.con*6+u.level*8)*(1+bonus));}
 function isRanged(u){return ['anqi','gongshu','dianxue'].includes(u.combat);}
 function hitChance(u){return isRanged(u)?Math.min(1,.70+u.level*.0015*(1+(u.stats.cou+u.stats.agi)/100)):1;}
 // 4.0 dodgeSlotLevel：依門派模組決定兩門身法等級（[閃躲縱躍,聽聲辨位]，1＝等於角色等級，0＝沒有）；敵人一般為0
@@ -126,12 +138,15 @@ function attackRange(u){return spriteKey(u)==='bow'?[3,5]:[1,u.range];}
 function inRange(u,v,range){const d=distance(u,v);return d>=range[0]&&d<=range[1];}
 function targets(s,u){return alive(s).filter(v=>v.side!==u.side&&inRange(u,v,attackRange(u))).sort((a,b)=>a.hp-b.hp||distance(u,a)-distance(u,b)||a.index-b.index);}
 function moves(s,u){const out=[],seen=new Set([`${u.x},${u.y}`]),q=[{x:u.x,y:u.y,d:0}];for(let i=0;i<q.length;i++){const p=q[i];if(p.d>=u.move)continue;for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){const x=p.x+dx,y=p.y+dy,key=`${x},${y}`;if(x<0||y<0||x>=RULES.cols||y>=RULES.rows||seen.has(key)||at(s,x,y))continue;seen.add(key);const next={x,y,d:p.d+1};out.push({x,y});q.push(next);}}return out;}
-function selectNext(s){const list=alive(s);if(!list.length)return null;const speed=u=>u.spd*(u.id==='gu'?1.1:1);const dt=Math.max(0,Math.min(...list.map(u=>(100-u.gauge)/speed(u))));for(const u of list)u.gauge=Math.min(100,u.gauge+speed(u)*dt);const ready=list.filter(u=>u.gauge>=100-1e-8).sort((a,b)=>speed(b)-speed(a)||(a.side===b.side?0:a.side==='ally'?-1:1)||a.index-b.index);s.actor=ready[0].id;s.moved=false;s.afterActionMove=false;s.count++;return ready[0];}
+function selectNext(s){const list=alive(s);if(!list.length)return null;const speed=u=>u.spd*(u.id==='gu'?1+martialValue('gu','def',.1):1);const dt=Math.max(0,Math.min(...list.map(u=>(100-u.gauge)/speed(u))));for(const u of list)u.gauge=Math.min(100,u.gauge+speed(u)*dt);const ready=list.filter(u=>u.gauge>=100-1e-8).sort((a,b)=>speed(b)-speed(a)||(a.side===b.side?0:a.side==='ally'?-1:1)||a.index-b.index);s.actor=ready[0].id;s.moved=false;s.moveAttackUsed=false;s.moveBonusShown=false;s.afterActionMove=false;s.count++;return ready[0];}
 function preview(s,n=8){const clone={...s,units:s.units.map(u=>({...u}))},out=[];if(clone.actor&&current(clone)?.hp>0){out.push(clone.actor);current(clone).gauge=0;clone.actor=null;}while(out.length<n&&alive(clone).length){const u=selectNext(clone);out.push(u.id);u.gauge=0;clone.actor=null;}return out;}
 function writeLog(s,parts){s.logs.push(parts);if(s.logs.length>RULES.logLimit)s.logs.shift();}
 function namePart(u){return {text:u.name,side:u.side};}
 function moveUnit(s,u,x,y){if(s.phase!=='battle'||s.actor!==u.id||(s.moved&&!s.afterActionMove)||!moves(s,u).some(p=>p.x===x&&p.y===y))return false;u.x=x;u.y=y;s.moved=true;s.afterActionMove=false;return true;}
 function gainRage(u,n){u.rage=Math.min(100,(u.rage||0)+n);}
+function onUnitDown(s,u,killer){const nie=alive(s).find(v=>v.id==='nie');if(nie&&u.side==='ally'&&martialLevel('nie','aux')>=50){const team=alive(s).filter(v=>v.side==='ally');for(const v of team)gainRage(v,martialValue('nie','aux',5));gainRage(nie,martialValue('nie','aux',10));passive(s,nie,'輔','定心訣',`全隊怒氣+${martialValue('nie','aux',5)}／自身+${martialValue('nie','aux',10)}`);}
+ if(killer?.id==='gu'&&martialLevel('gu','def')>=50){killer.killGauge=(killer.killGauge||0)+martialValue('gu','def',30,60);passive(s,killer,'防','逐光身法',`行動條+${martialValue('gu','def',30,60)}`);}}
+function guDamageRage(s,u){let n=Math.round(martialValue('gu','aux',6));if(martialLevel('gu','aux')>=30&&u.hp<u.maxHp/2)n*=2;gainRage(u,n);passive(s,u,'輔','納陽訣',`怒氣+${n}`);}
 const PASSIVE_NAMES={nie:{parry:['橫盾引朔風','旋身合戍陣','側步讓鋒芒','沉腰避重擊','卷戈化來勢','引雁避鋒銳'],dodge:['穿陣避鋒','遊隙步','穿陣遊龍']},gu:{parry:['沐光','含輝','凝曦'],dodge:['躍曦','掠光','追暉']},wu:{parry:['鎮嶽','聽鐸辨機','歸靜','杖底無爭','卸厄渡劫','一杖忘機'],dodge:['渡雲身法']},luo:{dodge:['青囊縱','懸壺躍','渡厄步']},feng:{dodge:['天一引','罡風引步','虛步引罡','罡氣隱形','道訣引罡','天罡遁跡']},li:{dodge:['血影遁形','夜羅隱蹤','鴆羽翻身','枯影遁光','血羅遁影','紅羅夜遁']}};
 function passive(s,u,seal,name,effectText){s.effects.push({type:'passive',id:u.id,seal,name,effectText});}
 function passiveDefense(s,u,type,effectText){const names=PASSIVE_NAMES[u.id]?.[type]||(type==='dodge'?null:[SKILL_DEFS[spriteKey(u)].art]);if(!names)return;passive(s,u,'防',names[((s.rng^(u.index*2654435761))>>>0)%names.length],effectText);}
@@ -141,12 +156,14 @@ function removeStatus(u,key){u.statuses=u.statuses.filter(x=>x.key!==key);}
 function tickStatuses(u){for(const x of u.statuses){if(x.fresh)x.fresh=false;else x.remain--;}u.statuses=u.statuses.filter(x=>x.remain>0);}
 function actualTarget(s,u,v){if(u.side==='enemy'&&v.side==='ally'&&v.id!=='wu'){const w=s.units.find(x=>x.id==='wu'&&x.hp>0);if(w&&status(w,'guard')&&distance(w,v)===1){passive(s,w,'攻','杖印山河','承傷');return w;}}return v;}
 function onTurnStart(s){while(s.phase==='battle'&&s.actor){const u=current(s);if(!u||u.hp<=0){if(checkEnd(s))return;selectNext(s);continue;}
+   if(u.id==='wu'&&martialLevel('wu','aux')>=50&&random(s)<martialValue('wu','aux',.3,1)){const bad=u.statuses.find(x=>x.kind==='debuff');if(bad){removeStatus(u,bad.key);passive(s,u,'輔','洗塵明心訣',`移除${bad.name}`);}}
+   if(u.nextDamagePenalty){u.activeDamagePenalty=u.nextDamagePenalty;u.nextDamagePenalty=0;}
   if(u.id==='feng'&&random(s)<.3){applyStatus(s,u,'clear','清心守一','buff',.15,2).fresh=false;passive(s,u,'輔','清心守一','傷害+15%');}
-  if(status(u,'poison')){const n=Math.max(1,Math.round(u.maxHp*.04));u.hp=Math.max(0,u.hp-n);s.effects.push({type:'poison',id:u.id,amount:n});if(u.hp===0){writeLog(s,[namePart(u),{text:' 中毒倒下'}]);for(const w of alive(s))if(w.side===u.side)gainRage(w,RULES.rageAllyDown);u.gauge=0;s.actor=null;if(checkEnd(s))return;selectNext(s);continue;}}
+   if(status(u,'poison')){const n=Math.max(1,Math.round(u.maxHp*.04));u.hp=Math.max(0,u.hp-n);s.effects.push({type:'poison',id:u.id,amount:n});if(u.hp===0){writeLog(s,[namePart(u),{text:' 中毒倒下'}]);for(const w of alive(s))if(w.side===u.side)gainRage(w,RULES.rageAllyDown);onUnitDown(s,u,null);u.gauge=0;s.actor=null;if(checkEnd(s))return;selectNext(s);continue;}}
   if(status(u,'stun')){s.effects.push({type:'status',id:u.id,text:'暈眩'});removeStatus(u,'stun');finishTurn(s);return;}return;}}
 function damageAmount(u,v,roll,critical=false,reduction=0,ignoreDef=0){const reducedAttack=u.atk*(critical?1.5:1)*(1-reduction);
  const minDamage=Math.max(1,Math.round(reducedAttack*MIN_DAMAGE_PCT));
-  const defense=v.def*(1+(status(v,'staffDef')?.value||0))*(v.id==='wu'?1.15:1);
+   const defense=v.def*(1+(status(v,'staffDef')?.value||0))*(v.id==='wu'?1+martialValue('wu','aux',.15):1);
   return Math.max(1,Math.round(Math.max(minDamage,reducedAttack-defense*(1-ignoreDef))*(.85+roll*.3)));
 }
 function dealDamage(s,u,v,multipliers=[1],ignoreDef=0,skillKey='normal'){
@@ -159,21 +176,22 @@ function dealDamage(s,u,v,multipliers=[1],ignoreDef=0,skillKey='normal'){
    return {id:v.id,amount:0,parts:[],blocked:false,critical:false,avoided:v.lastAvoided};
  }
  const critical=random(s)<critChance(u);
-  const reduction=chaizhaoReduction(v,u,v.id==='nie'?MARTIAL.parryBonus:0,()=>random(s));
+   const reduction=chaizhaoReduction(v,u,v.id==='nie'?martialValue('nie','def',.2,1):0,()=>random(s));
   const blocked=reduction>0,base=damageAmount(u,v,random(s),critical,reduction,ignoreDef),parts=[];
-  if(critical)s.events.crits++;if(blocked){s.events.parries++;passiveDefense(s,v,'parry','拆招');}
+   if(critical)s.events.crits++;if(blocked){s.events.parries++;passiveDefense(s,v,'parry','拆招');if(v.id==='nie'){passive(s,v,'防','穿陣步',`拆招率+${martialPct(martialValue('nie','def',.2,1))}`);if(martialLevel('nie','def')>=50){const points=10*Math.min(3,Math.floor((martialLevel('nie','def')-25)/25));u.gaugePenaltyOnFinish=(u.gaugePenaltyOnFinish||0)+points;passive(s,v,'防','穿陣步',`行動條-${points}`);}}}
   v.lastBlocked=blocked;v.lastCritical=critical;
-   const attackBonus=1+(status(u,'bless')?.value||0),clearBonus=u.id==='feng'&&skillKey!=='normal'&&status(u,'clear')?1.15:1,damageReduce=1-(status(v,'bossShield')?.value||0);
+    const moveBonus=u.id==='gu'&&s.moved&&!s.moveAttackUsed&&martialLevel('gu','def')>=30;if(moveBonus&&!s.moveBonusShown){passive(s,u,'防','逐光身法',`首次攻擊傷害+${martialPct(martialValue('gu','def',.15))}`);s.moveBonusShown=true;}
+    const attackBonus=(1+(status(u,'bless')?.value||0))*(moveBonus?1+martialValue('gu','def',.15):1)*(1-(u.activeDamagePenalty||0)),clearBonus=u.id==='feng'&&skillKey!=='normal'&&status(u,'clear')?1.15:1,frontFriend=v.id==='nie'&&martialLevel('nie','def')>=30&&alive(s).some(w=>w.side==='ally'&&w.id!=='nie'&&w.x===v.x&&w.y===v.y-1),damageReduce=(1-(status(v,'bossShield')?.value||0))*(frontFriend?1-martialValue('nie','def',.08,.3):1);if(frontFriend)passive(s,v,'防','穿陣步',`受傷-${martialPct(martialValue('nie','def',.08,.3))}`);
    for(const multiplier of multipliers){if(v.hp<=0)break;const amount=Math.max(1,Math.round(base*multiplier*attackBonus*clearBonus*damageReduce));v.hp=Math.max(0,v.hp-amount);parts.push(amount);}
   const amount=parts.reduce((n,x)=>n+x,0);
- if(v.hp>0)gainRage(v,RULES.rageHurt*(v.id==='nie'?MARTIAL.hurtRage:1));
- else for(const w of alive(s))if(w.side===v.side)gainRage(w,RULES.rageAllyDown);
+  if(v.hp>0)gainRage(v,RULES.rageHurt*(v.id==='nie'?martialValue('nie','aux',1.2):1));
+  else {for(const w of alive(s))if(w.side===v.side)gainRage(w,RULES.rageAllyDown);onUnitDown(s,v,u);}
  writeLog(s,[namePart(u),{text:' → '},namePart(v),{text:` −${amount}${blocked?' 格擋':''}`}]);
   if(amount>0&&u.id==='li'&&random(s)<.3){applyStatus(s,v,'poison','中毒','debuff',.04,3,'poison');passive(s,u,'輔','蝕骨毒經','中毒');}
-  if(amount>0&&v.id==='wu'&&distance(u,v)===1){const reflected=Math.max(1,Math.round(amount*.2));u.hp=Math.max(0,u.hp-reflected);passive(s,v,'防','渡雲身法',`反彈 ${reflected}`);s.effects.push({type:'reflect',id:u.id,amount:reflected});if(u.hp===0){writeLog(s,[namePart(u),{text:' 倒下'}]);for(const w of alive(s))if(w.side===u.side)gainRage(w,RULES.rageAllyDown);}}
+   if(amount>0&&v.id==='wu'&&distance(u,v)===1){const reflected=Math.max(1,Math.round(amount*martialValue('wu','def',.2)*(martialLevel('wu','def')>=50&&v.hp<v.maxHp*.3?2:1)));u.hp=Math.max(0,u.hp-reflected);passive(s,v,'防','渡雲身法',`反彈 ${reflected}`);if(martialLevel('wu','def')>=30&&u.hp>0){u.nextDamagePenalty=martialValue('wu','def',.1,.3);passive(s,v,'防','渡雲身法',`下次傷害-${martialPct(u.nextDamagePenalty)}`);}s.effects.push({type:'reflect',id:u.id,amount:reflected});if(u.hp===0){writeLog(s,[namePart(u),{text:' 倒下'}]);for(const w of alive(s))if(w.side===u.side)gainRage(w,RULES.rageAllyDown);onUnitDown(s,u,v);}}
   if(v.hp===0)writeLog(s,[namePart(v),{text:' 倒下'}]);return {id:v.id,amount,parts,blocked,critical,reduction,avoided:null};
 }
-function hit(s,u,v){if(s.phase!=='battle'||s.castThisTurn||u.id!==s.actor||u.hp<=0||v.hp<=0||u.side===v.side||!inRange(u,v,attackRange(u)))return null;const result=dealDamage(s,u,v);s.lastHitTarget=result.id;gainRage(u,RULES.rageAct);if(u.id==='gu'&&result.amount>0){gainRage(u,6);passive(s,u,'輔','納陽蓄銳','怒氣+6');}return result.amount;}
+function hit(s,u,v){if(s.phase!=='battle'||s.castThisTurn||u.id!==s.actor||u.hp<=0||v.hp<=0||u.side===v.side||!inRange(u,v,attackRange(u)))return null;const result=dealDamage(s,u,v);s.moveAttackUsed=true;s.lastHitTarget=result.id;gainRage(u,RULES.rageAct);if(u.id==='gu'&&result.amount>0)guDamageRage(s,u);return result.amount;}
 function healAmount(u,mult){return Math.round((20+u.level*2)*(1+(u.stats.will+u.stats.wis)/40)*mult*(u.id==='luo'?1.1:1));}
 function canMartial(s,u){return s.phase==='battle'&&!!SKILL_DEFS[spriteKey(u)]&&s.actor===u.id&&u.hp>0&&u.skillCd<=0&&!s.castThisTurn;}
 function activeSkill(u){const def=SKILL_DEFS[spriteKey(u)];return u.rage>=MARTIAL.rageMax&&def.ult?def.ult:def;}
@@ -214,24 +232,25 @@ function castSkill(s,u,choice){
   }
  u.skillCd=def.cooldown;s.castThisTurn=true;
   const move=def.moves.includes(choice?.move)?choice.move:def.moves[Math.floor(random(s)*def.moves.length)];
-  const hits=victims.map(v=>{
+   const hits=victims.map(v=>{
    if(def.kind==='damage')return dealDamage(s,u,v,skill.hits,skill.ignoreDef||0,ultimate?'ult':'art');
    const parts=[];
    for(const mult of skill.hits){if(v.hp>=v.maxHp)break;const amount=Math.min(v.maxHp-v.hp,healAmount(u,mult));v.hp+=amount;parts.push(amount);}
    const amount=parts.reduce((n,x)=>n+x,0);if(amount>0&&u.id==='luo'&&random(s)<.5){const bad=v.statuses.find(x=>x.tag==='poison'||x.tag==='internal');if(bad){removeStatus(v,bad.key);passive(s,u,'輔','固本培元',`解除${bad.name}`);s.effects.push({type:'status',id:v.id,text:`解除${bad.name}`});}}writeLog(s,[namePart(u),{text:' → '},namePart(v),{text:` +${amount}`}]);return {id:v.id,amount,parts,heal:true,avoided:null};
   });
-  if(u.hp>0&&u.id==='wu'){if(ultimate)applyStatus(s,u,'guard','杖印山河','buff',1,2);else if(hits.some(h=>h.amount>0)){applyStatus(s,u,'staffDef','防禦+20%','buff',.2,2);}}
+   s.moveAttackUsed=true;
+   if(u.hp>0&&u.id==='wu'){if(ultimate)applyStatus(s,u,'guard','杖印山河','buff',1,2);else if(hits.some(h=>h.amount>0)){applyStatus(s,u,'staffDef','防禦+20%','buff',.2,2);}}
   if(u.hp>0&&u.id==='feng'&&!ultimate&&hits.some(h=>h.amount>0)){const blessed=u.sureBless||random(s)<.3;u.sureBless=false;if(blessed){applyStatus(s,u,'bless','正一增益','buff',.1,2);passive(s,u,'攻','正一增益','攻擊+10%');}}
   if(u.id==='boss'){if(ultimate){for(const h of hits)if(h.amount>0)applyStatus(s,s.units.find(v=>v.id===h.id),'stun','暈眩','debuff',1,1);}else if(u.hp>0)applyStatus(s,u,'bossShield','受到傷害-20%','buff',.2,2);}
  // A cast earns action rage once if it hits; an ultimate consumes all rage last.
-   if(hits.some(h=>h.amount>0)){gainRage(u,RULES.rageAct);if(u.id==='gu'&&def.kind==='damage'){gainRage(u,6);passive(s,u,'輔','納陽蓄銳','怒氣+6');}}if(ultimate)u.rage=0;
+    if(hits.some(h=>h.amount>0)){gainRage(u,RULES.rageAct);if(u.id==='gu'&&def.kind==='damage')guDamageRage(s,u);if(u.id==='gu'&&ultimate&&martialLevel('gu','aux')>=50){const n=martialValue('gu','aux',5);for(const w of alive(s))if(w.side==='ally'&&w.id!=='gu')gainRage(w,n);passive(s,u,'輔','納陽訣',`隊友怒氣+${n}`);}}if(ultimate)u.rage=0;
    if(u.id==='li'&&!checkEnd(s))s.afterActionMove=true;
   return {ultimate,direction,targetId,cells,hits,move,name:ultimate?skill.name:move,kind:def.kind};
 }
 function castMartial(s,u,direction){return castSkill(s,u,{direction});}
 function checkEnd(s){const sides=new Set(alive(s).map(u=>u.side));if(sides.size<2){s.phase='ended';s.winner=sides.has('ally')?'ally':'enemy';return true;}return false;}
-function finishTurn(s){const u=current(s);if(u){u.gauge=0;if(u.skillCd>0&&!s.castThisTurn)u.skillCd=Math.max(0,u.skillCd-1);tickStatuses(u);}s.castThisTurn=false;s.actor=null;if(!checkEnd(s)){selectNext(s);onTurnStart(s);}}
-function begin(s){if(s.phase!=='setup')return false;s.placement=s.units.filter(u=>u.side==='ally').map(({id,x,y})=>({id,x,y}));s.logs=[];s.phase='battle';selectNext(s);onTurnStart(s);return true;}
+function finishTurn(s){const u=current(s);if(u){u.gauge=Math.min(100,(u.killGauge||0)-(u.gaugePenaltyOnFinish||0));u.killGauge=0;u.gaugePenaltyOnFinish=0;u.activeDamagePenalty=0;if(u.skillCd>0&&!s.castThisTurn)u.skillCd=Math.max(0,u.skillCd-1);tickStatuses(u);}s.castThisTurn=false;s.actor=null;if(!checkEnd(s)){selectNext(s);onTurnStart(s);}}
+function begin(s){if(s.phase!=='setup')return false;s.placement=s.units.filter(u=>u.side==='ally').map(({id,x,y})=>({id,x,y}));s.logs=[];s.phase='battle';if(martialLevel('nie','aux')>=30){const nie=alive(s).find(u=>u.id==='nie');if(nie){const n=Math.round(martialValue('nie','aux',20));gainRage(nie,n);passive(s,nie,'輔','定心訣',`開場怒氣+${n}`);}}selectNext(s);onTurnStart(s);return true;}
 function attackChoice(s,u){const list=targets(s,u);return list.map(v=>({v,damage:damageAmount(u,v,.5)})).sort((a,b)=>Number(b.damage>=b.v.hp)-Number(a.damage>=a.v.hp)||a.v.hp-b.v.hp||a.v.index-b.v.index)[0]?.v||null;}
 function postMoveChoice(s,u){const enemies=alive(s).filter(v=>v.side!==u.side),spots=[{x:u.x,y:u.y},...moves(s,u)];const best=spots.sort((a,b)=>enemies.filter(v=>distance(a,v)===1).length-enemies.filter(v=>distance(b,v)===1).length||Math.min(...enemies.map(v=>distance(b,v)))-Math.min(...enemies.map(v=>distance(a,v)))||a.y-b.y||a.x-b.x)[0];return best&&(best.x!==u.x||best.y!==u.y)?best:null;}
 function aiPlan(s,u){const enemies=alive(s).filter(v=>v.side!==u.side),friends=alive(s).filter(v=>v.side===u.side),key=spriteKey(u),injured=key==='luo'?friends.filter(v=>v.hp<v.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.index-b.index):[];
@@ -292,7 +311,7 @@ function render(){
  }
  nodes.queue.replaceChildren();for(const [i,id] of preview(state).entries()){const v=state.units.find(v=>v.id===id);const el=document.createElement('div');el.className=`portrait ${v.side}${i===0&&state.phase==='battle'?' current':''}`;el.title=v.name;el.setAttribute('aria-label',`${i+1} ${v.name}`);const head=document.createElement('img');head.src='assets/avatars/'+(v.side==='ally'?v.id:'mob')+'.png';head.alt=v.name;el.appendChild(head);nodes.queue.appendChild(el);}
  const focus=u;
-  const ongoing=focus?.statuses.map(x=>`${x.name}·${x.remain}`)||[];if(focus?.id==='gu')ongoing.unshift('逐光身法 速度+10%');if(focus?.id==='wu')ongoing.unshift('洗塵明心訣 防禦+15%');if(focus?.id==='nie')ongoing.unshift('定心訣 HP+10%');if(focus?.id==='li')ongoing.unshift('紅羅夜影步 移動+1');
+   const ongoing=focus?.statuses.map(x=>`${x.name}·${x.remain}`)||[];ongoing.unshift(...martialOngoing(focus));if(focus?.id==='li')ongoing.unshift('紅羅夜影步 移動+1');
   nodes.stats.textContent=focus?`HP ${focus.hp}/${focus.maxHp} · ${focus.weapon} · 射程 ${attackRange(focus)[0]>1?attackRange(focus).join('～'):focus.range}${ongoing.length?' · '+ongoing.join('／'):''}`:'我方六人 · 敵方六人';
  nodes.hint.textContent=state.phase==='ended'?'此役已終，可再戰一次。':paused?'已暫停，按繼續恢復行動。':busy?'交鋒中…':u?.side==='enemy'?'敵方正在判斷形勢…':auto?'自動行動中，可隨時關閉 AUTO。':state.afterActionMove?'可再移動一次，點自己結束':state.moved?'點朱砂框敵人出招，或待機。':'點青瓷格移動，點朱砂框敵人出招，點自己待機。';
   if(manual&&attackMode)nodes.hint.textContent=(sk=>(sk.shape==='single'?'點亮起的目標施放':'點選方向施放')+(sk.name||sk.art)+'，再按一次取消')(activeSkill(u));nodes.hint.title=nodes.hint.textContent;
@@ -487,7 +506,7 @@ nodes.pause.addEventListener('click',()=>{paused=!paused;render();if(!paused)kic
 nodes.speed.addEventListener('click',()=>{speed=speed===1?2:1;render();});
 $('retry').addEventListener('click',()=>resetBattle());
 function tick(now){const dt=previousTime===null?0:Math.min(80,Math.max(0,now-previousTime));previousTime=now;if(!paused){advanceFx(dt*speed);idleTime+=dt*speed;if(job){const running=job;running.elapsed+=dt*speed;const t=Math.min(1,running.elapsed/running.duration);if(running.update)running.update(t);if(t>=1){job=null;running.done();}}else{for(const v of alive(state))setPose(v,idlePose());kickAI();}}window.requestAnimationFrame(tick);}
-window.__tactics={getState:()=>JSON.parse(JSON.stringify({...state,auto,paused,speed,busy,attackMode,rangeVisible,selected})),setSeed:n=>{if(!Number.isFinite(Number(n)))throw new TypeError('種子必須是有限數字');initialSeed=Number(n)>>>0;state.seed=initialSeed;state.rng=initialSeed;return initialSeed;},sim:(n,options)=>simulate(n,options,initialSeed,DEFAULT_PLACEMENT),popDamage,popHeal,popCombo,popStatus,demoFx};
+ window.__tactics={getState:()=>JSON.parse(JSON.stringify({...state,auto,paused,speed,busy,attackMode,rangeVisible,selected})),setSeed:n=>{if(!Number.isFinite(Number(n)))throw new TypeError('種子必須是有限數字');initialSeed=Number(n)>>>0;state.seed=initialSeed;state.rng=initialSeed;return initialSeed;},setMartialLevel:(id,kind,n)=>{const result=setMartialLevel(id,kind,n),u=state.units.find(u=>u.id===id);if(u){const old=u.maxHp;u.maxHp=maxHp(u);u.hp=Math.min(u.maxHp,u.hp+u.maxHp-old);}render();return result;},sim:(n,options)=>simulate(n,options,initialSeed,DEFAULT_PLACEMENT),popDamage,popHeal,popCombo,popStatus,demoFx};
 begin(state);render();kickAI();window.requestAnimationFrame(tick);
 </script>
 </body></html>

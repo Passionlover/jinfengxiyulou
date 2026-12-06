@@ -124,6 +124,7 @@
     @media (prefers-reduced-motion:reduce) { .toast { transition:none; } .dispatch,.dialog-actions button { transition:none; } }
     @media (max-width:360px) { .content { padding-inline:9px; } .task { padding-inline:11px; } .task h2 { font-size:17px; } .intro { gap:6px; } }
   </style>
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -142,7 +143,7 @@
       <div class="section-tabs" role="navigation" aria-label="故事類別"><a href="story.html#main">主線</a><a href="story.html#side">支線</a><a href="map.html">歷練</a><a aria-current="page" href="commission.html">委託</a></div>
     </header>
     <div class="content"><div class="intro"><h2>任務清單</h2><span class="refresh-pill"><svg aria-hidden="true"><use href="#i-clock"/></svg>下次刷新 42:10（示意）</span></div><div class="cards" id="cards"></div></div>
-    <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="story.html"><svg><use href="#i-book"/></svg><span>故事</span></a><a class="nav-btn" href="roster.html"><svg><use href="#i-people"/></svg><span>門人</span></a><a class="nav-btn" href="tavern.html"><svg><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg><use href="#i-gear"/></svg><span>設置</span></a></nav>
+    <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg><use href="#i-people"/></svg><span>門人</span></a><a class="nav-btn" href="tavern.html"><svg><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg><use href="#i-gear"/></svg><span>設置</span></a></nav>
     <div class="toast" role="status" aria-live="polite"></div>
     <div class="modal" id="modal" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">選擇派遣隊伍</h2><p id="chosen-task"></p><div class="choices"><label class="frame"><input type="radio" name="party" value="1" checked>第 1 隊</label><label class="frame locked"><input type="radio" name="party" value="2" disabled>第 2 隊・委託中</label><label class="frame"><input type="radio" name="party" value="3">第 3 隊</label></div><div class="dialog-actions"><button type="button" id="cancel">取消</button><button type="button" class="confirm" id="confirm">確定派遣</button></div></div></div>
   </main>

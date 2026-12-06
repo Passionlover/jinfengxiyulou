@@ -429,7 +429,429 @@
     .equipment-list li { width:auto; min-width:58px; }
     .equipment-list li[data-slot="手"] .equipment-caption,.equipment-list li[data-slot="飾品"] .equipment-caption { text-align:center; }
     .equipment-caption { white-space:nowrap; overflow-wrap:normal; padding:1px 4px; }
-  </style>
+    /* U7: 一屏式門人名冊、詳情與編隊 */
+    html,body { height:100%; overflow:hidden; }
+    .shell { max-height:none; height:100dvh; overflow:hidden; }
+    .shell:has(.detail-screen:not([hidden])) .topbar { display:none; }
+    .roster-list { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px 4px; }
+    .roster-card { padding:2px; min-height:0; }
+    .roster-card .portrait-frame { aspect-ratio:3/4; flex:none; }
+    .roster-card .portrait-frame img { width:100%; height:100%; aspect-ratio:3/4; object-fit:cover; object-position:center; transform:none; }
+    .portrait-strip,.weapon-medal,.school-seal,.break-marks { display:none!important; }
+    .roster-info { min-height:29px; padding:2px 0; }
+    .roster-name { font-size:11px; line-height:1.2; }
+    .roster-info .school { font-size:8px; line-height:1.1; }
+    .roster-info .level { font-size:9px; line-height:1.1; }
+    .training-stamp { top:29%; width:90%; padding:2px 0; font-size:10px; letter-spacing:0; transform:translate(-50%,-50%); }
+    .roster-card.training .portrait-frame img { filter:grayscale(1) brightness(.65); }
+    .list-scroll { padding:0 8px 8px; overflow-y:auto; }
+    .detail-scroll { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+    .detail-heading { flex:none; min-height:49px; padding:4px 8px; gap:5px; }
+    .detail-heading .back-line { flex:none; padding:0; }
+    .detail-heading .text-button { padding:4px 2px; font-size:11px; text-decoration:none; white-space:nowrap; }
+    .hero-name { font-size:18px; line-height:1.1; }
+    .heading-copy .school { font-size:9px; line-height:1.1; }
+    .hero-level { font-size:9px; white-space:nowrap; }
+    .hero-level .status { font-size:9px; margin-top:1px; }
+    .hero { flex:0 0 43%; min-height:0; height:auto; background:#21170f; border-bottom:1px solid var(--gold); }
+    .hero-image { inset:0; display:block; }
+    .hero-image::after { display:none; }
+    .hero-image img { width:100%; max-width:none; height:100%; object-fit:cover; object-position:center var(--stage-y,25%); }
+    .hero::before { display:block; z-index:1; background:linear-gradient(90deg,#17110cb8,transparent 22%,transparent 78%,#17110cb8); }
+    .equipment-list li { min-width:55px; width:58px; }
+    .equipment-list li[data-slot="頭"] { left:5px; top:5px; }
+    .equipment-list li[data-slot="身體"] { left:5px; top:34%; }
+    .equipment-list li[data-slot="足"] { left:5px; bottom:5px; }
+    .equipment-list li[data-slot="手"] { right:5px; top:5px; }
+    .equipment-list li[data-slot="飾品"] { right:5px; bottom:5px; }
+    .equipment-slot { width:40px; height:40px; }
+    .equipment-slot svg { width:22px; height:22px; }
+    .equipment-caption { max-width:72px; white-space:normal; font-size:8px; line-height:1.1; }
+    .equipment-caption strong { font-size:9px; }
+    .stage-prev,.stage-next { top:48%; bottom:auto; width:27px; height:27px; }
+    .stage-prev { left:3px; }.stage-next { right:3px; }
+    .detail-sheet { flex:1; min-height:0; display:flex; flex-direction:column; padding:5px 8px 6px; overflow:hidden; }
+    .detail-tabs { flex:none; }
+    .detail-tabs button { min-height:34px; }
+    .tab-panel { flex:1; min-height:0; overflow:hidden; padding-top:6px; }
+    .attributes-layout { display:block; height:100%; }
+    .attributes-layout h3 { margin:0 0 3px; font-size:11px; }
+    .combat-stats,.nine-stats { padding:4px 5px; }
+    .combat-stats { margin-bottom:5px; }
+    .combat-stats ul,.stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 5px; }
+    .combat-stats li,.stat-grid li { min-width:0; padding:3px 2px; font-size:12px; line-height:1.1; }
+    .combat-stats strong { font-size:12px; }
+    .agi-note { display:none; }
+    .skill-stack { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+    .skill-slot { min-height:0; padding:6px; }
+    .skill-head { display:block; padding-left:25px; min-height:27px; }
+    .skill-head .slot-label { left:5px; top:6px; width:22px; height:22px; font-size:12px; }
+    .slot-name { display:block; font-size:12px; line-height:1.25; }
+    .skill-slot .small-btn { min-height:25px; margin-top:3px; font-size:10px; }
+    .slot-meta { margin:2px 0; font-size:10px; line-height:1.25; }
+    .skill-summary { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+    .progress { margin:3px 0; }
+    .action-row { margin-top:5px; }
+    .action-row .metal-btn { min-height:30px; font-size:12px; }
+    .story-link { flex:none; min-height:28px; margin:4px 0 0; font-size:11px; }
+    #panel-breakthrough .breakthrough-card { height:100%; display:flex; flex-direction:column; padding:7px; }
+    .breakthrough-card p { margin:3px 0; font-size:11px; line-height:1.3; }
+    .tier-scale { margin:8px 0; }
+    .breakthrough-card .metal-btn { margin-top:auto; min-height:34px; }
+    .formation-screen>.scroller { overflow:hidden; }
+    .formation-inner { height:100%; display:flex; flex-direction:column; padding:7px 7px 8px; overflow:hidden; }
+    .formation-title { flex:none; margin:0 0 4px; font-size:13px; }
+    .team-switch { flex:none; }
+    .team-switch button { min-height:35px; font-size:11px; }
+    .formation-hint { flex:none; min-height:0; margin:5px 0; font-size:10px; line-height:1.2; }
+    .formation-grid { flex:none; gap:3px; grid-template-columns:20px repeat(5,minmax(0,1fr)); }
+    .formation-cell { height:clamp(49px,7.4dvh,62px); touch-action:none; }
+    .formation-cell img,.candidate img { width:32px; height:32px; object-fit:cover; object-position:center; }
+    .face-crop { display:block; width:32px; height:32px; overflow:hidden; border:1px solid var(--gold); border-radius:2px; }
+    .face-crop img { display:block; width:100%; height:100%; border:0; object-fit:cover; object-position:var(--face-x) var(--face-y); transform:scale(var(--face-s)); transform-origin:var(--face-x) var(--face-y); }
+    .formation-cell span { font-size:9px; }
+    .formation-title.candidate-title { margin:7px 0 4px; }
+    .candidate-list { flex:none; }
+    .candidate { min-height:clamp(54px,8dvh,68px); touch-action:none; }
+    .candidate .used-label { position:absolute; top:3px; left:2px; z-index:2; padding:1px 2px; background:#17110cde; color:var(--paper); font-size:9px; }
+    .formation-actions { flex:none; margin-top:7px; }
+    .formation-actions button { min-height:32px; }
+    .formation-cell.drop-target,.candidate-list.drop-target,#remove-person.drop-target { outline:2px solid var(--paper); outline-offset:-2px; background:#60432c; }
+    .drag-ghost { position:fixed; z-index:100; width:48px; height:58px; pointer-events:none; border:1px solid var(--gold); background:#24180f; box-shadow:0 4px 12px #0009; text-align:center; font-size:10px; }
+    .drag-ghost img { display:block; width:42px; height:42px; margin:2px auto; object-fit:cover; }
+    @media(max-width:370px) { .roster-list { gap:6px 3px; }.roster-name { font-size:10px; }.face-crop { width:29px; height:29px; }.equipment-list li { min-width:52px; } }
+    /* U8: 門人頁，紫檀外框、內凹井與絹紙籤 */
+    .topbar { min-height:57px; padding:4px 8px 5px; background:#2b1c13; border-bottom:2px solid #8b6b46; box-shadow:inset 0 -4px #17110c; }
+    .topline { height:46px; }
+    .banner { flex-basis:220px; height:46px; }
+    .banner::before { inset:2px 4px 4px; background:#4a3020; clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%); border:0; box-shadow:none; }
+    .banner .screen-title { position:relative; border-top:1px solid #8b6b46; border-bottom:2px solid #17110c; width:calc(100% - 14px); text-align:center; line-height:34px; padding:0; font-size:20px; }
+    .header-back { position:absolute; z-index:10; left:9px; top:10px; display:flex; align-items:center; gap:2px; min-height:35px; border:1px solid var(--gold); border-radius:3px; padding:0 6px; background:#3b2518; box-shadow:inset 0 1px #e9dcc044,0 2px #17110c; color:var(--paper); font:700 11px var(--serif); }
+    .header-back svg { width:14px; height:14px; }
+    .roster-toolbar { padding:9px 9px 8px; gap:4px; background:#2b1c13; border-bottom:1px solid #8b6b46; }
+    .roster-count { font-size:11px; gap:3px; }
+    .roster-count svg { width:14px; height:14px; }
+    .roster-tools { gap:4px; }
+    .tool-btn { min-height:35px; padding:2px 5px; border-bottom:3px solid #17110c; box-shadow:inset 0 1px #e9dcc044,inset 0 0 0 3px #3b2518,inset 0 0 0 4px #e9dcc044; }
+    .tool-btn svg { width:12px; height:12px; }
+    .formation-cta { min-width:76px; min-height:37px; padding:0 6px; display:flex; align-items:center; justify-content:center; gap:3px; border-bottom:3px solid #8b6b46; font-size:13px; }
+    .formation-cta svg,.formation-actions svg,.detail-actions svg,.breakthrough-card button svg { width:15px; height:15px; }
+    :is(.tool-btn,.metal-btn,.small-btn,.header-back):active { transform:translateY(1px); filter:none; box-shadow:inset 0 0 0 3px currentColor; }
+    .list-scroll { padding:10px 9px 8px; overflow:hidden; background:#25190f; box-shadow:inset 0 5px 10px #08050499; }
+    .list-scroll { overflow-y:auto; }
+    .roster-list { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px 4px; }
+    .team-preview { position:relative; margin-top:14px; padding:13px 9px 10px; border:2px double #8b6b46; background:#2b1c13; box-shadow:inset 0 0 0 3px #17110c,inset 0 0 0 4px #8b6b4677; }
+    .team-preview h2 { position:absolute; top:-10px; left:11px; margin:0; padding:2px 13px; border:1px solid #8b6b46; background:#5a3a26; color:#e9dcc0; clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%); font:700 11px var(--serif); }
+    .team-preview-body { display:flex; align-items:center; gap:8px; min-height:72px; }.team-preview-list { flex:1; min-width:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; list-style:none; margin:0; padding:0; }.team-preview-list li { min-width:0; text-align:center; }.team-preview-list .face-crop { width:100%; height:45px; }.team-preview-list .face-name { display:block; overflow:hidden; white-space:nowrap; font:10px var(--serif); }.team-preview-empty { flex:1; margin:0; color:#b7a58d; font:11px var(--serif); }.team-preview-button { flex:none; min-height:37px; padding:4px 9px; font:700 12px var(--serif); }
+    .roster-list li { min-width:0; }
+    .roster-card,.unopened-cell { position:relative; width:100%; aspect-ratio:3/4; min-height:0; overflow:hidden; padding:2px; border-radius:3px; }
+    .roster-card { display:block; border:2px solid var(--grade,#8b6b46); background:#17110c; box-shadow:inset 0 0 0 2px #17110c,inset 0 0 0 3px var(--grade,#8b6b46),0 2px #0c0807; }
+    .grade-凡 { --grade:#817364; }.grade-良 { --grade:#6e9088; }.grade-精 { --grade:#647a9b; }.grade-絕 { --grade:#a63f2c; }
+    .roster-card .portrait-frame { display:block; width:100%; height:100%; aspect-ratio:auto; overflow:hidden; background:#17110c; }
+    .roster-card .portrait-frame img { width:100%; height:100%; object-fit:cover; }
+    .roster-card .portrait-frame::after { box-shadow:inset 0 0 0 1px #e9dcc066; }
+    .grade-corner,.equipment-grade { position:absolute; z-index:3; left:3px; top:3px; display:grid; place-items:center; width:17px; height:17px; clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%); background:var(--grade,#8b6b46); color:#fff4e0; font:700 10px var(--serif); }
+    .roster-info { position:absolute; z-index:2; left:2px; right:2px; bottom:10px; width:auto; min-height:17px; display:flex; align-items:center; justify-content:center; gap:2px; padding:1px; background:#17110cdb; }
+    .roster-name { font-size:11px; line-height:1.1; }
+    .roster-info .level { font-size:8px; white-space:nowrap; }
+    .star-row { position:absolute; z-index:2; left:0; right:0; bottom:1px; color:var(--grade); font-size:7px; line-height:9px; letter-spacing:-1px; }
+    .roster-card.training .portrait-frame img { filter:grayscale(1) brightness(.7); }
+    .training-stamp { top:32%; width:90%; padding:2px 0; font-size:10px; border:1px solid #b7a58d; background:#17110cdd; color:#e9dcc0; }
+    .roster-card.empty-card { opacity:1; border-color:#584638; background:#1a130e; }
+    .roster-card.empty-card .portrait-frame { height:100%; background:#1d1510; box-shadow:inset 0 0 0 4px #2b1c13,inset 0 4px 10px #080504; }
+    .roster-card.empty-card .portrait-frame svg { width:22px; height:22px; color:#8b6b46; }
+    .roster-card.empty-card .roster-info { bottom:2px; background:none; }
+    .unopened-cell { display:grid; place-items:center; border:1px solid #3d3027; background:#17110c; box-shadow:inset 0 3px 7px #080504; color:#6d5b4c; font:10px var(--serif); }
+    .detail-heading { min-height:45px; padding:3px 8px; background:#2b1c13; border-bottom:2px solid #8b6b46; }
+    .detail-heading .text-button { display:flex; align-items:center; min-height:34px; border:1px solid var(--gold); border-radius:3px; padding:2px 5px; background:#3b2518; color:var(--paper); box-shadow:inset 0 1px #e9dcc044,0 2px #17110c; text-decoration:none; }
+    .hero-name { font-size:17px; }.heading-copy .school { font-size:9px; }.hero-level { font-size:9px; }
+    .hero { flex:0 0 44%; border:2px solid #8b6b46; border-top:0; background:#25190f; box-shadow:inset 0 0 0 4px #17110c; }
+    .hero-image img { object-fit:cover; object-position:center 17%; }
+    .hero::before { display:block; background:linear-gradient(90deg,#17110cd9,transparent 26%,transparent 74%,#17110cd9),linear-gradient(0deg,#17110cee,transparent 34%); }
+    .equipment-list li { width:58px; min-width:0; }
+    .equipment-list li[data-slot="頭"],.equipment-list li[data-slot="手"] { top:9px; }
+    .equipment-list li[data-slot="身體"],.equipment-list li[data-slot="未開放"] { top:31%; }
+    .equipment-list li[data-slot="足"],.equipment-list li[data-slot="飾品"] { bottom:49px; }
+    .equipment-list li[data-slot="頭"],.equipment-list li[data-slot="身體"],.equipment-list li[data-slot="足"] { left:5px; }
+    .equipment-list li[data-slot="手"],.equipment-list li[data-slot="飾品"],.equipment-list li[data-slot="未開放"] { right:5px; }
+    .equipment-slot { position:relative; width:40px; height:40px; border:2px solid var(--grade,#8b6b46); border-radius:6px; background:#21170f; box-shadow:inset 0 0 0 2px #17110c,inset 0 0 0 3px #e9dcc044,0 2px #0c0807; }
+    .equipment-slot svg { width:22px; height:22px; }.equipment-grade { left:0; top:0; width:13px; height:13px; font-size:8px; }
+    .equipment-pending { opacity:.55; }.equipment-caption { margin-top:2px; width:100%; max-width:none; max-height:none; overflow:visible; padding:2px; color:var(--paper); font-size:10px; line-height:1.15; white-space:normal; overflow-wrap:anywhere; background:#17110cd9; }.equipment-caption strong { display:block; font-size:10px; font-weight:700; }.equipment-caption small { display:block; margin-top:1px; color:#b7a58d; font-size:10px; }
+    .stage-prev,.stage-next { top:45%; width:28px; height:28px; background:#25190f; border:2px solid #8b6b46; box-shadow:inset 0 0 0 2px #17110c,0 2px #0c0807; }
+    .stage-prev { left:65px; }.stage-next { right:65px; }
+    .hero-info { position:absolute; z-index:4; left:64px; right:64px; bottom:3px; min-height:42px; display:flex; align-items:center; padding:3px 6px; border:1px solid #8b6b46; background:#17110ce8; box-shadow:inset 0 0 0 2px #2b1c13; }
+    .hero-vitals { flex:1; min-width:0; display:grid; gap:1px; }.hero-vitals strong { font:700 11px var(--serif); white-space:nowrap; }.hero-vitals small { color:#b7a58d; font-size:9px; }.hero-vitals>span:not(.hp-track) { color:#b7a58d; font-size:9px; }.hero-vitals b { color:var(--paper); }.hp-track { display:block; width:100%; height:3px; background:#4a3020; }.hp-track i { display:block; height:100%; background:#a63f2c; }
+    .detail-sheet { padding:0 7px 4px; background:#2b1c13; border-top:0; }
+    .detail-tabs { position:relative; z-index:2; align-items:end; gap:3px; margin-top:3px; border:0; }
+    .detail-tabs button { min-height:30px; border:1px solid #8b6b46; border-bottom:0; border-radius:4px 4px 0 0; background:#3b2518; color:#b7a58d; box-shadow:inset 0 2px #5a3a26; }
+    .detail-tabs button[aria-selected="true"] { top:1px; background:#4a3020; color:#e9dcc0; box-shadow:inset 0 2px #8b6b46; }
+    .tab-panel { flex:1; min-height:0; overflow:hidden; padding:5px; border:1px solid #8b6b46; background:#17110c; box-shadow:inset 0 0 0 3px #25190f,inset 0 5px 10px #080504; }
+    .attributes-layout { display:grid; grid-template-columns:1fr 1fr; gap:5px; height:100%; }
+    .attributes-layout h3 { margin:0; padding:2px 4px; background:#5a3a26; border-bottom:1px solid #8b6b46; font-size:11px; }
+    .combat-stats,.nine-stats { margin:0; min-width:0; min-height:0; display:flex; flex-direction:column; padding:2px; border:1px solid #8b6b46; background:#25190f; box-shadow:inset 0 0 0 2px #17110c; }
+    .combat-stats ul,.stat-grid { flex:1; min-height:0; display:grid; grid-template-columns:1fr; gap:0; }
+    .combat-stats ul { grid-template-rows:repeat(5,minmax(0,1fr)); }.stat-grid { grid-template-rows:repeat(9,minmax(0,1fr)); }
+    .combat-stats li,.stat-grid li { display:grid; grid-template-columns:11px minmax(0,1fr) auto; align-items:center; gap:2px; min-height:0; padding:1px 3px; border:0; font-size:10px; line-height:1.1; }
+    .combat-stats li:nth-child(even),.stat-grid li:nth-child(even) { background:#4a302055; }
+    .combat-stats strong,.stat-grid strong { color:#e9dcc0; font:700 11px var(--serif); text-align:right; font-variant-numeric:tabular-nums; }
+    .stat-icon { color:#6e9088; font-size:9px; text-align:center; }
+    .skill-stack { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:5px; height:100%; }
+    .skill-slot { min-height:0; padding:5px 5px 4px; display:flex; flex-direction:column; border-color:#8b6b46; background:#2b1c13; }
+    .skill-head { min-height:20px; padding-left:21px; }.skill-head .slot-label { left:4px; top:5px; width:18px; height:18px; border-radius:3px; font-size:10px; }.slot-name { font-size:11px; line-height:1.1; }
+    .skill-slot .slot-meta { margin:2px 0; font-size:9px; line-height:1.1; }.skill-summary { color:#b7a58d; }.skill-slot .progress { display:none; }.skill-slot .small-btn { min-height:19px; margin-top:auto; padding:1px; font-size:9px; }
+    .breakthrough-card { height:100%; display:flex; flex-direction:column; gap:3px; padding:4px; border:0; background:none; box-shadow:none; }
+    .breakthrough-card p { margin:0; font-size:10px; line-height:1.2; }.tier-scale { margin:4px 0; }.tier-scale span { padding-top:8px; font-size:9px; }
+    .material-row { display:flex; align-items:center; gap:7px; min-height:36px; padding:3px 7px; border:1px solid #8b6b46; background:#2b1c13; font:700 11px var(--serif); }.material-row .material-icon { display:grid; place-items:center; width:26px; height:26px; border:1px solid #6e9088; background:#17110c; }.material-icon svg { width:17px; height:17px; color:#6e9088; }.material-row span:nth-child(2) { flex:1; }.material-row small { display:block; color:#b7a58d; font-size:9px; font-weight:400; }.material-row strong { color:#e9dcc0; }
+    .breakthrough-card .metal-btn { display:flex; align-items:center; justify-content:center; gap:4px; min-height:30px; margin-top:auto; }
+    .detail-actions { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6px; min-height:38px; padding:3px 7px; border-top:1px solid #8b6b46; background:#2b1c13; }
+    .detail-actions>div { min-width:0; }.detail-actions button,.detail-actions a { display:flex; align-items:center; justify-content:center; gap:4px; width:100%; min-height:31px; margin:0; font-size:11px; }
+    .formation-inner { gap:5px; padding:6px 7px 7px; background:#2b1c13; }
+    .team-switch { gap:3px; }.team-switch button { min-height:36px; padding:1px; border:1px solid #8b6b46; border-bottom:3px solid #17110c; background:#3b2518; box-shadow:inset 0 2px #5a3a26; font:700 10px var(--serif); }.team-switch button[aria-pressed="true"] { background:#e9dcc0; color:#17110c; box-shadow:inset 0 0 0 2px #e9dcc0,inset 0 0 0 3px #8b6b46; }.team-switch small { font-size:8px; }
+    .formation-hint { min-height:12px; margin:0; color:#b7a58d; font-size:9px; }
+    .battle-mat { flex:1; min-height:0; display:flex; flex-direction:column; padding:4px 5px 6px; border:2px solid #8b6b46; background:#25190f; box-shadow:inset 0 0 0 3px #17110c,inset 0 0 0 4px #e9dcc044,inset 0 6px 12px #080504; }
+    .battle-mat .formation-title { align-self:center; margin:0 0 4px; min-width:110px; padding:2px 10px; background:#5a3a26; border:1px solid #8b6b46; clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%); text-align:center; font-size:11px; }.formation-title small { color:#b7a58d; font-size:8px; font-weight:400; }
+    .formation-grid { flex:1; min-height:0; grid-template-columns:20px repeat(5,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px; }
+    .rank-label { margin:0; border:1px solid #8b6b46; background:#4a3020; color:#e9dcc0; font-size:11px; }
+    .formation-cell { width:100%; height:100%; min-height:0; padding:0; display:block; border:1px dashed #b7a58d; border-radius:4px; background:#443426; box-shadow:inset 0 3px 7px #17110c; }
+    .formation-cell:has(.face-crop) { border-style:solid; border-color:#8b6b46; background:#3b2518; box-shadow:inset 0 0 0 2px #17110c,inset 0 0 0 3px #e9dcc044,0 2px #0c0807; }
+    .formation-cell .face-crop { width:100%; height:72%; }.formation-cell .face-name { position:absolute; inset:auto 0 0; display:grid; place-items:center; height:28%; padding:0 1px; background:#17110ce8; font-size:10px; white-space:nowrap; overflow:hidden; }
+    .candidate-title { align-self:flex-start; margin:0; padding:2px 9px; border:1px solid #8b6b46; background:#5a3a26; clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%); font-size:11px; }
+    .candidate-list { gap:3px; }.candidate { height:clamp(58px,8dvh,68px); min-height:0; padding:0; display:block; overflow:hidden; border-color:#8b6b46; border-bottom:3px solid #17110c; background:#3b2518; }.candidate .face-crop { width:100%; height:72%; }.candidate .face-name { position:absolute; inset:auto 0 0; display:grid; place-items:center; height:28%; padding:0 1px; background:#17110ce8; font-size:10px; white-space:nowrap; overflow:hidden; }.candidate.used::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:#17110c8c; }.candidate .used-label { position:absolute; z-index:2; left:0; right:0; top:auto; bottom:28%; padding:1px 0; background:#a63f2c; color:#e9dcc0; font-size:9px; line-height:1; }
+    .formation-actions { gap:6px; margin-top:0; }.formation-actions button { min-height:36px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:12px; border-bottom:3px solid #17110c; }.formation-actions #save-team { border-bottom:3px solid #8b6b46; }
+    .formation-cell.drop-target,.candidate-list.drop-target,#remove-person.drop-target { outline:2px solid #e9dcc0; outline-offset:-3px; background:#5a3a26; }
+    .face-crop { border:0; border-radius:0; background:#25190f; }.face-crop img { width:100%; height:100%; object-fit:cover; object-position:var(--face-x) var(--face-y); transform:scale(var(--face-s)); transform-origin:var(--face-x) var(--face-y); }
+    @media(max-width:370px) { .roster-toolbar { padding-inline:6px; }.roster-count { font-size:10px; }.roster-list { gap:5px 3px; }.roster-name { font-size:11px; }.equipment-list li { width:52px; }.stage-prev { left:57px; }.stage-next { right:57px; }.hero-info { left:56px; right:56px; }.candidate { min-height:52px; } }
+    @media(max-height:760px) { .hero { flex-basis:41%; }.detail-heading { min-height:41px; }.detail-tabs button { min-height:27px; }.detail-actions { min-height:34px; }.detail-actions button,.detail-actions a { min-height:27px; }.formation-inner { gap:4px; }.team-switch button { min-height:32px; }.candidate { height:50px; }.formation-actions button { min-height:32px; } }
+    @media(prefers-reduced-motion:reduce) { :is(button,a):active { transition:none; } }
+  
+    /* U11：編隊格與候選卡改為 3:4（與立繪同比例），頭像填滿整張卡 */
+    .battle-mat { justify-content:center; background:repeating-linear-gradient(135deg,#2a1c11 0 10px,#25190f 10px 20px); }
+    .formation-grid { flex:none; grid-template-rows:none; grid-auto-rows:auto; align-content:center; align-items:stretch; }
+    .formation-cell { aspect-ratio:3/4; height:auto; width:100%; position:relative; overflow:hidden; display:grid; place-items:center; }
+    .formation-cell > span[aria-hidden] { color:#8b6b46; font-size:18px; }
+    .formation-cell .face-crop, .candidate .face-crop { position:absolute; inset:0; width:100%; height:100%; }
+    .formation-cell .face-name, .candidate .face-name { height:auto; padding:10px 0 3px; background:linear-gradient(transparent,#17110cf2 55%); font-size:11px; letter-spacing:1px; }
+    .candidate { aspect-ratio:3/4; height:auto; min-height:0; position:relative; }
+    .candidate.used .face-crop { filter:brightness(.42); }
+    .candidate .used-label { top:auto; bottom:17px; left:0; right:0; padding:1px 0; background:#a63f2ce6; color:#f3e7cd; font-size:9px; text-align:center; letter-spacing:1px; }
+    .battle-mat { flex:none; padding:8px 6px 10px; }
+    .battle-mat .formation-title { margin-bottom:8px; }
+    .candidate-list { flex:none; align-items:start; }
+    .candidate-list .candidate { width:100%; }
+    .formation-actions { margin-top:auto; }
+    .formation-inner { gap:8px; }
+    .candidate-list { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:0 20px; }
+    .candidate .face-name { font-size:12px; padding-top:14px; }
+    .candidate .used-label { bottom:21px; font-size:10px; }
+    @media(max-height:760px){ .candidate-list { grid-template-columns:repeat(6,minmax(0,1fr)); padding:0; gap:3px; } .candidate .face-name { font-size:10px; } .candidate .used-label { bottom:17px; font-size:9px; } }
+
+    /* U12：詳情頁精緻化（頂列緞帶、立繪落地、裝備銘牌、屬性卡片、主次按鈕） */
+    .detail-heading { min-height:50px; padding:4px 9px; background:linear-gradient(180deg,#4a3020,#2b1c13); border-bottom:3px solid #8b6b46; box-shadow:inset 0 -1px #17110c,inset 0 1px #e9dcc033,0 2px #0c0807; }
+    .detail-heading .text-button { min-height:34px; padding:2px 8px; background:#3b2518; border:1px solid #8b6b46; border-bottom:3px solid #17110c; box-shadow:inset 0 1px #e9dcc044; font-size:12px; }
+    .hero-name { font-size:21px; letter-spacing:4px; line-height:1.1; }
+    .heading-copy .school { font-size:11px; color:#c9b68f; letter-spacing:1px; }
+    .hero-level { font-size:11px; color:#d8bf91; }
+    .hero::after { content:""; position:absolute; left:18%; right:18%; bottom:34px; height:22px; border-radius:50%; background:radial-gradient(ellipse at center,#000000a8,transparent 70%); pointer-events:none; z-index:1; }
+    .hero-info { left:0; right:0; bottom:0; min-height:38px; padding:4px 12px; border:0; border-top:2px solid #8b6b46; background:linear-gradient(180deg,#2b1c13f2,#17110cf8); box-shadow:inset 0 1px #e9dcc033; gap:10px; display:flex; }
+    .hero-vitals { display:flex; align-items:center; gap:10px; }
+    .hero-vitals strong { padding:2px 9px; background:#5a3a26; border:1px solid #8b6b46; font-size:13px; color:#f3e7cd; }
+    .hero-vitals strong small { font-size:10px; }
+    .hero-vitals>span:not(.hp-track) { font-size:12px; color:#e9dcc0; white-space:nowrap; }
+    .hero-vitals .hp-track { flex:1; height:9px; border:1px solid #8b6b46; background:#17110c; }
+    .equipment-list li { width:62px; display:flex; flex-direction:column; align-items:stretch; }
+    .equipment-slot { width:100%; height:52px; border-radius:6px 6px 0 0; }
+    .equipment-slot svg { width:28px; height:28px; }
+    .equipment-grade { width:16px; height:16px; font-size:10px; }
+    .equipment-caption { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-height:32px; margin:0; padding:2px 1px 3px; background:linear-gradient(180deg,#3b2518,#1d130c); border:2px solid var(--grade,#8b6b46); border-top:1px solid #17110c; border-radius:0 0 6px 6px; box-shadow:0 2px #0c0807; text-align:center; }
+    .equipment-caption strong { font-size:11px; line-height:1.15; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#f3e7cd; }
+    .equipment-caption small { font-size:9px; color:#b7a58d; line-height:1.1; }
+    .equipment-list li[data-slot="頭"],.equipment-list li[data-slot="手"] { top:8px; }
+    .equipment-list li[data-slot="身體"],.equipment-list li[data-slot="未開放"] { top:34%; }
+    .equipment-list li[data-slot="足"],.equipment-list li[data-slot="飾品"] { bottom:46px; }
+    .attributes-layout { grid-template-columns:1fr; grid-template-rows:auto 1fr; gap:6px; height:100%; }
+    .attributes-layout h3 { font-size:12px; padding:3px 8px; letter-spacing:2px; }
+    .combat-stats ul { grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:none; gap:4px; padding:5px 3px 3px; }
+    .combat-stats li { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:5px 0 4px; background:#2f2015; border:1px solid #6b5236; box-shadow:inset 0 1px #e9dcc022; font-size:11px; }
+    .combat-stats li:nth-child(even) { background:#2f2015; }
+    .combat-stats li .stat-icon { display:none; }
+    .combat-stats li strong { order:-1; font-size:21px; line-height:1.1; color:#f3e7cd; text-align:center; }
+    .combat-stats li span { color:#c9b68f; font-size:11px; letter-spacing:1px; }
+    .stat-grid { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px; padding:5px 3px 3px; }
+    .stat-grid li { display:flex; align-items:center; gap:5px; padding:0 8px; background:#2f2015; border:1px solid #6b5236; box-shadow:inset 0 1px #e9dcc022; font-size:12px; }
+    .stat-grid li:nth-child(even) { background:#2f2015; }
+    .stat-grid li .stat-icon { font-size:11px; color:#8fb0a6; }
+    .stat-grid li span:nth-child(2) { flex:1; color:#d8c8a8; letter-spacing:1px; }
+    .stat-grid li strong { font-size:17px; color:#f3e7cd; }
+    .detail-actions { grid-template-columns:1.5fr 1fr; gap:8px; min-height:52px; padding:6px 9px; background:linear-gradient(180deg,#2b1c13,#1d130c); border-top:2px solid #8b6b46; }
+    .detail-actions button,.detail-actions a { min-height:40px; font-size:14px; letter-spacing:2px; border-radius:3px; }
+    .detail-actions .metal-btn { background:linear-gradient(180deg,#f0e4c8,#d8c8a0); color:#17110c; border:1px solid #8b6b46; border-bottom:3px solid #8b6b46; box-shadow:inset 0 0 0 2px #e9dcc0,inset 0 0 0 3px #8b6b4677; font-weight:700; }
+    .detail-actions .story-link { background:#3b2518; color:#e9dcc0; border:1px solid #8b6b46; border-bottom:3px solid #17110c; box-shadow:inset 0 1px #e9dcc033; }
+    .detail-actions button:active,.detail-actions a:active { transform:translateY(1px); }
+    @media(max-height:800px){
+      .equipment-list li { width:54px; }
+      .equipment-slot { height:40px; }.equipment-slot svg { width:22px; height:22px; }
+      .equipment-caption { min-height:24px; padding:1px 1px 2px; }.equipment-caption small { display:none; }.equipment-caption strong { font-size:10px; }
+      .equipment-list li[data-slot="頭"],.equipment-list li[data-slot="手"] { top:4px; bottom:auto; }
+      .equipment-list li[data-slot="身體"],.equipment-list li[data-slot="未開放"] { top:72px; bottom:auto; }
+      .equipment-list li[data-slot="足"],.equipment-list li[data-slot="飾品"] { top:140px; bottom:auto; }
+    }
+
+    /* U13：材質套件（木紋、皮革、拉絲古銅、紙纖維）＋武學／突破重做 */
+    :root { --tx-wood:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.006%200.2'%20numOctaves='3'%20seed='4'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.42%200%200%200%200%200.26%200%200%200%200%200.14%200%200%200%201.6%20-0.45'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23f%29'/%3E%3C/svg%3E"); --tx-woodlt:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.01%200.28'%20numOctaves='3'%20seed='9'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.62%200%200%200%200%200.42%200%200%200%200%200.24%200%200%200%201.4%20-0.5'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23f%29'/%3E%3C/svg%3E"); --tx-grain:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='120'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20seed='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.95%200%200%200%200%200.85%200%200%200%200%200.65%200%200%200%201.1%20-0.42'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23f%29'/%3E%3C/svg%3E"); --tx-dark:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='120'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.7'%20numOctaves='2'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%201.4%20-0.35'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23f%29'/%3E%3C/svg%3E"); --tx-brush:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.003%200.9'%20numOctaves='2'%20seed='5'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.85%200%200%200%200%200.68%200%200%200%200%200.42%200%200%200%201.5%20-0.55'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23f%29'/%3E%3C/svg%3E"); --tx-fiber:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.02%200.5'%20numOctaves='3'%20seed='11'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.55%200%200%200%200%200.42%200%200%200%200%200.25%200%200%200%201.3%20-0.5'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23f%29'/%3E%3C/svg%3E"); }
+    .list-screen,.detail-screen,.formation-screen { background:var(--tx-wood),radial-gradient(ellipse at 50% -10%,#8b6b4640,transparent 58%),linear-gradient(160deg,#2c1c12,#1a110a 60%,#241810); }
+    .detail-sheet { background:var(--tx-wood),linear-gradient(180deg,#34221a,#241810); box-shadow:inset 0 3px 6px #0008; }
+    .detail-heading { background:var(--tx-brush),var(--tx-wood),linear-gradient(180deg,#5a3d28,#33221a 70%,#2b1c13); background-blend-mode:soft-light,normal,normal; box-shadow:inset 0 1px #e9dcc055,inset 0 -2px #0009,0 3px 6px #000a; }
+    .attributes-layout h3,.hero-vitals strong { background:var(--tx-brush),linear-gradient(180deg,#7b5638,#4a3020); background-blend-mode:soft-light,normal; border:1px solid #a98a5a; box-shadow:inset 0 1px #f0dcb066,inset 0 -1px #0008,0 1px 2px #000a; text-shadow:0 1px #0008; }
+    .detail-tabs button { background:var(--tx-wood),linear-gradient(180deg,#4a3020,#2b1c13); box-shadow:inset 0 1px #e9dcc044,inset 0 -2px #0007; }
+    .detail-tabs button[aria-selected="true"] { background:var(--tx-brush),linear-gradient(180deg,#8b6342,#5a3a26); background-blend-mode:soft-light,normal; color:#f6ecd2; text-shadow:0 1px #000a; box-shadow:inset 0 1px #f0dcb077,inset 0 -1px #0008; }
+    .hero-info,.detail-actions { background:var(--tx-wood),linear-gradient(180deg,#34221a,#1d130c); box-shadow:inset 0 1px #e9dcc044,0 -3px 6px #0007; }
+    .tab-panel { background:var(--tx-dark),var(--tx-grain),linear-gradient(180deg,#1b120b,#241810); background-blend-mode:normal,soft-light,normal; box-shadow:inset 0 4px 10px #000c,inset 0 0 0 2px #3b2518,inset 0 0 0 3px #8b6b4666; }
+    .combat-stats li,.stat-grid li,.skill-slot,.material-row { background:var(--tx-grain),linear-gradient(180deg,#46301f,#2c1d12 60%,#241810); background-blend-mode:soft-light,normal; border:1px solid #7b5f3c; box-shadow:inset 0 1px #f0dcb040,inset 0 -2px #0007,0 2px 3px #000a; }
+    .combat-stats,.nine-stats { background:none; border:0; box-shadow:none; padding:0; }
+    .equipment-caption { background:var(--tx-wood),linear-gradient(180deg,#4a3020,#241810); box-shadow:inset 0 1px #e9dcc033,0 2px 2px #000a; }
+    .equipment-slot { background:var(--tx-dark),radial-gradient(circle at 50% 35%,#3b2a1c,#171009 75%); box-shadow:inset 0 2px 6px #000c,inset 0 0 0 2px #17110c,inset 0 0 0 3px #e9dcc033,0 2px 2px #000a; }
+    .detail-actions .metal-btn { background:var(--tx-fiber),linear-gradient(180deg,#f3e8cc,#d6c59c); background-blend-mode:multiply,normal; box-shadow:inset 0 1px #fff9,inset 0 0 0 2px #e9dcc0,inset 0 0 0 3px #8b6b4688,0 2px 3px #000a; }
+    .detail-actions .story-link { background:var(--tx-woodlt),linear-gradient(180deg,#5a3d28,#33221a); background-blend-mode:soft-light,normal; box-shadow:inset 0 1px #f0dcb055,0 2px 3px #000a; }
+    .skill-stack { gap:7px; }
+    .skill-slot { padding:8px 8px 7px; display:flex; flex-direction:column; gap:3px; }
+    .skill-head { display:flex; align-items:center; gap:7px; padding-left:0; min-height:30px; }
+    .skill-head .slot-label { position:static; flex:none; width:28px; height:28px; border-radius:4px; font-size:14px; background:var(--tx-grain),linear-gradient(180deg,#b24a36,#6c2f22); background-blend-mode:soft-light,normal; border:1px solid #d9a07a; box-shadow:inset 0 1px #ffd7b055,0 1px 2px #000a; }
+    .slot-name { font-size:14px; letter-spacing:1px; line-height:1.15; text-shadow:0 1px #000a; }
+    .skill-slot .slot-meta { font-size:11px; margin:0; line-height:1.3; color:#c9b68f; }
+    .skill-slot .skill-summary { flex:1; color:#d8c8a8; }
+    .skill-slot .progress { display:block; height:7px; margin:2px 0 3px; border:1px solid #6b5236; border-radius:2px; background:#120c07; box-shadow:inset 0 1px 3px #000; }
+    .skill-slot .progress span { display:block; height:100%; background:linear-gradient(180deg,#8fb0a6,#5c8076); box-shadow:inset 0 1px #fff4; }
+    .skill-slot .small-btn { min-height:26px; font-size:11px; letter-spacing:1px; background:var(--tx-woodlt),linear-gradient(180deg,#5a3d28,#33221a); background-blend-mode:soft-light,normal; border:1px solid #9a7b50; border-bottom:2px solid #17110c; box-shadow:inset 0 1px #f0dcb044; }
+    #panel-breakthrough .breakthrough-card { padding:8px 6px 6px; gap:8px; justify-content:flex-start; }
+    .breakthrough-card p { font-size:13px; text-align:center; color:#e9dcc0; letter-spacing:1px; margin:0; }
+    .breakthrough-card p strong { font-size:18px; color:#f6ecd2; }
+    .tier-scale { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; margin:6px 0; }
+    .tier-scale span { position:relative; display:grid; place-items:center; aspect-ratio:1; border:1px solid #5c4630; border-radius:50%; padding:0; background:var(--tx-dark),radial-gradient(circle at 50% 35%,#2d2015,#120c07); box-shadow:inset 0 2px 4px #000c,0 1px #e9dcc022; font:700 12px var(--serif); color:#7a6648; }
+    .tier-scale span::before { display:none; }
+    .tier-scale span.current { background:var(--tx-grain),radial-gradient(circle at 50% 35%,#c2563f,#7b2f22); background-blend-mode:soft-light,normal; border-color:#e8b494; color:#fbeedd; box-shadow:inset 0 1px #ffd7b077,0 2px 3px #000a; }
+    .tier-scale span.next { border-color:#c9a56a; color:#e9dcc0; box-shadow:inset 0 2px 4px #000c; animation:none; }
+    .material-row { min-height:54px; padding:6px 9px; gap:10px; font-size:13px; }
+    .material-row .material-icon { width:38px; height:38px; border-radius:4px; background:var(--tx-dark),radial-gradient(circle at 50% 35%,#2f4a44,#0f1a17); border:1px solid #8fb0a6; box-shadow:inset 0 2px 5px #000b; }
+    .material-row small { display:block; font-weight:400; font-size:10px; color:#b7a58d; }
+    .material-row strong { margin-left:auto; font-size:18px; color:#f6ecd2; }
+    .breakthrough-card .sample-label { font-size:12px; color:#c9a28a; text-align:center; }
+    .breakthrough-card .metal-btn { min-height:44px; font-size:16px; letter-spacing:4px; margin-top:auto; background:var(--tx-fiber),linear-gradient(180deg,#f3e8cc,#d6c59c); background-blend-mode:multiply,normal; border:1px solid #8b6b46; border-bottom:3px solid #8b6b46; box-shadow:inset 0 1px #fff9,inset 0 0 0 2px #e9dcc0,inset 0 0 0 3px #8b6b4688,0 2px 3px #000a; }
+    .breakthrough-card .metal-btn:disabled { filter:grayscale(.55) brightness(.7); }
+    .skill-head .slot-name { flex:1; text-align:left; }
+
+    /* U14：實物材質貼圖（紫檀／黃花梨／黑漆／古銅／素絹／皮革）取代程式雜訊 */
+    :root { --t-rose:url("assets/tex/tex_rosewood_dark_s.jpg"); --t-huang:url("assets/tex/tex_rosewood_mid_s.jpg"); --t-lac:url("assets/tex/tex_lacquer_black_s.jpg"); --t-bronze:url("assets/tex/tex_bronze_antique_s.jpg"); --t-silk:url("assets/tex/tex_silk_ivory_s.jpg"); --t-leather:url("assets/tex/tex_leather_dark_s.jpg"); }
+    .list-screen,.detail-screen,.formation-screen { background:radial-gradient(ellipse at 50% 0,#0000,#000a 120%),var(--t-rose); background-size:auto,300px; background-blend-mode:normal; }
+    .detail-sheet { background:linear-gradient(180deg,#0005,#0000 30%),var(--t-rose); background-size:auto,300px; box-shadow:inset 0 4px 8px #000a; }
+    .detail-heading { background:linear-gradient(180deg,#e9c58a40,#0000 35%,#0007),var(--t-bronze); background-color:#c08a52; background-blend-mode:normal,multiply; background-size:auto,280px; box-shadow:inset 0 1px #f3dcaa88,inset 0 -2px #000a,0 3px 7px #000b; }
+    .attributes-layout h3,.hero-vitals strong { background:linear-gradient(180deg,#e9c58a45,#0000 45%,#0008),var(--t-bronze); background-color:#c08a52; background-blend-mode:normal,multiply; background-size:auto,220px; border:1px solid #b99562; box-shadow:inset 0 1px #f3dcaa88,inset 0 -1px #000a,0 1px 3px #000b; color:#f8ecd0; text-shadow:0 1px 1px #000c; }
+    .detail-tabs button { background:linear-gradient(180deg,#e9c58a22,#0000 40%,#0009),var(--t-huang); background-color:#6a3f2a; background-blend-mode:normal,multiply; background-size:auto,260px; color:#e3d3b2; box-shadow:inset 0 1px #f3dcaa44,inset 0 -2px #000a; }
+    .detail-tabs button[aria-selected="true"] { background:linear-gradient(180deg,#f3dcaa66,#0000 45%,#0007),var(--t-bronze); background-color:#d29a5e; background-blend-mode:normal,multiply; background-size:auto,240px; color:#fff4da; text-shadow:0 1px 1px #000c; box-shadow:inset 0 1px #fff0c888,inset 0 -1px #000a,0 -2px 4px #0006; }
+    .hero-info,.detail-actions { background:linear-gradient(180deg,#e9c58a22,#0000 40%,#0008),var(--t-rose); background-size:auto,300px; box-shadow:inset 0 1px #f3dcaa44,0 -3px 7px #0008; }
+    .tab-panel { background:linear-gradient(180deg,#000a,#0000 22%),var(--t-lac); background-size:auto,300px; box-shadow:inset 0 5px 12px #000d,inset 0 0 0 2px #2a1a10,inset 0 0 0 3px #b9956255; }
+    .combat-stats li,.stat-grid li,.skill-slot,.material-row { background:linear-gradient(180deg,#f3dcaa22,#0000 30%,#0007),var(--t-leather); background-size:auto,200px; border:1px solid #8a6a42; box-shadow:inset 0 1px #f3dcaa55,inset 0 -2px #0009,0 2px 4px #000b; }
+    .equipment-caption { background:linear-gradient(180deg,#e9c58a22,#0000 45%,#0009),var(--t-huang); background-color:#5e3626; background-blend-mode:normal,multiply; background-size:auto,220px; box-shadow:inset 0 1px #f3dcaa44,0 2px 3px #000b; }
+    .equipment-slot { background:radial-gradient(circle at 50% 30%,#0000,#000b 90%),var(--t-lac); background-size:auto,160px; box-shadow:inset 0 3px 7px #000d,inset 0 0 0 2px #120a05,inset 0 0 0 3px #b9956255,0 2px 3px #000b; }
+    .detail-actions .metal-btn,.breakthrough-card .metal-btn { background:linear-gradient(180deg,#fff7,#0000 45%,#0003),var(--t-silk); background-size:auto,220px; background-blend-mode:normal; color:#2a1a10; box-shadow:inset 0 1px #fffa,inset 0 0 0 2px #efe0bd,inset 0 0 0 3px #8b6b46aa,0 2px 4px #000b; text-shadow:0 1px #fff8; }
+    .detail-actions .story-link,.skill-slot .small-btn { background:linear-gradient(180deg,#e9c58a22,#0000 45%,#0009),var(--t-huang); background-color:#6a3f2a; background-blend-mode:normal,multiply; background-size:auto,240px; color:#f1e3c4; box-shadow:inset 0 1px #f3dcaa55,0 2px 3px #000b; }
+    .tier-scale span { background:radial-gradient(circle at 50% 30%,#0000,#000b 90%),var(--t-lac); background-size:auto,140px; }
+    .tier-scale span.current { background:radial-gradient(circle at 50% 30%,#ffd0a055,#0000 60%,#0007),var(--t-leather); background-color:#c2563f; background-blend-mode:normal,color; }
+
+    /* U15：雕飾紋樣（回紋橫批、卷草角花、如意頭）— 向量雕刻效果，先套在詳情頁 */
+    :root { --o-meander:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20%3E%3Cpath%20d='M1.5%2010.5V1.5H10.5V8.5H4V4.5H7.5'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.15'/%3E%3Cpath%20d='M1.5%2010.5V1.5H10.5V8.5H4V4.5H7.5'%20stroke='%23d6b274'%20stroke-width='1.15'/%3E%3Cpath%20d='M1.5%2010.5V1.5H10.5V8.5H4V4.5H7.5'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); --o-ctl:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform=''%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20stroke='%23d6b274'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20stroke='%23d6b274'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20stroke='%23d6b274'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20stroke='%23d6b274'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); --o-ctr:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='matrix%28-1%200%200%201%2032%200%29'%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20stroke='%23d6b274'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20stroke='%23d6b274'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20stroke='%23d6b274'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20stroke='%23d6b274'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); --o-cbl:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='matrix%281%200%200%20-1%200%2032%29'%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20stroke='%23d6b274'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20stroke='%23d6b274'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20stroke='%23d6b274'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20stroke='%23d6b274'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); --o-cbr:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='matrix%28-1%200%200%20-1%2032%2032%29'%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20stroke='%23d6b274'%20stroke-width='1.2'/%3E%3Cpath%20d='M1.5%2030V9Q1.5%201.5%209%201.5H30'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20stroke='%23d6b274'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%2025V13Q6%206%2013%206H25'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20stroke='%23d6b274'%20stroke-width='1.0'/%3E%3Cpath%20d='M13.5%2011A3%203%200%201%200%2011%2013.5'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20stroke='%23d6b274'%20stroke-width='0.9'/%3E%3Cpath%20d='M16%2011Q21%2011%2025%206.5M11%2016Q11%2021%206.5%2025'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); --o-ruyil:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='20'%20viewBox='0%200%2018%2020'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20%3E%3Cpath%20d='M16%202C8%202%203%206%203%2010S8%2018%2016%2018'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.0'/%3E%3Cpath%20d='M16%202C8%202%203%206%203%2010S8%2018%2016%2018'%20stroke='%23d6b274'%20stroke-width='1.0'/%3E%3Cpath%20d='M16%202C8%202%203%206%203%2010S8%2018%2016%2018'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M12%206C8%206%206.5%208%206.5%2010S8%2014%2012%2014'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.8'/%3E%3Cpath%20d='M12%206C8%206%206.5%208%206.5%2010S8%2014%2012%2014'%20stroke='%23d6b274'%20stroke-width='0.8'/%3E%3Cpath%20d='M12%206C8%206%206.5%208%206.5%2010S8%2014%2012%2014'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); --o-ruyir:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='20'%20viewBox='0%200%2018%2020'%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20%3E%3Cpath%20d='M2%202C10%202%2015%206%2015%2010S10%2018%202%2018'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='1.0'/%3E%3Cpath%20d='M2%202C10%202%2015%206%2015%2010S10%2018%202%2018'%20stroke='%23d6b274'%20stroke-width='1.0'/%3E%3Cpath%20d='M2%202C10%202%2015%206%2015%2010S10%2018%202%2018'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3Cpath%20d='M6%206C10%206%2011.5%208%2011.5%2010S10%2014%206%2014'%20transform='translate%28.9%20.9%29'%20stroke='%23000'%20stroke-opacity='.65'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%206C10%206%2011.5%208%2011.5%2010S10%2014%206%2014'%20stroke='%23d6b274'%20stroke-width='0.8'/%3E%3Cpath%20d='M6%206C10%206%2011.5%208%2011.5%2010S10%2014%206%2014'%20transform='translate%28-.35%20-.35%29'%20stroke='%23fff2cf'%20stroke-opacity='.55'%20stroke-width='.35'/%3E%3C/g%3E%3C/svg%3E"); }
+    .detail-heading { position:relative; }
+    .detail-heading::after { content:""; position:absolute; left:0; right:0; bottom:0; height:9px; background:var(--o-meander) 0 0/12px 9px repeat-x; opacity:.95; pointer-events:none; }
+    .detail-heading { padding-bottom:12px; min-height:56px; }
+    .hero-info { position:absolute; }
+    .hero-info::before { content:""; position:absolute; left:0; right:0; top:-11px; height:9px; background:var(--o-meander) 0 0/12px 9px repeat-x; pointer-events:none; filter:drop-shadow(0 1px 1px #000a); }
+    .detail-actions { position:relative; }
+    .detail-actions::before { content:""; position:absolute; left:0; right:0; top:-10px; height:9px; background:var(--o-meander) 0 0/12px 9px repeat-x; pointer-events:none; filter:drop-shadow(0 1px 1px #000a); }
+    .tab-panel { position:relative; }
+    .tab-panel::after { content:""; position:absolute; inset:2px; pointer-events:none; z-index:3; background:var(--o-ctl) left top/30px 30px no-repeat,var(--o-ctr) right top/30px 30px no-repeat,var(--o-cbl) left bottom/30px 30px no-repeat,var(--o-cbr) right bottom/30px 30px no-repeat; }
+    .skill-slot::after,.breakthrough-card::after { inset:2px; background:var(--o-ctl) left top/22px 22px no-repeat,var(--o-ctr) right top/22px 22px no-repeat,var(--o-cbl) left bottom/22px 22px no-repeat,var(--o-cbr) right bottom/22px 22px no-repeat; opacity:.9; }
+    .equipment-slot::after { inset:1px; background:var(--o-ctl) left top/15px 15px no-repeat,var(--o-ctr) right top/15px 15px no-repeat,var(--o-cbl) left bottom/15px 15px no-repeat,var(--o-cbr) right bottom/15px 15px no-repeat; opacity:.85; }
+    .attributes-layout h3 { position:relative; padding-left:26px; padding-right:26px; text-align:center; background:var(--o-ruyil) 4px center/18px 20px no-repeat,var(--o-ruyir) calc(100% - 4px) center/18px 20px no-repeat,linear-gradient(180deg,#e9c58a45,#0000 45%,#0008),var(--t-bronze); background-color:#c08a52; background-blend-mode:normal,normal,normal,multiply; background-size:18px 20px,18px 20px,auto,220px; }
+    .hero { box-shadow:inset 0 0 0 1px #000a,inset 0 0 0 3px #b9956288,inset 0 0 0 4px #000a; }
+
+    /* U16：武俠樓閣・低調儒雅配色（青磚／青瓦／黑漆／玉白＋古銅雕花＋暗金細線＋朱印點綴） */
+    :root { --b-brick:url("assets/tex/tex_blue_brick_s.jpg"); --b-tile:url("assets/tex/tex_roof_tile_s.jpg"); --b-jade:url("assets/tex/tex_white_marble_s.jpg"); --gold:#a58b55; --gold-lt:#cdb77f; --cinn:#8f2f25;
+      --o-band:url("assets/orn/band_m.png"); --o-cap:url("assets/orn/cap_s.png"); --o-ctl:url("assets/orn/c_tl.png"); --o-ctr:url("assets/orn/c_tr.png"); --o-cbl:url("assets/orn/c_bl.png"); --o-cbr:url("assets/orn/c_br.png"); }
+    /* 底板：青磚壓暗＋水墨暈角 */
+    .list-screen,.detail-screen,.formation-screen { background:radial-gradient(ellipse at 50% 38%,#0000 20%,#05070aee 115%),linear-gradient(#0c1013d0,#0c1013d0),var(--b-brick); background-size:auto,auto,260px; }
+    .detail-sheet { background:linear-gradient(180deg,#05070a99,#0000 30%),linear-gradient(#0c1013d8,#0c1013d8),var(--b-brick); background-size:auto,auto,260px; box-shadow:inset 0 4px 8px #000a; }
+    /* 頂列＝黑漆橫批，底緣掛雕花帶 */
+    .detail-heading { background:linear-gradient(180deg,#ffffff10,#0000 40%,#0008),var(--t-lac); background-size:auto,300px; border-bottom:1px solid var(--gold); box-shadow:inset 0 1px #ffffff1c,0 3px 8px #000c; padding-bottom:20px; min-height:68px; }
+    .detail-heading::after { height:24px; bottom:-1px; background:var(--o-band) 0 0/auto 24px repeat-x; mix-blend-mode:screen; opacity:.85; filter:saturate(.75) brightness(.95); }
+    .hero-name { color:#f1e8d2; text-shadow:0 1px 2px #000; }
+    .heading-copy .school { color:#b9ad92; }
+    .detail-heading .text-button { background:linear-gradient(180deg,#ffffff12,#0000 50%,#0007),var(--t-lac); border:1px solid var(--gold); border-bottom:3px solid #000; color:#e8dcc0; }
+    /* 立繪舞台：細暗金邊，雕花帶移到資訊帶上緣 */
+    .hero { box-shadow:inset 0 0 0 1px #000c,inset 0 0 0 2px var(--gold),inset 0 0 0 3px #000b; }
+    .hero-info { background:linear-gradient(180deg,#ffffff0e,#0000 40%,#0008),var(--t-lac); background-size:auto,300px; border-top:1px solid var(--gold); }
+    .hero-info::before { top:-22px; height:22px; background:var(--o-band) 0 0/auto 22px repeat-x; mix-blend-mode:screen; opacity:.8; filter:saturate(.75); }
+    .hero-vitals strong { background:linear-gradient(180deg,#ffffff14,#0000 45%,#0008),var(--t-lac); background-size:auto,200px; border:1px solid var(--gold); color:#efe3c6; box-shadow:inset 0 1px #ffffff22,0 1px 3px #000; }
+    /* 頁籤：未選＝青瓦；選中＝玉白紙籤 */
+    .detail-tabs button { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,240px; color:#bfc4c4; box-shadow:inset 0 1px #ffffff22,inset 0 -2px #000a; border-color:#5c6468; }
+    .detail-tabs button[aria-selected="true"] { background:linear-gradient(180deg,#fff9,#0000 55%,#0002),var(--b-jade); background-size:auto,240px; background-blend-mode:normal; color:#1a1511; text-shadow:0 1px #fff9; border-color:var(--gold); box-shadow:inset 0 1px #fff,inset 0 -1px #0003,0 -2px 4px #0007; }
+    /* 內容井＝黑漆；四角掛銅雕角花 */
+    .tab-panel { background:linear-gradient(180deg,#000b,#0000 22%),var(--t-lac); background-size:auto,300px; box-shadow:inset 0 5px 12px #000d,inset 0 0 0 2px #14100c,inset 0 0 0 3px #a58b5566; }
+    .tab-panel::after { inset:3px; mix-blend-mode:screen; opacity:.78; background:var(--o-ctl) left top/42px 42px no-repeat,var(--o-ctr) right top/42px 42px no-repeat,var(--o-cbl) left bottom/42px 42px no-repeat,var(--o-cbr) right bottom/42px 42px no-repeat; }
+    /* 標題條：青瓦＋暗金細線＋祥雲頭 */
+    .attributes-layout h3 { background:var(--o-cap) 6px center/46px 23px no-repeat,var(--o-cap) calc(100% - 6px) center/46px 23px no-repeat,linear-gradient(#000b,#000d),var(--b-tile); background-size:46px 23px,46px 23px,auto,220px; background-blend-mode:screen,screen,normal,normal; border:1px solid var(--gold); border-left-color:var(--gold); color:#efe3c6; box-shadow:inset 0 1px #ffffff1c,0 1px 3px #000; padding-left:56px; padding-right:56px; letter-spacing:4px; }
+    /* 資料卡：青磚壓暗，細金邊 */
+    .combat-stats li,.stat-grid li,.skill-slot,.material-row { background:linear-gradient(180deg,#ffffff18,#0000 35%,#0007),linear-gradient(#0c1013a8,#0c1013a8),var(--b-brick); background-size:auto,auto,200px; border:1px solid #7d6c47; box-shadow:inset 0 1px #ffffff26,inset 0 -2px #0009,0 2px 4px #000b; }
+    .combat-stats li strong,.stat-grid li strong { color:#f3ead4; }
+    .combat-stats li span,.stat-grid li span:nth-child(2) { color:#c3bba6; }
+    .skill-slot::after,.breakthrough-card::after { mix-blend-mode:screen; opacity:.7; background:var(--o-ctl) left top/26px 26px no-repeat,var(--o-ctr) right top/26px 26px no-repeat,var(--o-cbl) left bottom/26px 26px no-repeat,var(--o-cbr) right bottom/26px 26px no-repeat; }
+    .skill-head .slot-label { background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0006),var(--cinn); border:1px solid #c9806c; border-radius:3px; color:#f6e9d6; box-shadow:inset 0 1px #ffffff33,0 1px 2px #000; }
+    .skill-slot .small-btn { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,220px; border:1px solid #6d7478; border-bottom:2px solid #000; color:#e3dfd2; box-shadow:inset 0 1px #ffffff2a,0 2px 3px #000b; }
+    /* 裝備：紫檀名牌留作木質點綴；底座黑漆＋暗金邊 */
+    .equipment-slot { background:radial-gradient(circle at 50% 30%,#0000,#000b 90%),var(--t-lac); background-size:auto,160px; box-shadow:inset 0 3px 7px #000d,inset 0 0 0 2px #0a0705,inset 0 0 0 3px #a58b5566,0 2px 3px #000b; }
+    .equipment-slot::after { mix-blend-mode:screen; opacity:.7; background:var(--o-ctl) left top/17px 17px no-repeat,var(--o-ctr) right top/17px 17px no-repeat,var(--o-cbl) left bottom/17px 17px no-repeat,var(--o-cbr) right bottom/17px 17px no-repeat; }
+    /* 按鈕：主＝玉白、次＝青瓦 */
+    .detail-actions { background:linear-gradient(180deg,#ffffff0e,#0000 40%,#0008),var(--t-lac); background-size:auto,300px; border-top:1px solid var(--gold); }
+    .detail-actions::before { top:-22px; height:22px; background:var(--o-band) 0 0/auto 22px repeat-x; mix-blend-mode:screen; opacity:.8; filter:saturate(.75); }
+    .detail-actions .metal-btn,.breakthrough-card .metal-btn { background:linear-gradient(180deg,#fffa,#0000 50%,#0003),var(--b-jade); background-size:auto,220px; background-blend-mode:normal; color:#1a1511; border:1px solid var(--gold); border-bottom:3px solid #6f5f3b; box-shadow:inset 0 1px #fff,inset 0 0 0 2px #f3efe3,inset 0 0 0 3px #a58b5588,0 2px 4px #000b; text-shadow:0 1px #fff9; }
+    .detail-actions .story-link { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,220px; background-blend-mode:normal; color:#e8e2d2; border:1px solid #7d8488; border-bottom:3px solid #000; box-shadow:inset 0 1px #ffffff2a,0 2px 3px #000b; }
+    .tier-scale span.current { background:var(--cinn); border-color:#d29684; color:#f8ecda; box-shadow:inset 0 1px #ffffff40,0 2px 3px #000; }
+    .tier-scale span.next { border-color:var(--gold-lt); }
+
+    /* U16b：面板角花縮小，避免壓到內容 */
+    .tab-panel::after { inset:2px; opacity:.6; background:var(--o-ctl) left top/26px 26px no-repeat,var(--o-ctr) right top/26px 26px no-repeat,var(--o-cbl) left bottom/26px 26px no-repeat,var(--o-cbr) right bottom/26px 26px no-repeat; }
+
+    /* U17：名冊／編隊／頂列／底列套用武俠樓閣配色 */
+    .topbar { background:linear-gradient(180deg,#ffffff10,#0000 40%,#0008),var(--t-lac); background-size:auto,300px; border-bottom:1px solid var(--gold); position:relative; box-shadow:0 3px 8px #000c; }
+    .topbar::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:20px; transform:translateY(100%); background:var(--o-band) 0 0/auto 20px repeat-x; mix-blend-mode:screen; opacity:.8; filter:saturate(.75); pointer-events:none; z-index:5; }
+    .banner::before { background:linear-gradient(#0009,#000b),var(--b-tile); background-size:auto,220px; border-color:var(--gold); box-shadow:inset 0 0 0 3px #0b0e10,inset 0 0 0 4px #a58b5555; }
+    .banner .screen-title { color:#efe3c6; }
+    .bottom-nav { background:linear-gradient(180deg,#ffffff0e,#0000 40%,#0008),var(--t-lac); background-size:auto,300px; border-top:1px solid var(--gold); box-shadow:0 -3px 8px #000c; }
+    .nav-btn { color:#b9b4a6; }
+    .nav-btn.active { color:#efe3c6; }
+    .nav-btn.active::before { background:var(--cinn); }
+    .roster-count { color:#e6dcc4; }
+    .roster-tools .metal-btn,.roster-toolbar .tool-btn { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,220px; border:1px solid #7d8488; border-bottom:2px solid #000; color:#e8e2d2; box-shadow:inset 0 1px #ffffff2a,0 2px 3px #000b; }
+    .formation-cta,.team-preview-button,.formation-actions #save-team { background:linear-gradient(180deg,#fffa,#0000 50%,#0003),var(--b-jade); background-size:auto,220px; color:#1a1511; border:1px solid var(--gold); border-bottom:3px solid #6f5f3b; box-shadow:inset 0 1px #fff,inset 0 0 0 2px #f3efe3,inset 0 0 0 3px #a58b5588,0 2px 4px #000b; text-shadow:0 1px #fff9; }
+    /* 名冊卡：黑漆底＋暗金細框＋角花 */
+    .roster-card { background:linear-gradient(180deg,#ffffff12,#0000 35%,#0008),var(--t-lac); background-size:auto,200px; border:1px solid #7d6c47; box-shadow:inset 0 1px #ffffff22,inset 0 0 0 2px #0a0705,0 2px 5px #000c; }
+    .roster-card::after,.candidate::after,.formation-cell::after { mix-blend-mode:screen; opacity:.6; background:var(--o-ctl) left top/16px 16px no-repeat,var(--o-ctr) right top/16px 16px no-repeat,var(--o-cbl) left bottom/16px 16px no-repeat,var(--o-cbr) right bottom/16px 16px no-repeat; }
+    .roster-name { color:#f1e8d2; }
+    .roster-info .school { color:#b4ad9a; }
+    .recruit,.roster-card.empty,.roster-card.locked { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,200px; border:1px dashed #6c6a5c; color:#a9a595; }
+    /* 出戰隊伍：青磚橫匾 */
+    .team-preview { background:linear-gradient(180deg,#ffffff14,#0000 35%,#0008),linear-gradient(#0c1013b0,#0c1013b0),var(--b-brick); background-size:auto,auto,200px; border:1px solid #7d6c47; box-shadow:inset 0 1px #ffffff26,0 2px 5px #000c; }
+    .team-preview h2 { background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0006),var(--cinn); border:1px solid #c9806c; color:#f6e9d6; }
+    /* 編隊 */
+    .formation-title { color:#e6dcc4; }
+    .team-switch button { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,200px; border:1px solid #6d7478; color:#d8d3c3; box-shadow:inset 0 1px #ffffff22; }
+    .team-switch button[aria-pressed="true"] { background:linear-gradient(180deg,#fff9,#0000 55%,#0002),var(--b-jade); background-size:auto,200px; color:#1a1511; border-color:var(--gold); }
+    .formation-hint { color:#c3bba6; }
+    .formation-cell,.candidate { background:linear-gradient(180deg,#ffffff12,#0000 35%,#0008),linear-gradient(#0c1013b0,#0c1013b0),var(--b-brick); background-size:auto,auto,160px; border:1px solid #7d6c47; box-shadow:inset 0 1px #ffffff22,0 2px 4px #000b; }
+    .formation-cell.selected,.candidate.selected { outline:2px solid var(--gold-lt); outline-offset:-2px; }
+    .formation-actions .metal-btn:not(#save-team) { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,220px; color:#e8e2d2; border:1px solid #7d8488; border-bottom:3px solid #000; }
+    .list-scroll { background:radial-gradient(ellipse at 50% 30%,#0000 20%,#05070aee 120%),linear-gradient(#0c1013d0,#0c1013d0),var(--b-brick); background-size:auto,auto,260px; box-shadow:inset 0 5px 10px #000a; }
+    .roster-toolbar { padding-top:26px; }
+    .formation-inner { padding-top:26px; padding-bottom:6px; }    .formation-hint { margin:6px 0; }
+</style>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -457,27 +879,24 @@
     <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="m9 6 3-3 3 3-3 3z"/></symbol>
     <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 21V10M12 14c-4 0-6-3-6-7 4 0 6 3 6 7ZM12 12c0-4 2-7 6-7 0 4-2 7-6 7Z"/></symbol>
     <symbol id="i-shard" viewBox="0 0 24 24"><path d="m12 2 7 8-7 12-7-12zM5 10h14M12 2v20"/></symbol>
+<symbol id="i-formation" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16M3 10h18M3 15h18"/><path d="m5 7 1 1 1-1m4 5 1 1 1-1m4 4 1 1 1-1"/></symbol>
   </svg>
 
   <main class="shell">
     <header class="topbar">
       <div class="topline"><div class="banner"><h1 class="screen-title" id="screen-title" tabindex="-1">門人</h1></div></div>
-      <div class="section-tabs" role="tablist" aria-label="門人分頁">
-        <button id="section-roster" type="button" role="tab" aria-selected="true">名冊</button>
-        <button id="section-formation" type="button" role="tab" aria-selected="false">編隊</button>
-      </div>
+      <button class="header-back" id="back-from-formation" type="button" hidden><svg aria-hidden="true"><use href="#i-back"/></svg>返回</button>
     </header>
 
     <section class="screen list-screen" id="roster-screen" aria-label="門人名冊">
-      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人 6／12</span></div><div class="roster-tools"><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
-      <div class="scroller list-scroll" id="list-scroll" tabindex="0" role="region" aria-label="名冊列表"><ul class="roster-list" id="roster-list"></ul></div>
+      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人 6／12</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
+      <div class="scroller list-scroll" id="list-scroll" tabindex="0" role="region" aria-label="名冊列表"><ul class="roster-list" id="roster-list"></ul><section class="team-preview" aria-labelledby="team-preview-title"><h2 id="team-preview-title">出戰隊伍</h2><div class="team-preview-body"><ul class="team-preview-list" id="team-preview-list" aria-label="第 1 隊門人"></ul><p class="team-preview-empty" id="team-preview-empty" hidden>尚未編隊</p><button class="metal-btn team-preview-button" id="preview-formation" type="button">編隊</button></div></section></div>
     </section>
 
     <section class="screen detail-screen" id="detail-screen" aria-label="角色詳情" hidden>
-      <div class="scroller detail-scroll" id="detail-scroll" tabindex="0" role="region" aria-label="角色資料">
-        <div class="back-line"><button class="text-button" id="back-to-roster" type="button">← 返回名冊</button></div>
-        <div class="detail-heading"><span class="school-seal large" id="hero-seal" aria-hidden="true"></span><div class="heading-copy"><p class="school" id="hero-school"></p><h2 class="hero-name" id="hero-name"></h2></div><p class="hero-level">Lv10／上限30 <span class="status" id="detail-status"></span></p></div>
-        <div class="hero"><div class="hero-image" id="hero-image"></div><ul class="equipment-list" id="equipment-list" aria-label="裝備欄位"></ul><button class="round-btn stage-prev" id="prev-person" type="button" aria-label="上一位"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button class="round-btn stage-next" id="next-person" type="button" aria-label="下一位"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div>
+      <div class="detail-scroll" id="detail-scroll" role="region" aria-label="角色資料">
+        <div class="detail-heading"><div class="back-line"><button class="text-button" id="back-to-roster" type="button">← 返回</button></div><div class="heading-copy"><h2 class="hero-name" id="hero-name"></h2><p class="school" id="hero-school"></p></div><p class="hero-level">Lv10／上限30 <span class="status" id="detail-status"></span></p></div>
+        <div class="hero"><div class="hero-image" id="hero-image"></div><ul class="equipment-list" id="equipment-list" aria-label="裝備欄位"></ul><button class="round-btn stage-prev" id="prev-person" type="button" aria-label="上一位"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button class="round-btn stage-next" id="next-person" type="button" aria-label="下一位"><svg aria-hidden="true"><use href="#i-next"/></svg></button><div class="hero-info"><div class="hero-vitals"><strong>Lv10 <small>／上限30</small></strong><span>氣血 <b id="hero-hp"></b></span><span class="hp-track"><i id="hp-fill"></i></span></div></div></div>
         <div class="detail-sheet">
           <div class="detail-tabs" id="detail-tabs" role="tablist" aria-label="角色詳情分頁">
             <button id="tab-stats" type="button" role="tab" aria-selected="true" aria-controls="panel-stats">屬性</button>
@@ -485,16 +904,16 @@
             <button id="tab-breakthrough" type="button" role="tab" aria-selected="false" aria-controls="panel-breakthrough" tabindex="-1">突破</button>
           </div>
           <div class="tab-panel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" tabindex="0"><div class="attributes-layout"><div class="combat-stats"><h3>戰鬥數值</h3><ul id="combat-grid"></ul></div><div class="nine-stats"><h3>九圍</h3><ul class="stat-grid" id="stat-grid"></ul></div></div></div>
-          <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden><ul class="skill-stack" id="skill-stack"></ul><div class="action-row" id="training-actions"></div></div>
-          <div class="tab-panel" id="panel-breakthrough" role="tabpanel" aria-labelledby="tab-breakthrough" tabindex="0" hidden><div class="breakthrough-card"><p>目前等級上限 <strong>30</strong>　下一階 <strong>40</strong>　最高 <strong>100</strong></p><div class="tier-scale" aria-label="突破階段：30 已解鎖，其後 40、50、60、70、80、90、100 未解鎖"><span class="current">30</span><span class="next">40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div><p class="shard-count"><svg aria-hidden="true"><use href="#i-shard"/></svg>碎片 <strong>3／10</strong></p><button class="metal-btn" type="button" disabled>突破</button><p class="sample-label">重複招募同一門人可獲得碎片（酒樓）</p></div></div>
-          <a class="metal-btn story-link" href="story.html#side">閱讀人物故事</a>
+          <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden><ul class="skill-stack" id="skill-stack"></ul></div>
+          <div class="tab-panel" id="panel-breakthrough" role="tabpanel" aria-labelledby="tab-breakthrough" tabindex="0" hidden><div class="breakthrough-card"><p>目前等級上限 <strong>30</strong>　下一階 <strong>40</strong>　最高 <strong>100</strong></p><div class="tier-scale" aria-label="突破階段：30 已解鎖，其後 40、50、60、70、80、90、100 未解鎖"><span class="current">30</span><span class="next">40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div><div class="material-row"><span class="material-icon"><svg aria-hidden="true"><use href="#i-shard"/></svg></span><span>門人碎片<small>重複招募取得</small></span><strong>3／10</strong></div><p class="sample-label">碎片不足，尚不可突破</p><button class="metal-btn" type="button" disabled><svg aria-hidden="true"><use href="#i-shard"/></svg>突破</button></div></div>
         </div>
+        <div class="detail-actions" id="detail-actions"><div id="training-actions"></div><a class="small-btn story-link" href="story.html#side"><svg aria-hidden="true"><use href="#i-book"/></svg>人物故事</a></div>
       </div>
     </section>
 
-    <section class="screen formation-screen" id="formation-screen" aria-label="編隊" hidden><div class="scroller" tabindex="0" role="region" aria-label="編隊內容"><div class="formation-inner"><h2 class="formation-title">選擇隊伍</h2><div class="team-switch" id="team-switch"></div><p class="formation-hint" id="formation-hint">點候選門人，再點空格編入。</p><div class="formation-grid" id="formation-grid" aria-label="五欄三排站位"></div><h2 class="formation-title" style="margin-top:16px">候選門人</h2><div class="candidate-list" id="candidate-list"></div><div class="formation-actions"><button class="small-btn" id="remove-person" type="button" disabled>移出</button><button class="metal-btn" id="save-team" type="button">儲存隊伍</button></div></div></div></section>
+    <section class="screen formation-screen" id="formation-screen" aria-label="編隊" hidden><div class="scroller" tabindex="0" role="region" aria-label="編隊內容"><div class="formation-inner"><div class="team-switch" id="team-switch"></div><p class="formation-hint" id="formation-hint">點候選門人，再點格位編入或換位。</p><div class="battle-mat"><h2 class="formation-title">陣型墊 <small>前・中・後</small></h2><div class="formation-grid" id="formation-grid" aria-label="五欄三排站位"></div></div><h2 class="formation-title candidate-title">候選門人</h2><div class="candidate-list" id="candidate-list" aria-label="拖至此處移出陣型"></div><div class="formation-actions"><button class="small-btn" id="remove-person" type="button" disabled><svg aria-hidden="true"><use href="#i-back"/></svg>移出</button><button class="metal-btn" id="save-team" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>儲存隊伍</button></div></div></div></section>
     <nav class="bottom-bar bottom-nav" aria-label="主要分頁">
-      <a class="nav-btn" href="story.html"><svg aria-hidden="true"><use href="#i-book"/></svg><span>故事</span></a>
+      <a class="nav-btn" href="index.html"><svg aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a>
       <a class="nav-btn active" id="roster-nav" href="roster.html" aria-current="page"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人</span></a>
       <a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a>
       <a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a>
@@ -507,12 +926,12 @@
 
   <script>
     const people = [
-      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.jpg',attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle',stats:{str:18,con:9,agi:18,cou:18,will:18,wis:7,spr:6,app:13,luk:13}},
-      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.jpg',attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle',stats:{str:20,con:9,agi:16,cou:12,will:11,wis:18,spr:18,app:8,luk:8}},
-      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.jpg',attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle',stats:{str:20,con:16,agi:12,cou:18,will:16,wis:9,spr:8,app:13,luk:8}},
-      {id:'luo',name:'洛軒',school:'藥王居',weapon:'無（其他）',portrait:'portrait_luo.jpg',attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle',stats:{str:9,con:16,agi:15,cou:8,will:15,wis:20,spr:13,app:12,luk:12}},
-      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.png',attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle',stats:{str:8,con:10,agi:14,cou:18,will:10,wis:20,spr:20,app:12,luk:8}},
-      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle',stats:{str:13,con:13,agi:19,cou:16,will:16,wis:8,spr:16,app:9,luk:10}}
+      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.jpg',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle',stats:{str:18,con:9,agi:18,cou:18,will:18,wis:7,spr:6,app:13,luk:13}},
+      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.jpg',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle',stats:{str:20,con:9,agi:16,cou:12,will:11,wis:18,spr:18,app:8,luk:8}},
+      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.jpg',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle',stats:{str:20,con:16,agi:12,cou:18,will:16,wis:9,spr:8,app:13,luk:8}},
+      {id:'luo',name:'洛軒',school:'藥王居',weapon:'無（其他）',portrait:'portrait_luo.jpg',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle',stats:{str:9,con:16,agi:15,cou:8,will:15,wis:20,spr:13,app:12,luk:12}},
+      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.png',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle',stats:{str:8,con:10,agi:14,cou:18,will:10,wis:20,spr:20,app:12,luk:8}},
+      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle',stats:{str:13,con:13,agi:19,cou:16,will:16,wis:8,spr:16,app:9,luk:10}}
     ];
     const statusNames={idle:'待命',commission:'委託中',training:'閉關中'};
     const statNames={str:'臂力',con:'根骨',agi:'機敏',cou:'膽識',will:'定性',wis:'悟性',spr:'靈性',app:'容貌',luk:'福緣'};
@@ -531,26 +950,37 @@
     function toast(message){ const box=$('#toast'); clearTimeout(toastTimer); box.textContent=message; box.classList.add('show'); toastTimer=setTimeout(()=>{box.classList.remove('show');box.textContent='';},2300); }
     function setStatus(element,status){ element.dataset.status=status; element.textContent=statusNames[status]; }
     function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
-    function showSection(next){section=next;const detail=next==='detail';$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=!detail;$('#formation-screen').hidden=next!=='formation';$('#section-roster').setAttribute('aria-selected',String(next!=='formation'));$('#section-formation').setAttribute('aria-selected',String(next==='formation'));$('#screen-title').textContent='門人';if(next==='formation')renderFormation();if(detail)$('#detail-scroll').scrollTop=0;}
-    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.forEach((p,i)=>{const li=make('li');const btn=make('button','roster-card'+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv10，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="assets/avatars/${p.id}.png" alt=""><span class="school-seal" aria-hidden="true">${schoolSeals[p.school]}</span><span class="weapon-medal" aria-hidden="true"><svg><use href="#${weaponIcons[p.weapon]}"/></svg></span><span class="portrait-strip"><span>Lv10</span><span class="break-marks" aria-label="尚未突破">${'<i></i>'.repeat(7)}</span></span></span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="school">${p.school}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">閉關</span>':''}`;btn.addEventListener('click',()=>{const open=()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');};if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)open();else setTimeout(open,90);});li.append(btn);list.append(li);});for(let k=people.length;k<12;k++){const li=make('li');const btn=make('button','roster-card empty-card');btn.type='button';btn.setAttribute('aria-label','空位，前往酒樓招募');btn.innerHTML='<span class="portrait-frame"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span class="roster-info"><strong class="roster-name">空位</strong><span class="school">前往酒樓招募</span></span>';btn.addEventListener('click',()=>{location.href='tavern.html';});li.append(btn);list.append(li);}}
-    function renderDetail(){const p=people[selectedPerson];$('#hero-image').innerHTML=`<img src="assets/cutin/${p.id}.png" alt="${p.name}立繪">`;$('#hero-name').textContent=p.name;$('#hero-school').textContent=p.school+'・'+p.weapon;$('#hero-seal').textContent=schoolSeals[p.school];setStatus($('#detail-status'),p.status);const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span>${label}</span><strong>${combatStats[p.id][i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();Object.entries(statNames).forEach(([key,label])=>{const li=make('li');li.innerHTML=`<span>${key==='agi'?'↑ ':''}${label}${key==='agi'?'<small class="agi-note">影響行動順序</small>':''}</span><strong>${p.stats[key]}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);}
-    function renderSkills(p){const skills=[['攻',p.attack],['防',p.defense],['輔',p.support]];const list=$('#skill-stack');list.replaceChildren();skills.forEach(([kind,name])=>{const li=make('li','skill-slot');li.innerHTML=`<div class="skill-head"><span class="slot-label">${kind}</span><strong class="slot-name">${name}</strong><button class="small-btn" type="button">替換</button></div><p class="slot-meta">Lv3・熟練度 40%</p><div class="progress" role="progressbar" aria-label="${name}熟練度" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span></span></div>${kind==='攻'?'<p class="slot-meta">絕學：'+p.ultimate+'　冷卻 '+p.cooldown+' 次</p>':''}`;li.querySelector('button').addEventListener('click',()=>openReplace(kind,name));list.append(li);});const actions=$('#training-actions');actions.replaceChildren();if(p.status==='training'){actions.append(make('span','training-note','閉關中：正一古書本篇・剩 3:20:00'));const end=make('button','small-btn','結束閉關');end.type='button';end.addEventListener('click',()=>toast('（示意）結束閉關'));actions.append(end);}else{const start=make('button','metal-btn','閉關修練');start.type='button';start.addEventListener('click',openTraining);actions.append(start);}}
+    function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'門人';$('#back-from-formation').hidden=next!=='formation';if(next==='formation')renderFormation();if(next==='roster')renderTeamPreview();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);}
+    function gradeFor(p){const sum=Object.values(p.stats).reduce((a,b)=>a+b,0);return sum>=125?'絕':sum>=115?'精':sum>=105?'良':'凡';}
+    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.forEach((p,i)=>{const li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv10，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt=""></span><span class="grade-corner" aria-hidden="true">${grade}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv10</span></span><span class="star-row" aria-hidden="true">◇ ◇ ◇</span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});for(let k=people.length;k<15;k++){const li=make('li');if(k>=12){li.className='unopened-cell';li.setAttribute('aria-label','未開放');li.innerHTML='<span>未開放</span>';list.append(li);continue;}const btn=make('button','roster-card empty-card');btn.type='button';btn.setAttribute('aria-label','空位，前往酒樓招募');btn.innerHTML='<span class="portrait-frame"><svg aria-hidden="true"><use href="#i-plus"/></svg></span><span class="roster-info"><strong class="roster-name">招募</strong></span>';btn.addEventListener('click',()=>{location.href='tavern.html';});li.append(btn);list.append(li);}}
+    function renderDetail(){const p=people[selectedPerson],combatValues=combatStats[p.id];$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪">`;$('#hero-name').textContent=p.name;$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);}
+    function renderSkills(p){const skills=[['攻',p.attack,'基本攻擊・熟練度 40%'],['絕',p.ultimate,'絕學・冷卻 '+p.cooldown+' 次'],['防',p.defense,'身法防禦・熟練度 40%'],['輔',p.support,'輔助心法・熟練度 40%']];const list=$('#skill-stack');list.replaceChildren();skills.forEach(([kind,name,summary])=>{const li=make('li','skill-slot');li.innerHTML=`<div class="skill-head"><span class="slot-label">${kind}</span><strong class="slot-name">${name}</strong></div><p class="slot-meta">Lv3・熟練度 40%</p><span class="slot-meta skill-summary">${summary}</span><div class="progress" role="progressbar" aria-label="${name}熟練度" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span></span></div><button class="small-btn" type="button">詳情／替換</button>`;li.querySelector('button').addEventListener('click',()=>openReplace(kind,name));list.append(li);});const actions=$('#training-actions');actions.replaceChildren();if(p.status==='training'){actions.append(make('span','training-note','閉關中：'+p.attack+'・剩 3:20:00'));const end=make('button','small-btn','結束閉關');end.type='button';end.addEventListener('click',()=>toast('（示意）結束閉關'));actions.append(end);}else{const start=make('button','metal-btn','閉關修練');start.type='button';start.addEventListener('click',openTraining);actions.append(start);}}
     function equipmentFor(p){return {'頭':'布冠（第 2 階）','手':p.weapon==='無（其他）'?'（無兵器）':({'槍':'精鋼槍','劍':'青鋼劍','棍':'鐵木棍','短刃':'烏鐵短刃'}[p.weapon]+'（第 3 階）'),'身體':'護身長衫（第 2 階）','足':'','飾品':''};}
-    function renderEquipment(p){const list=$('#equipment-list');list.replaceChildren();const current=equipmentFor(p);slots.forEach(slot=>{const li=make('li');li.dataset.slot=slot;const btn=make('button','equipment-slot'+(current[slot]?'':' empty-slot'));btn.type='button';btn.setAttribute('aria-label',slot+'部位，'+(current[slot]||'空')+'，查看庫房');const icon=slot==='手'?weaponIcons[p.weapon]:slotIcons[slot];btn.innerHTML=`<svg aria-hidden="true"><use href="#${icon}"/></svg>`;const caption=make('span','equipment-caption');caption.innerHTML=`<strong>${slot}</strong>${current[slot]||'空'}`;btn.addEventListener('click',()=>openEquipment(p,slot));li.append(btn,caption);list.append(li);});}
-    function selectTab(index){selectedTab=index;const tabs=[...$('#detail-tabs').querySelectorAll('[role="tab"]')];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;$('#'+tab.getAttribute('aria-controls')).hidden=i!==index;});$('#detail-tabs').style.setProperty('--tab-index',index);}
+    function renderEquipment(p){const list=$('#equipment-list');list.replaceChildren();const current=equipmentFor(p);slots.forEach(slot=>{const li=make('li');li.dataset.slot=slot;const tier=Number(current[slot]?.match(/第 (\d+) 階/)?.[1]||0);li.className='grade-'+(tier>=4?'絕':tier>=3?'精':tier>=2?'良':'凡');const btn=make('button','equipment-slot'+(current[slot]?'':' empty-slot'));btn.type='button';btn.setAttribute('aria-label',slot+'部位，'+(current[slot]||'空')+'，查看庫房');const icon=slot==='手'?weaponIcons[p.weapon]:slotIcons[slot];btn.innerHTML=`<svg aria-hidden="true"><use href="#${icon}"/></svg><span class="equipment-grade" aria-hidden="true">${tier>=4?'絕':tier>=3?'精':tier>=2?'良':'凡'}</span>`;const caption=make('span','equipment-caption');const name=current[slot]?.replace(/（第 \d+ 階）$/,'')||'空';caption.innerHTML=`<strong>${escapeHtml(name)}</strong>${tier?`<small>第 ${tier} 階</small>`:''}`;btn.addEventListener('click',()=>openEquipment(p,slot));li.append(btn,caption);list.append(li);});const pending=make('li','equipment-pending');pending.dataset.slot='未開放';pending.innerHTML='<span class="equipment-slot" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="equipment-caption"><strong>未開放</strong><small>裝備欄</small></span>';list.append(pending);}
+    function selectTab(index){selectedTab=index;const tabs=[...$('#detail-tabs').querySelectorAll('[role="tab"]')];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;$('#'+tab.getAttribute('aria-controls')).hidden=i!==index;});if(section==='detail')history.replaceState(null,'',location.pathname+location.search+(index===1?'#detail-skills':index===2?'#detail-breakthrough':'#detail'));}
     function openDialog(title,body,confirmLabel,action){$('#dialog-title').textContent=title;$('#dialog-body').replaceChildren();if(typeof body==='string')$('#dialog-body').innerHTML=body;else $('#dialog-body').append(body);$('#dialog-confirm').hidden=!confirmLabel;$('#dialog-confirm').textContent=confirmLabel||'';dialogAction=action||null;$('#dialog').hidden=false;$('#dialog-close').focus();}
     function closeDialog(){$('#dialog').hidden=true;dialogAction=null;}
     function openReplace(kind,name){const body=make('div');body.innerHTML=`<p>同門派可替換武學・${kind}</p><div class="dialog-options"><div class="dialog-option">${escapeHtml(name)}<small>已裝備</small></div></div><p class="sample-label">其他同門派武學可從委託任務取得</p>`;openDialog('替換武學',body);}
     function openTraining(){const p=people[selectedPerson];const names=[p.attack,p.defense,p.support];let choice=0;const body=make('div');body.innerHTML='<p>選一門武學開始閉關</p><div class="dialog-options"></div><p class="sample-label">閉關期間離線也會累積熟練度；閉關中的門人不能出戰</p>';const options=body.querySelector('.dialog-options');names.forEach((name,i)=>{const btn=make('button','dialog-option'+(i===0?' selected':''),name);btn.type='button';btn.addEventListener('click',()=>{choice=i;options.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('selected',j===i));});options.append(btn);});openDialog('閉關',body,'開始閉關',()=>{closeDialog();toast('（示意）開始閉關');});}
     function openEquipment(p,slot){const body=make('div');const note=make('p','sample-label',slot==='手'?'只能更換同種兵器':'庫房中相容的裝備');body.append(note);const options=make('div','dialog-options');let items=[];if(slot==='手'&&p.weapon!=='無（其他）'){const w=p.weapon;items=[['精製'+w,'珍品','+2 機敏'],['舊式'+w,'凡品','+1 臂力']];}else if(slot==='頭')items=[['青布冠','凡品','+1 定性'],['雲紋冠','珍品','+2 悟性']];else if(slot==='身體')items=[['素色長衫','凡品','+1 根骨'],['護心袍','珍品','+2 根骨']];else if(slot==='足')items=[['輕行靴','珍品','+2 機敏'],['布鞋','凡品','+1 福緣']];
       if(!items.length)body.append(make('p','empty','庫房無可換道具'));else items.forEach(([name,rarity,bonus])=>{const item=make('div','dialog-option');item.innerHTML=`<span style="color:${rarity==='珍品'?'#dfbf8a':'#d4c6a8'}">${name}・${rarity}</span><small>${bonus}</small>`;options.append(item);});body.append(options);openDialog(slot+'部位裝備',body);}
-    function renderFormation(){const switcher=$('#team-switch');switcher.replaceChildren();for(let n=0;n<6;n++){const btn=make('button','',`第 ${n+1} 隊`);btn.type='button';btn.disabled=n>=2;btn.setAttribute('aria-pressed',String(team===n));if(n>=2)btn.innerHTML=`第 ${n+1} 隊<small>🔒 未解鎖</small>`;else btn.addEventListener('click',()=>{team=n;selection=null;renderFormation();});switcher.append(btn);}const grid=$('#formation-grid');grid.replaceChildren();for(let row=0;row<3;row++){grid.append(make('span','rank-label',['前','中','後'][row]));for(let col=0;col<5;col++){const index=row*5+col,id=teams[team][index],p=people.find(v=>v.id===id),btn=make('button','formation-cell'+(selection?.type==='cell'&&selection.index===index?' selected':''));btn.type='button';btn.setAttribute('aria-label',['前','中','後'][row]+'排第'+(col+1)+'格'+(p?'，'+p.name:'，空格'));btn.innerHTML=p?`<img src="${portrait(p)}" alt=""><span>${p.name}</span>`:'<span aria-hidden="true">＋</span>';btn.addEventListener('click',()=>clickCell(index));grid.append(btn);}}const candidates=$('#candidate-list');candidates.replaceChildren();people.forEach(p=>{const locked=p.status!=='idle',btn=make('button','candidate'+(locked?' locked':'')+(selection?.type==='candidate'&&selection.id===p.id?' selected':''));btn.type='button';btn.innerHTML=`<img src="assets/avatars/${p.id}.png" alt=""><span class="school-seal" aria-hidden="true">${schoolSeals[p.school]}</span><span>${p.name}</span>${locked?'<span class="lock-mark" aria-hidden="true">🔒</span>':''}`;btn.setAttribute('aria-label',p.name+(locked?'，'+statusNames[p.status]+'，不可編入':''));btn.addEventListener('click',()=>{if(locked){toast(statusNames[p.status]+'，不能編入');return;}selection={type:'candidate',id:p.id};renderFormation();});candidates.append(btn);});$('#remove-person').disabled=selection?.type!=='cell';$('#formation-hint').textContent=selection?.type==='candidate'?'已選 '+people.find(p=>p.id===selection.id).name+'：點空格編入':selection?.type==='cell'?'已選格位：點另一格移動／交換，或點「移出」':'點候選門人，再點空格編入。';}
-    function clickCell(index){const target=teams[team][index];if(!selection){if(target){selection={type:'cell',index};renderFormation();}return;}if(selection.type==='candidate'){const id=selection.id;if(target){toast('此格已有門人，請選空格');return;}if(Object.values(teams[team]).includes(id)){toast('這位門人已在隊伍中');return;}if(Object.keys(teams[team]).length>=6){toast('每隊最多 6 人');return;}teams[team][index]=id;}else{const from=selection.index;if(from===index){selection=null;renderFormation();return;}const moving=teams[team][from];if(!moving){selection=null;renderFormation();return;}if(people.find(p=>p.id===moving).status!=='idle'){toast(statusNames[people.find(p=>p.id===moving).status]+'，不能編入其他格');return;}if(target&&people.find(p=>p.id===target).status!=='idle'){toast(statusNames[people.find(p=>p.id===target).status]+'，不能編入其他格');return;}if(target)teams[team][from]=target;else delete teams[team][from];teams[team][index]=moving;}selection=null;renderFormation();}
+    function faceMarkup(p){return `<span class="face-crop" style="--face-x:${p.face.x}%;--face-y:${p.face.y}%;--face-s:${p.face.s}"><img src="${portrait(p)}" alt=""></span>`;}
+    function renderTeamPreview(){const list=$('#team-preview-list');list.replaceChildren();const members=Object.entries(teams[0]||{}).sort(([a],[b])=>Number(a)-Number(b)).map(([,id])=>people.find(p=>p.id===id)).filter(Boolean).slice(0,6);members.forEach(p=>{const li=make('li');li.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>`;list.append(li);});list.hidden=members.length===0;$('#team-preview-empty').hidden=members.length!==0;}
+    function renderFormation(){const switcher=$('#team-switch');switcher.replaceChildren();for(let n=0;n<6;n++){const btn=make('button','',`第 ${n+1} 隊`);btn.type='button';btn.disabled=n>=2;btn.setAttribute('aria-pressed',String(team===n));if(n>=2)btn.innerHTML=`第 ${n+1} 隊<small>🔒 未解鎖</small>`;else btn.addEventListener('click',()=>{team=n;selection=null;renderFormation();});switcher.append(btn);}const grid=$('#formation-grid');grid.replaceChildren();for(let row=0;row<3;row++){grid.append(make('span','rank-label',['前','中','後'][row]));for(let col=0;col<5;col++){const index=row*5+col,id=teams[team][index],p=people.find(v=>v.id===id),btn=make('button','formation-cell'+(selection?.type==='cell'&&selection.index===index?' selected':''));btn.type='button';btn.dataset.index=index;btn.setAttribute('aria-label',['前','中','後'][row]+'排第'+(col+1)+'格'+(p?'，'+p.name:'，空格'));btn.innerHTML=p?`${faceMarkup(p)}<span class="face-name">${p.name}</span>`:'<span aria-hidden="true">＋</span>';btn.addEventListener('click',()=>clickCell(index));if(p)bindDrag(btn,{type:'cell',index,id:p.id});grid.append(btn);}}const candidates=$('#candidate-list');candidates.replaceChildren();people.forEach(p=>{const locked=p.status!=='idle',used=Object.values(teams[team]).includes(p.id),btn=make('button','candidate'+(locked?' locked':'')+(used?' used':'')+(selection?.type==='candidate'&&selection.id===p.id?' selected':''));btn.type='button';btn.dataset.id=p.id;btn.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>${used?'<span class="used-label">已編入</span>':''}${locked?'<span class="lock-mark" aria-hidden="true">🔒</span>':''}`;btn.setAttribute('aria-label',p.name+(used?'，已編入':'')+(locked?'，'+statusNames[p.status]+'，不可編入':''));btn.addEventListener('click',()=>{if(locked){toast(statusNames[p.status]+'，不能編入');return;}selection={type:'candidate',id:p.id};renderFormation();});if(!locked)bindDrag(btn,{type:'candidate',id:p.id});candidates.append(btn);});$('#remove-person').disabled=selection?.type!=='cell';$('#formation-hint').textContent=selection?.type==='candidate'?'已選 '+people.find(p=>p.id===selection.id).name+'：點格位編入或換人':selection?.type==='cell'?'已選格位：點另一格移動／交換，或點「移出」':'點候選門人，再點格位編入或換位。';}
+    function movePerson(source,target){const lineup=teams[team],id=source.type==='cell'?lineup[source.index]:source.id;if(!id)return false;const p=people.find(v=>v.id===id);if(p.status!=='idle'){toast(statusNames[p.status]+'，不能移動');return false;}const from=source.type==='cell'?source.index:Number(Object.keys(lineup).find(k=>lineup[k]===id));if(target.type==='remove'){if(source.type!=='cell')return false;delete lineup[from];return true;}const to=target.index,displaced=lineup[to];if(from===to)return false;if(displaced&&people.find(v=>v.id===displaced)?.status!=='idle'){toast('該門人目前不能移動');return false;}if(!Number.isInteger(from)&&!displaced&&Object.keys(lineup).length>=6){toast('每隊最多 6 人');return false;}if(Number.isInteger(from)){if(displaced)lineup[from]=displaced;else delete lineup[from];}lineup[to]=id;return true;}
+    function clickCell(index){if(!selection){if(teams[team][index])selection={type:'cell',index};renderFormation();return;}movePerson(selection,{type:'cell',index});selection=null;renderFormation();}
+    let drag=null;
+    function bindDrag(button,source){button.addEventListener('pointerdown',event=>{if(event.button!==0||drag)return;drag={pointerId:event.pointerId,source,startX:event.clientX,startY:event.clientY,button,active:false,ghost:null};document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);});}
+    function dragMove(event){if(!drag||event.pointerId!==drag.pointerId)return;if(!drag.active&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<6)return;if(!drag.active){drag.active=true;const p=people.find(v=>v.id===drag.source.id);drag.ghost=make('div','drag-ghost');drag.ghost.innerHTML=`${faceMarkup(p)}<span>${p.name}</span>`;document.body.append(drag.ghost);}event.preventDefault();drag.ghost.style.left=(event.clientX+10)+'px';drag.ghost.style.top=(event.clientY+10)+'px';document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target)target.classList.add('drop-target');}
+    function dragEnd(event){if(!drag||event.pointerId!==drag.pointerId)return;document.removeEventListener('pointermove',dragMove);document.removeEventListener('pointerup',dragEnd);document.removeEventListener('pointercancel',dragEnd);if(drag.active){const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target){const destination=target.classList.contains('formation-cell')?{type:'cell',index:Number(target.dataset.index)}:{type:'remove'};movePerson(drag.source,destination);}const oldButton=drag.button;oldButton.addEventListener('click',event=>{event.stopImmediatePropagation();event.preventDefault();},{capture:true,once:true});drag.ghost?.remove();selection=null;renderFormation();}document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));drag=null;}
     renderRoster();selectTab(0);showSection('roster');
-    $('#section-roster').addEventListener('click',()=>showSection('roster'));
+    if(location.hash==='#formation')showSection('formation');
+    if(location.hash.startsWith('#detail')){selectedPerson=0;renderDetail();showSection('detail');selectTab(location.hash==='#detail-skills'?1:location.hash==='#detail-breakthrough'?2:0);}
+    $('#open-formation').addEventListener('click',()=>showSection('formation'));
+    $('#preview-formation').addEventListener('click',()=>showSection('formation'));
     $('#roster-sort').addEventListener('click',()=>toast('排序功能準備中'));
     $('#roster-filter').addEventListener('click',()=>toast('篩選功能準備中'));
-    $('#section-formation').addEventListener('click',()=>showSection('formation'));
+    $('#back-from-formation').addEventListener('click',()=>showSection('roster'));
     $('#back-to-roster').addEventListener('click',()=>showSection('roster'));
     $('#roster-nav').addEventListener('click',event=>{if(section!=='roster'){event.preventDefault();showSection('roster');}});
     $('#prev-person').addEventListener('click',()=>{selectedPerson=(selectedPerson+people.length-1)%people.length;renderDetail();selectTab(0);});

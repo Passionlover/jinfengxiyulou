@@ -1,0 +1,14 @@
+/* 武俠樓閣共用主題（U18）：青磚／青瓦／黑漆／玉白＋古銅雕花＋暗金細線＋朱印點綴。放在各頁 <style> 之後載入。 */
+:root{--b-brick:url("tex/tex_blue_brick_s.jpg");--b-tile:url("tex/tex_roof_tile_s.jpg");--b-jade:url("tex/tex_white_marble_s.jpg");--t-lac:url("tex/tex_lacquer_black_s.jpg");--t-bronze:url("tex/tex_bronze_antique_s.jpg");--gold:#a58b55;--gold-lt:#cdb77f;--cinn:#8f2f25;--o-band:url("orn/band_m.png");--o-ctl:url("orn/c_tl.png");--o-ctr:url("orn/c_tr.png");--o-cbl:url("orn/c_bl.png");--o-cbr:url("orn/c_br.png");}
+body .topbar{position:relative;background:linear-gradient(180deg,#ffffff10,#0000 40%,#0008),var(--t-lac);background-size:auto,300px;border-bottom:1px solid var(--gold);box-shadow:0 3px 8px #000c;z-index:6}
+body .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:var(--o-band) 0 0/auto 12px repeat-x;mix-blend-mode:screen;opacity:.8;filter:saturate(.75);pointer-events:none}
+body .banner::before{background:linear-gradient(#0009,#000b),var(--b-tile);background-size:auto,220px;border-color:var(--gold);box-shadow:inset 0 0 0 3px #0b0e10,inset 0 0 0 4px #a58b5555}
+body .banner strong,body .banner .screen-title{color:#efe3c6}
+body :is(.bottom-nav,.bottom-bar){background:linear-gradient(180deg,#ffffff0e,#0000 40%,#0008),var(--t-lac);background-size:auto,300px;border-top:1px solid var(--gold);box-shadow:0 -3px 8px #000c}
+body .nav-btn{color:#b9b4a6}
+body .nav-btn.active{color:#efe3c6}
+body .nav-btn.active::before,body .nav-btn.active:before{background:var(--cinn)}
+body :is(.screen,.scroller){background-image:radial-gradient(ellipse at 50% 30%,#0000 20%,#05070aee 120%),linear-gradient(#0c1013d0,#0c1013d0),var(--b-brick);background-size:auto,auto,260px;background-color:#0c1013}
+body :is(.card,.cards>*,.story-card,.panel,.dialog-card,.commission-card,.shop-card,.item,.row){background:linear-gradient(180deg,#ffffff14,#0000 35%,#0008),linear-gradient(#0c1013b0,#0c1013b0),var(--b-brick);background-size:auto,auto,200px;border:1px solid #7d6c47;box-shadow:inset 0 1px #ffffff22,0 2px 5px #000c}
+body .metal-btn,body .primary,body .story-link{background:linear-gradient(180deg,#fffa,#0000 50%,#0003),var(--b-jade);background-size:auto,220px;color:#1a1511;border:1px solid var(--gold);border-bottom:3px solid #6f5f3b;box-shadow:inset 0 1px #fff,inset 0 0 0 2px #f3efe3,inset 0 0 0 3px #a58b5588,0 2px 4px #000b;text-shadow:0 1px #fff9}
+body :is(.small-btn,.tool-btn,.tab-btn,.ghost){background:linear-gradient(#000a,#000c),var(--b-tile);background-size:auto,220px;border:1px solid #7d8488;border-bottom:2px solid #000;color:#e8e2d2;box-shadow:inset 0 1px #ffffff2a,0 2px 3px #000b}
