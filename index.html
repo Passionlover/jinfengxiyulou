@@ -14,6 +14,17 @@
 .toast{position:absolute;z-index:8;left:50%;bottom:94px;transform:translateX(-50%);min-width:120px;padding:9px 16px;border:1px solid var(--gold);border-radius:3px;background:#25190ff5;box-shadow:inset 0 0 0 3px #25190f,inset 0 0 0 4px #e9dcc055;color:var(--paper);text-align:center;white-space:nowrap;font:700 13px var(--serif)}[hidden]{display:none!important}@media(max-height:760px){.plaque.story{top:11%}.plaque.garden{top:42%}.plaque.journey{top:44%}.plaque.commission{top:61%}.plaque.battle{top:77%}.rail{top:16%;gap:5px}.continue{bottom:9px}}@media(prefers-reduced-motion:no-preference){.plaque{animation:appear .32s both}.plaque:nth-of-type(2){animation-delay:.05s}.plaque:nth-of-type(3){animation-delay:.1s}.plaque:nth-of-type(4){animation-delay:.15s}.plaque:nth-of-type(5){animation-delay:.2s}@keyframes appear{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}}@media(prefers-reduced-motion:reduce){.plaque,.rail-base,.continue,.nav-btn{animation:none;transition:none}}
 </style>
   <link rel="stylesheet" href="assets/theme.css">
+<style>
+/* U21：首頁 logo、故事牌匾上移、歷練取代戰鬥 */
+.logo{display:flex;align-items:center;gap:9px;min-width:0}
+.logo-seal{width:40px;height:40px;flex:none;filter:drop-shadow(0 1px 2px #000a)}
+.logo-text{display:grid;gap:2px;white-space:nowrap}
+.logo-text b{font:700 24px/1 var(--serif);letter-spacing:.14em;color:#efe3c6;text-shadow:0 1px 0 #000,0 0 6px #000a}
+.logo-text small{font-size:9px;letter-spacing:.3em;color:#b9ad92}
+.plaque.story{top:4%!important}
+.plaque.battle{top:79%!important;left:37%!important}
+@media(max-height:760px){.plaque.story{top:3%!important}.plaque.battle{top:77%!important}}
+</style>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,17 +41,16 @@
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 <main class="shell">
-<header class="topbar"><div class="identity"><span class="avatar"><img src="assets/avatars/nie.png" alt=""></span><span class="who"><strong>少俠</strong><small>Lv10</small></span></div><span class="currency" aria-label="銀兩 0 銅"><svg aria-hidden="true"><use href="#i-coin"/></svg>銀兩 0 銅</span><button class="bell" type="button" data-message="準備中" aria-label="公告"><svg aria-hidden="true"><use href="#i-bell"/></svg></button></header>
+<header class="topbar"><div class="identity"><span class="logo" role="img" aria-label="金風細雨樓"><img class="logo-seal" src="assets/ink/seal_jfxyl_s.png" alt=""><span class="logo-text"><b>金風細雨樓</b><small>江湖 · 俠影 · 樓閣</small></span></span></div><span class="currency" aria-label="銀兩 0 銅"><svg aria-hidden="true"><use href="#i-coin"/></svg>銀兩 0 銅</span><button class="bell" type="button" data-message="準備中" aria-label="公告"><svg aria-hidden="true"><use href="#i-bell"/></svg></button></header>
 <section class="scene" aria-label="金風細雨樓入口地圖">
 <a class="plaque story" href="story.html"><span>故事</span><svg aria-hidden="true"><use href="#i-scroll"/></svg></a>
 <button class="plaque garden" type="button" data-message="尚未開放"><span>待開放</span><svg aria-hidden="true"><use href="#i-lock"/></svg></button>
-<a class="plaque journey" href="map.html"><span>歷練</span><svg aria-hidden="true"><use href="#i-scroll"/></svg></a>
 <a class="plaque commission" href="commission.html"><span>委託</span><svg aria-hidden="true"><use href="#i-report"/></svg></a>
-<a class="plaque battle" href="tactics.html"><span>戰鬥</span><svg aria-hidden="true"><use href="#i-sword"/></svg></a>
+<a class="plaque battle" href="map.html"><span>歷練</span><svg aria-hidden="true"><use href="#i-scroll"/></svg></a>
 <div class="rail" aria-label="每日功能"><button class="rail-item" type="button" data-message="準備中"><span class="rail-base"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><span>每日禮物</span></button><button class="rail-item" type="button" data-message="準備中"><span class="rail-base"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><span>公告</span></button><button class="rail-item" type="button" data-message="準備中"><span class="rail-base"><svg aria-hidden="true"><use href="#i-report"/></svg></span><span>進度匯報</span></button></div>
 <a class="continue" href="story.html">繼續故事</a>
 </section>
-<nav class="bottom-bar" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg aria-hidden="true"><use href="#i-home"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人</span></a><a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a></nav>
+<nav class="bottom-bar" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg aria-hidden="true"><use href="#i-home"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg aria-hidden="true"><use href="#i-people"/></svg><span>角色</span></a><a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </main>
 <script>const toast=document.getElementById('toast');let toastTimer;document.querySelectorAll('[data-message]').forEach(button=>button.addEventListener('click',()=>{toast.textContent=button.dataset.message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,1800)}));</script>

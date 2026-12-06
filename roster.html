@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>門人 · 金風細雨樓</title>
+  <title>角色 · 金風細雨樓</title>
   <style>
     :root {
       --ink: #1c120b; --ink-2: #2a1a10; --wood: #3b2415;
@@ -217,7 +217,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
-    /* U2 門人頁：紙面、細刻線與清楚的觸控狀態 */
+    /* U2 角色頁：紙面、細刻線與清楚的觸控狀態 */
     .topbar { padding-bottom: 8px; }
     .topline { justify-content: center; }
     .banner { flex: 0 1 220px; }
@@ -429,7 +429,7 @@
     .equipment-list li { width:auto; min-width:58px; }
     .equipment-list li[data-slot="手"] .equipment-caption,.equipment-list li[data-slot="飾品"] .equipment-caption { text-align:center; }
     .equipment-caption { white-space:nowrap; overflow-wrap:normal; padding:1px 4px; }
-    /* U7: 一屏式門人名冊、詳情與編隊 */
+    /* U7: 一屏式角色名冊、詳情與編隊 */
     html,body { height:100%; overflow:hidden; }
     .shell { max-height:none; height:100dvh; overflow:hidden; }
     .shell:has(.detail-screen:not([hidden])) .topbar { display:none; }
@@ -520,7 +520,7 @@
     .drag-ghost { position:fixed; z-index:100; width:48px; height:58px; pointer-events:none; border:1px solid var(--gold); background:#24180f; box-shadow:0 4px 12px #0009; text-align:center; font-size:10px; }
     .drag-ghost img { display:block; width:42px; height:42px; margin:2px auto; object-fit:cover; }
     @media(max-width:370px) { .roster-list { gap:6px 3px; }.roster-name { font-size:10px; }.face-crop { width:29px; height:29px; }.equipment-list li { min-width:52px; } }
-    /* U8: 門人頁，紫檀外框、內凹井與絹紙籤 */
+    /* U8: 角色頁，紫檀外框、內凹井與絹紙籤 */
     .topbar { min-height:57px; padding:4px 8px 5px; background:#2b1c13; border-bottom:2px solid #8b6b46; box-shadow:inset 0 -4px #17110c; }
     .topline { height:46px; }
     .banner { flex-basis:220px; height:46px; }
@@ -851,6 +851,83 @@
     .list-scroll { background:radial-gradient(ellipse at 50% 30%,#0000 20%,#05070aee 120%),linear-gradient(#0c1013d0,#0c1013d0),var(--b-brick); background-size:auto,auto,260px; box-shadow:inset 0 5px 10px #000a; }
     .roster-toolbar { padding-top:26px; }
     .formation-inner { padding-top:26px; padding-bottom:6px; }    .formation-hint { margin:6px 0; }
+/* U19：水墨畫卷標題（紫檀卷軸＋舊絹紙面）、水墨遠山霧靄、朱印落款 */
+:root{--i-paper:url("assets/ink/paper_s.jpg");--i-roller:url("assets/ink/roller_s.png");--i-mount:url("assets/ink/mountains_s.jpg");--i-seal-jf:url("assets/ink/seal_jf_s.png");--i-seal-all:url("assets/ink/seal_jfxyl_s.png");--i-seal-xia:url("assets/ink/seal_xia_s.png");--i-seal-lou:url("assets/ink/seal_lou_s.png");--i-blot:url("assets/ink/blot_s.jpg");}
+body .banner::before{inset:5px 12px 5px;clip-path:none;background:linear-gradient(90deg,#0006,#0000 12%,#0000 88%,#0006),var(--i-paper);background-size:auto,cover;border:1px solid #3a2a18;box-shadow:inset 0 0 10px #3a2410aa,0 2px 4px #000c}
+body .banner::after{display:block;content:"";position:absolute;inset:0;width:auto;height:auto;top:0;background:var(--i-roller) 4px center/9px 100% no-repeat,var(--i-roller) calc(100% - 4px) center/9px 100% no-repeat;filter:drop-shadow(0 2px 2px #000a)}
+body .banner strong,body .banner .screen-title{color:#2a1a0c;text-shadow:0 1px #e8d9b455;letter-spacing:.3em}
+.list-scroll{background-image:var(--i-mount),radial-gradient(ellipse at 50% 30%,#0000 20%,#05070aee 120%),linear-gradient(#0c1013d0,#0c1013d0),var(--b-brick);background-size:100% auto,auto,auto,260px;background-position:center calc(100% + 48px),0 0,0 0,0 0;background-repeat:no-repeat,repeat,repeat,repeat;background-blend-mode:screen,normal,normal,normal}
+.team-preview::after{content:"";position:absolute;right:12px;bottom:-26px;width:42px;height:42px;background:var(--i-seal-lou) center/contain no-repeat;opacity:.9;transform:rotate(4deg);pointer-events:none}
+.team-preview{position:relative}
+.hero-info::after{content:"";position:absolute;left:50%;top:-248px;width:30px;height:30px;margin-left:44px;background:var(--i-seal-jf) center/contain no-repeat;opacity:.9;transform:rotate(-4deg);pointer-events:none;z-index:4;filter:drop-shadow(0 1px 2px #000a)}
+
+    /* U20：回饋修正（稀有度星數、統一臉部裁切、切換鈕進資訊帶、武學說明列、閉關狀態、對話框重做） */
+    .grade-corner { background:none !important; clip-path:none !important; width:auto; height:auto; left:5px; top:4px; place-items:start; color:#f0dca4; font:700 11px/1 var(--serif); letter-spacing:1px; text-shadow:0 1px 2px #000,0 0 3px #000; }
+    .star-row,.equipment-grade { display:none !important; }
+    .face-crop { position:relative; overflow:hidden; }
+    .face-crop img { position:absolute !important; max-width:none !important; object-fit:fill !important; object-position:initial !important; transform:none !important; border:0; }
+    .drag-ghost .face-crop { width:48px; height:64px; }
+    .formation-hint { color:#d2cab4; font-size:12px; line-height:1.5; }
+    /* 詳情：子框下緣不再壓到資訊 */
+    .tab-panel::after { background:var(--o-ctl) left top/26px 26px no-repeat,var(--o-ctr) right top/26px 26px no-repeat !important; }
+    .detail-actions::before { display:none !important; }
+    .detail-actions { border-top:3px double var(--gold); }
+    /* 上一位／下一位：進資訊帶兩端 */
+    .hero .hero-info { display:flex; align-items:center; gap:8px; padding:4px 8px; }
+    .hero .hero-info .round-btn { position:static; left:auto; right:auto; top:auto; bottom:auto; transform:none; flex:none; width:34px; height:34px; margin:0; border-radius:3px; background:linear-gradient(180deg,#ffffff18,#0000 50%,#0008),var(--t-lac); background-size:auto,120px; border:1px solid var(--gold); color:#e8dcc0; box-shadow:inset 0 1px #ffffff2a,inset 0 0 0 2px #0a0705,0 2px 3px #000b; }
+    .hero .hero-info .round-btn svg { width:18px; height:18px; }
+    .hero .hero-info .hero-vitals { flex:1; min-width:0; }
+    /* 武學列 */
+    .skill-stack { display:grid; grid-template-columns:1fr; gap:8px; }
+    .skill-slot { padding:0; }
+    .skill-row { display:flex; align-items:center; gap:10px; width:100%; min-height:62px; padding:8px 10px; border:0; background:none; color:inherit; text-align:left; cursor:pointer; }
+    .skill-row .slot-label { flex:none; width:28px; height:28px; display:grid; place-items:center; }
+    .skill-main { flex:1; min-width:0; display:grid; gap:3px; }
+    .skill-summary { color:#c9c2ae; font-size:11.5px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .skill-go { flex:none; color:var(--gold-lt); font-size:11px; }
+    /* 閉關狀態 */
+    .hero-image:has(.training-veil) img { filter:grayscale(.85) brightness(.65); }
+    .training-veil { position:absolute; inset:0; z-index:3; display:grid; place-items:center; align-content:center; gap:12px; background:radial-gradient(ellipse at center,#05070a40,#05070aaa); pointer-events:none; }
+    .tv-seal { padding:6px 12px 6px 16px; border:3px solid #b43a2c; color:#d9503f; background:#8f2f2533; font:700 34px/1.1 var(--serif); letter-spacing:.2em; transform:rotate(-6deg); text-shadow:0 0 2px #000; }
+    .tv-line { padding:4px 12px; background:#0b0e10e0; border:1px solid var(--gold); color:#efe3c6; font-size:13px; }
+    .detail-heading .status[data-status="training"] { background:var(--cinn); color:#f8ecda; border-color:#d29684; }
+    .train-bar { flex:1; display:flex; align-items:center; gap:10px; min-width:0; }
+    .train-seal { flex:none; padding:4px 8px; border:2px solid #b43a2c; color:#d9503f; font:700 14px var(--serif); transform:rotate(-4deg); }
+    .train-info { flex:1; min-width:0; display:grid; gap:2px; color:#efe3c6; }
+    .train-info b { font:700 15px var(--serif); }
+    .train-info small { color:#c3bba6; font-size:11px; }
+    #training-actions { flex:1; display:flex; min-width:0; }
+    /* 對話框：畫卷標題＋青磚卡 */
+    .dialog-backdrop { background:radial-gradient(ellipse at center,#000a,#000f); }
+    .dialog-card { padding:0 0 14px; overflow:hidden; border:1px solid var(--gold); border-radius:3px; background:linear-gradient(180deg,#ffffff10,#0000 30%,#0008),linear-gradient(#0c1013ea,#0c1013ea),var(--b-brick); background-size:auto,auto,220px; box-shadow:0 14px 44px #000d,inset 0 0 0 3px #0a0d0f,inset 0 0 0 4px #a58b5566; }
+    .dialog-card h2 { margin:0 0 12px; padding:13px 40px; text-align:center; letter-spacing:.35em; color:#2a1a0c; font:700 18px var(--serif); background:var(--i-roller) 8px center/9px 100% no-repeat,var(--i-roller) calc(100% - 8px) center/9px 100% no-repeat,var(--i-paper) center/cover; border-bottom:1px solid #3a2a18; text-shadow:0 1px #e8d9b455; }
+    #dialog-body { padding:0 16px; color:#e8e2d2; }
+    .dialog-actions { padding:4px 16px 0; display:flex; justify-content:flex-end; gap:10px; }
+    .dialog-actions .small-btn { background:linear-gradient(#000a,#000c),var(--b-tile); background-size:auto,220px; border:1px solid #7d8488; border-bottom:2px solid #000; color:#e8e2d2; min-width:72px; }
+    .dialog-actions .metal-btn { min-width:110px; }
+    .dialog-option { display:flex; align-items:center; gap:10px; background:linear-gradient(180deg,#ffffff12,#0000 40%,#0008),linear-gradient(#0c1013b8,#0c1013b8),var(--b-brick); background-size:auto,auto,180px; border:1px solid #6d6046; color:#efe6d2; position:relative; }
+    .dialog-option.selected { border-color:var(--gold-lt); box-shadow:inset 3px 0 0 var(--cinn),0 0 0 1px #cdb77f66; }
+    .tp-opt .tp-name { flex:1; display:grid; gap:2px; font:700 15px var(--serif); }
+    .tp-opt .tp-name small { font:400 11px var(--sans); color:#b9b4a6; }
+    .tp-opt .slot-label { flex:none; width:28px; height:28px; display:grid; place-items:center; }
+    .tp-check { opacity:0; color:#d9503f; font-size:18px; }
+    .tp-opt.selected .tp-check { opacity:1; }
+    .tp-lead { margin:0 0 4px; color:#d2cab4; }
+    .sd-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .sd-head strong { flex:1; font:700 18px var(--serif); color:#f1e8d2; }
+    .sd-lv { color:var(--gold-lt); font-size:12px; }
+    .sd-sum,.sd-moves { margin:6px 0; line-height:1.6; }
+    .sd-moves b { margin-right:8px; color:var(--gold-lt); }
+    .sd-tiers { list-style:none; margin:6px 0; padding:0; display:grid; gap:6px; }
+    .sd-tiers li { display:grid; grid-template-columns:44px 1fr auto; gap:8px; align-items:center; padding:7px 9px; border:1px solid #6d6046; background:#0c1013b0; line-height:1.45; }
+    .sd-tiers li b { color:var(--gold-lt); font:700 13px var(--serif); }
+    .sd-tiers li em { font-style:normal; font-size:11px; color:#d9503f; }
+    .sd-tiers li.off { opacity:.55; }
+    .sd-tiers li.off em { color:#b9b4a6; }
+    .formation-screen>.scroller { background-image:radial-gradient(ellipse at 50% 30%,#0000 20%,#05070aee 120%),linear-gradient(#0c1013d0,#0c1013d0),var(--b-brick); background-size:auto,auto,260px; }
+    .hero-info::before,.skill-slot::after { display:none !important; }
+    .skill-summary { white-space:normal; }
+    .metal-btn.train-end { background:linear-gradient(180deg,#ffffff1c,#0000 50%,#0008),var(--cinn) !important; color:#f8ecda !important; border-color:#d29684 !important; text-shadow:0 1px #000a !important; }
 </style>
 </head>
 <body>
@@ -884,19 +961,18 @@
 
   <main class="shell">
     <header class="topbar">
-      <div class="topline"><div class="banner"><h1 class="screen-title" id="screen-title" tabindex="-1">門人</h1></div></div>
-      <button class="header-back" id="back-from-formation" type="button" hidden><svg aria-hidden="true"><use href="#i-back"/></svg>返回</button>
+      <div class="topline"><div class="banner"><h1 class="screen-title" id="screen-title" tabindex="-1">角色</h1></div></div>
     </header>
 
-    <section class="screen list-screen" id="roster-screen" aria-label="門人名冊">
-      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人 6／12</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
-      <div class="scroller list-scroll" id="list-scroll" tabindex="0" role="region" aria-label="名冊列表"><ul class="roster-list" id="roster-list"></ul><section class="team-preview" aria-labelledby="team-preview-title"><h2 id="team-preview-title">出戰隊伍</h2><div class="team-preview-body"><ul class="team-preview-list" id="team-preview-list" aria-label="第 1 隊門人"></ul><p class="team-preview-empty" id="team-preview-empty" hidden>尚未編隊</p><button class="metal-btn team-preview-button" id="preview-formation" type="button">編隊</button></div></section></div>
+    <section class="screen list-screen" id="roster-screen" aria-label="角色名冊">
+      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span>角色 6／12</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
+      <div class="scroller list-scroll" id="list-scroll" tabindex="0" role="region" aria-label="名冊列表"><ul class="roster-list" id="roster-list"></ul></div>
     </section>
 
     <section class="screen detail-screen" id="detail-screen" aria-label="角色詳情" hidden>
       <div class="detail-scroll" id="detail-scroll" role="region" aria-label="角色資料">
         <div class="detail-heading"><div class="back-line"><button class="text-button" id="back-to-roster" type="button">← 返回</button></div><div class="heading-copy"><h2 class="hero-name" id="hero-name"></h2><p class="school" id="hero-school"></p></div><p class="hero-level">Lv10／上限30 <span class="status" id="detail-status"></span></p></div>
-        <div class="hero"><div class="hero-image" id="hero-image"></div><ul class="equipment-list" id="equipment-list" aria-label="裝備欄位"></ul><button class="round-btn stage-prev" id="prev-person" type="button" aria-label="上一位"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button class="round-btn stage-next" id="next-person" type="button" aria-label="下一位"><svg aria-hidden="true"><use href="#i-next"/></svg></button><div class="hero-info"><div class="hero-vitals"><strong>Lv10 <small>／上限30</small></strong><span>氣血 <b id="hero-hp"></b></span><span class="hp-track"><i id="hp-fill"></i></span></div></div></div>
+        <div class="hero"><div class="hero-image" id="hero-image"></div><ul class="equipment-list" id="equipment-list" aria-label="裝備欄位"></ul><div class="hero-info"><button class="round-btn stage-prev" id="prev-person" type="button" aria-label="上一位"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><div class="hero-vitals"><strong>Lv10 <small>／上限30</small></strong><span>氣血 <b id="hero-hp"></b></span><span class="hp-track"><i id="hp-fill"></i></span></div><button class="round-btn stage-next" id="next-person" type="button" aria-label="下一位"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div></div>
         <div class="detail-sheet">
           <div class="detail-tabs" id="detail-tabs" role="tablist" aria-label="角色詳情分頁">
             <button id="tab-stats" type="button" role="tab" aria-selected="true" aria-controls="panel-stats">屬性</button>
@@ -905,16 +981,16 @@
           </div>
           <div class="tab-panel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" tabindex="0"><div class="attributes-layout"><div class="combat-stats"><h3>戰鬥數值</h3><ul id="combat-grid"></ul></div><div class="nine-stats"><h3>九圍</h3><ul class="stat-grid" id="stat-grid"></ul></div></div></div>
           <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden><ul class="skill-stack" id="skill-stack"></ul></div>
-          <div class="tab-panel" id="panel-breakthrough" role="tabpanel" aria-labelledby="tab-breakthrough" tabindex="0" hidden><div class="breakthrough-card"><p>目前等級上限 <strong>30</strong>　下一階 <strong>40</strong>　最高 <strong>100</strong></p><div class="tier-scale" aria-label="突破階段：30 已解鎖，其後 40、50、60、70、80、90、100 未解鎖"><span class="current">30</span><span class="next">40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div><div class="material-row"><span class="material-icon"><svg aria-hidden="true"><use href="#i-shard"/></svg></span><span>門人碎片<small>重複招募取得</small></span><strong>3／10</strong></div><p class="sample-label">碎片不足，尚不可突破</p><button class="metal-btn" type="button" disabled><svg aria-hidden="true"><use href="#i-shard"/></svg>突破</button></div></div>
+          <div class="tab-panel" id="panel-breakthrough" role="tabpanel" aria-labelledby="tab-breakthrough" tabindex="0" hidden><div class="breakthrough-card"><p>目前等級上限 <strong>30</strong>　下一階 <strong>40</strong>　最高 <strong>100</strong></p><div class="tier-scale" aria-label="突破階段：30 已解鎖，其後 40、50、60、70、80、90、100 未解鎖"><span class="current">30</span><span class="next">40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div><div class="material-row"><span class="material-icon"><svg aria-hidden="true"><use href="#i-shard"/></svg></span><span>角色碎片<small>重複招募取得</small></span><strong>3／10</strong></div><p class="sample-label">碎片不足，尚不可突破</p><button class="metal-btn" type="button" disabled><svg aria-hidden="true"><use href="#i-shard"/></svg>突破</button></div></div>
         </div>
         <div class="detail-actions" id="detail-actions"><div id="training-actions"></div><a class="small-btn story-link" href="story.html#side"><svg aria-hidden="true"><use href="#i-book"/></svg>人物故事</a></div>
       </div>
     </section>
 
-    <section class="screen formation-screen" id="formation-screen" aria-label="編隊" hidden><div class="scroller" tabindex="0" role="region" aria-label="編隊內容"><div class="formation-inner"><div class="team-switch" id="team-switch"></div><p class="formation-hint" id="formation-hint">點候選門人，再點格位編入或換位。</p><div class="battle-mat"><h2 class="formation-title">陣型墊 <small>前・中・後</small></h2><div class="formation-grid" id="formation-grid" aria-label="五欄三排站位"></div></div><h2 class="formation-title candidate-title">候選門人</h2><div class="candidate-list" id="candidate-list" aria-label="拖至此處移出陣型"></div><div class="formation-actions"><button class="small-btn" id="remove-person" type="button" disabled><svg aria-hidden="true"><use href="#i-back"/></svg>移出</button><button class="metal-btn" id="save-team" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>儲存隊伍</button></div></div></div></section>
+    <section class="screen formation-screen" id="formation-screen" aria-label="編隊" hidden><div class="scroller" tabindex="0" role="region" aria-label="編隊內容"><div class="formation-inner"><div class="team-switch" id="team-switch"></div><p class="formation-hint" id="formation-hint">點候選角色加入隊伍，點隊中角色移出；也可拖曳調整站位。異動自動儲存。</p><div class="battle-mat"><h2 class="formation-title">陣型墊 <small>前・中・後</small></h2><div class="formation-grid" id="formation-grid" aria-label="五欄三排站位"></div></div><h2 class="formation-title candidate-title">候選角色</h2><div class="candidate-list" id="candidate-list" aria-label="拖至此處移出陣型"></div></div></div></section>
     <nav class="bottom-bar bottom-nav" aria-label="主要分頁">
       <a class="nav-btn" href="index.html"><svg aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a>
-      <a class="nav-btn active" id="roster-nav" href="roster.html" aria-current="page"><svg aria-hidden="true"><use href="#i-people"/></svg><span>門人</span></a>
+      <a class="nav-btn active" id="roster-nav" href="roster.html" aria-current="page"><svg aria-hidden="true"><use href="#i-people"/></svg><span>角色</span></a>
       <a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a>
       <a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a>
       <a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a>
@@ -934,6 +1010,27 @@
       {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle',stats:{str:13,con:13,agi:19,cou:16,will:16,wis:8,spr:16,app:9,luk:10}}
     ];
     const statusNames={idle:'待命',commission:'委託中',training:'閉關中'};
+
+    const TRAIN_KEY='jfxyl6_training';
+    const TRAIN=(()=>{try{return JSON.parse(localStorage.getItem(TRAIN_KEY)||'{}')||{};}catch(e){return {};}})();
+    people.forEach(p=>{if(TRAIN[p.id])p.status='training';});
+    function saveTrain(){try{localStorage.setItem(TRAIN_KEY,JSON.stringify(TRAIN));}catch(e){}}
+    const fmtElapsed=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');};
+    // 武學說明：攻／絕取自戰棋實際數值；防／輔取自武學等級系統 M1（Lv1／30／50 解鎖）；未設計者標「設計中」
+    const SKILL_TEXT={
+      nie:{atk:{sum:'射程 1～2 格・三段攻擊，每段 45% 傷害',moves:'列陣引鋒芒、橫戈破敵陣、貫戟卷朔煙、沉戈掩來勢、卷旌擊敵翼'},ult:{sum:'扇形範圍・射程 1～2 格，單段 160% 傷害'},
+        def:[['Lv1','拆招率 +20%'],['Lv30','前方有友軍時，受到傷害 −8%'],['Lv50','拆招成功時，把攻擊者的行動條推回 10 點']],
+        aux:[['Lv1','氣血 +10%，受傷時怒氣獲得 ×1.2'],['Lv30','開場起始怒氣 20'],['Lv50','任一友軍倒下時，全隊怒氣 +5，自身再 +10']]},
+      gu:{atk:{sum:'射程 1 格・兩段攻擊，每段 70% 傷害',moves:'晨曦、清輝'},ult:{sum:'射程 1 格・兩段各 110% 傷害，無視 50% 防禦'},
+        def:[['Lv1','行動條速度 +10%'],['Lv30','移動後的第一次攻擊，傷害 +15%'],['Lv50','擊殺目標後，回補行動條 30 點']],
+        aux:[['Lv1','造成傷害時，怒氣 +6'],['Lv30','自身氣血低於 50% 時，上述怒氣加成變 2 倍'],['Lv50','大招命中時，全隊（不含自己）怒氣 +5']]},
+      wu:{atk:{sum:'射程 1～2 格・單段 140% 傷害',moves:'伏虎、當頭一杖、渡厄伏魔、沉厄鎮嶽、喝散妄雲'},ult:{sum:'射程 1～2 格・單段 200% 傷害'},
+        def:[['Lv1','被近戰命中時，反彈 20% 傷害'],['Lv30','反彈時，攻擊者下一次行動傷害 −10%'],['Lv50','自身氣血低於 30% 時，反彈量 ×2']],
+        aux:[['Lv1','防禦 +15%'],['Lv30','最大氣血 +10%'],['Lv50','行動開始時，有 30% 機率移除自身一個負面狀態']]},
+      luo:{atk:{sum:'治療友軍・射程 0～2 格，100% 治療量',moves:'青囊回春針'},ult:{sum:'治療友軍・射程 0～2 格，220% 治療量'},def:null,aux:null},
+      feng:{atk:{sum:'射程 1～4 格・單段 130% 傷害',moves:'引風化劍、清泉映月'},ult:{sum:'射程 1～4 格・兩段，140% 與 84% 傷害'},def:null,aux:null},
+      li:{atk:{sum:'射程 1 格・單段 140% 傷害',moves:'血羅穿喉、鴆羽穿肌、枯魂噬骨、血羅蝕魂、紅羅血痕'},ult:{sum:'射程 1～3 格・單段 220% 傷害'},def:null,aux:null}
+    };
     const statNames={str:'臂力',con:'根骨',agi:'機敏',cou:'膽識',will:'定性',wis:'悟性',spr:'靈性',app:'容貌',luk:'福緣'};
     const combatStats={nie:[213,38,13,1,2],gu:[194,38,13,1,1],wu:[236,38,15,1,2],luo:[236,25,15,1,1],feng:[200,34,13,1,1],li:[218,30,14,2,1]};
     const schoolSeals={'破軍府':'破','純陽劍派':'陽','無相寺':'相','藥王居':'藥','清虛觀':'虛','血羅聖教':'羅'};
@@ -950,45 +1047,48 @@
     function toast(message){ const box=$('#toast'); clearTimeout(toastTimer); box.textContent=message; box.classList.add('show'); toastTimer=setTimeout(()=>{box.classList.remove('show');box.textContent='';},2300); }
     function setStatus(element,status){ element.dataset.status=status; element.textContent=statusNames[status]; }
     function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
-    function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'門人';$('#back-from-formation').hidden=next!=='formation';if(next==='formation')renderFormation();if(next==='roster')renderTeamPreview();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);}
+    function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'角色';if(next==='formation')renderFormation();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);}
     function gradeFor(p){const sum=Object.values(p.stats).reduce((a,b)=>a+b,0);return sum>=125?'絕':sum>=115?'精':sum>=105?'良':'凡';}
-    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.forEach((p,i)=>{const li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv10，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt=""></span><span class="grade-corner" aria-hidden="true">${grade}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv10</span></span><span class="star-row" aria-hidden="true">◇ ◇ ◇</span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});for(let k=people.length;k<15;k++){const li=make('li');if(k>=12){li.className='unopened-cell';li.setAttribute('aria-label','未開放');li.innerHTML='<span>未開放</span>';list.append(li);continue;}const btn=make('button','roster-card empty-card');btn.type='button';btn.setAttribute('aria-label','空位，前往酒樓招募');btn.innerHTML='<span class="portrait-frame"><svg aria-hidden="true"><use href="#i-plus"/></svg></span><span class="roster-info"><strong class="roster-name">招募</strong></span>';btn.addEventListener('click',()=>{location.href='tavern.html';});li.append(btn);list.append(li);}}
-    function renderDetail(){const p=people[selectedPerson],combatValues=combatStats[p.id];$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪">`;$('#hero-name').textContent=p.name;$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);}
-    function renderSkills(p){const skills=[['攻',p.attack,'基本攻擊・熟練度 40%'],['絕',p.ultimate,'絕學・冷卻 '+p.cooldown+' 次'],['防',p.defense,'身法防禦・熟練度 40%'],['輔',p.support,'輔助心法・熟練度 40%']];const list=$('#skill-stack');list.replaceChildren();skills.forEach(([kind,name,summary])=>{const li=make('li','skill-slot');li.innerHTML=`<div class="skill-head"><span class="slot-label">${kind}</span><strong class="slot-name">${name}</strong></div><p class="slot-meta">Lv3・熟練度 40%</p><span class="slot-meta skill-summary">${summary}</span><div class="progress" role="progressbar" aria-label="${name}熟練度" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span></span></div><button class="small-btn" type="button">詳情／替換</button>`;li.querySelector('button').addEventListener('click',()=>openReplace(kind,name));list.append(li);});const actions=$('#training-actions');actions.replaceChildren();if(p.status==='training'){actions.append(make('span','training-note','閉關中：'+p.attack+'・剩 3:20:00'));const end=make('button','small-btn','結束閉關');end.type='button';end.addEventListener('click',()=>toast('（示意）結束閉關'));actions.append(end);}else{const start=make('button','metal-btn','閉關修練');start.type='button';start.addEventListener('click',openTraining);actions.append(start);}}
+    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.forEach((p,i)=>{const li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv10，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt=""></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv10</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});}
+    function renderDetail(){const p=people[selectedPerson],combatValues=combatStats[p.id];$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪">`+(p.status==='training'?`<div class="training-veil"><span class="tv-seal">閉關</span><span class="tv-line">修煉 ${escapeHtml(TRAIN[p.id]?.skill||'')}　<span data-train="${p.id}">${fmtElapsed(Date.now()-(TRAIN[p.id]?.start||Date.now()))}</span></span></div>`:'');$('#hero-name').textContent=p.name;$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);}
+    function skillRows(p){const T=SKILL_TEXT[p.id];const cur=(arr)=>arr?arr[0][1]+(arr.length>1?'（Lv30、Lv50 再解鎖新效果）':''):'效果設計中';return [['攻',p.attack,T.atk.sum],['絕',p.ultimate,T.ult.sum+'・冷卻 '+p.cooldown+' 次出手'],['防',p.defense,cur(T.def)],['輔',p.support,cur(T.aux)]];}
+    function renderSkills(p){const list=$('#skill-stack');list.replaceChildren();skillRows(p).forEach(([kind,name,summary],i)=>{const li=make('li','skill-slot kind-'+kind);li.innerHTML=`<button class="skill-row" type="button"><span class="slot-label">${kind}</span><span class="skill-main"><strong class="slot-name">${escapeHtml(name)}</strong><span class="skill-summary">${escapeHtml(summary)}</span></span><span class="skill-go" aria-hidden="true">詳情 ›</span></button>`;li.querySelector('button').addEventListener('click',()=>openSkill(p,i));list.append(li);});renderTrainBar(p);}
+    function renderTrainBar(p){const actions=$('#training-actions');actions.replaceChildren();if(p.status==='training'){const end=make('button','metal-btn train-end','結束閉關');end.type='button';end.addEventListener('click',()=>{const el=Date.now()-(TRAIN[p.id]?.start||Date.now());delete TRAIN[p.id];saveTrain();p.status='idle';toast('結束閉關，共修煉 '+fmtElapsed(el));renderDetail();renderRoster();});actions.append(end);}else{const start=make('button','metal-btn','閉關修練');start.type='button';start.addEventListener('click',openTraining);actions.append(start);}}
+    function openSkill(p,i){const T=SKILL_TEXT[p.id],[kind,name,summary]=skillRows(p)[i];const body=make('div','skill-detail');let html=`<div class="sd-head"><span class="slot-label">${kind}</span><strong>${escapeHtml(name)}</strong><span class="sd-lv">Lv1</span></div>`;if(kind==='攻'||kind==='絕'){html+=`<p class="sd-sum">${escapeHtml(summary)}</p>`;if(kind==='攻')html+=`<p class="sd-moves"><b>招式</b>${escapeHtml(T.atk.moves)}</p>`;else html+=`<p class="sd-moves"><b>絕學</b>施放後進入冷卻，需出手 ${p.cooldown} 次才能再放。</p>`;}else{const tiers=kind==='防'?T.def:T.aux;if(!tiers)html+='<p class="sd-sum">這門武學的效果還在設計中。</p>';else html+='<ul class="sd-tiers">'+tiers.map(([lv,tx],k)=>`<li class="${k===0?'on':'off'}"><b>${lv}</b><span>${escapeHtml(tx)}</span><em>${k===0?'已生效':'未解鎖'}</em></li>`).join('')+'</ul><p class="sample-label">武學等級提升後，數值依「基礎 ×（1＋等級÷200）」成長。</p>';}body.innerHTML=html;openDialog('武學詳情',body);}
     function equipmentFor(p){return {'頭':'布冠（第 2 階）','手':p.weapon==='無（其他）'?'（無兵器）':({'槍':'精鋼槍','劍':'青鋼劍','棍':'鐵木棍','短刃':'烏鐵短刃'}[p.weapon]+'（第 3 階）'),'身體':'護身長衫（第 2 階）','足':'','飾品':''};}
     function renderEquipment(p){const list=$('#equipment-list');list.replaceChildren();const current=equipmentFor(p);slots.forEach(slot=>{const li=make('li');li.dataset.slot=slot;const tier=Number(current[slot]?.match(/第 (\d+) 階/)?.[1]||0);li.className='grade-'+(tier>=4?'絕':tier>=3?'精':tier>=2?'良':'凡');const btn=make('button','equipment-slot'+(current[slot]?'':' empty-slot'));btn.type='button';btn.setAttribute('aria-label',slot+'部位，'+(current[slot]||'空')+'，查看庫房');const icon=slot==='手'?weaponIcons[p.weapon]:slotIcons[slot];btn.innerHTML=`<svg aria-hidden="true"><use href="#${icon}"/></svg><span class="equipment-grade" aria-hidden="true">${tier>=4?'絕':tier>=3?'精':tier>=2?'良':'凡'}</span>`;const caption=make('span','equipment-caption');const name=current[slot]?.replace(/（第 \d+ 階）$/,'')||'空';caption.innerHTML=`<strong>${escapeHtml(name)}</strong>${tier?`<small>第 ${tier} 階</small>`:''}`;btn.addEventListener('click',()=>openEquipment(p,slot));li.append(btn,caption);list.append(li);});const pending=make('li','equipment-pending');pending.dataset.slot='未開放';pending.innerHTML='<span class="equipment-slot" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="equipment-caption"><strong>未開放</strong><small>裝備欄</small></span>';list.append(pending);}
     function selectTab(index){selectedTab=index;const tabs=[...$('#detail-tabs').querySelectorAll('[role="tab"]')];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;$('#'+tab.getAttribute('aria-controls')).hidden=i!==index;});if(section==='detail')history.replaceState(null,'',location.pathname+location.search+(index===1?'#detail-skills':index===2?'#detail-breakthrough':'#detail'));}
     function openDialog(title,body,confirmLabel,action){$('#dialog-title').textContent=title;$('#dialog-body').replaceChildren();if(typeof body==='string')$('#dialog-body').innerHTML=body;else $('#dialog-body').append(body);$('#dialog-confirm').hidden=!confirmLabel;$('#dialog-confirm').textContent=confirmLabel||'';dialogAction=action||null;$('#dialog').hidden=false;$('#dialog-close').focus();}
     function closeDialog(){$('#dialog').hidden=true;dialogAction=null;}
     function openReplace(kind,name){const body=make('div');body.innerHTML=`<p>同門派可替換武學・${kind}</p><div class="dialog-options"><div class="dialog-option">${escapeHtml(name)}<small>已裝備</small></div></div><p class="sample-label">其他同門派武學可從委託任務取得</p>`;openDialog('替換武學',body);}
-    function openTraining(){const p=people[selectedPerson];const names=[p.attack,p.defense,p.support];let choice=0;const body=make('div');body.innerHTML='<p>選一門武學開始閉關</p><div class="dialog-options"></div><p class="sample-label">閉關期間離線也會累積熟練度；閉關中的門人不能出戰</p>';const options=body.querySelector('.dialog-options');names.forEach((name,i)=>{const btn=make('button','dialog-option'+(i===0?' selected':''),name);btn.type='button';btn.addEventListener('click',()=>{choice=i;options.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('selected',j===i));});options.append(btn);});openDialog('閉關',body,'開始閉關',()=>{closeDialog();toast('（示意）開始閉關');});}
+    function openTraining(){const p=people[selectedPerson];const picks=[['攻',p.attack],['防',p.defense],['輔',p.support]];let choice=0;const body=make('div','train-pick');body.innerHTML='<p class="tp-lead">選一門武學專心修煉，熟練度會隨閉關時間累積。</p><div class="dialog-options"></div><p class="sample-label">閉關期間可離線；閉關中的角色不能出戰，隨時可結束。</p>';const options=body.querySelector('.dialog-options');picks.forEach(([kind,name],i)=>{const btn=make('button','dialog-option tp-opt'+(i===0?' selected':''));btn.type='button';btn.innerHTML=`<span class="slot-label">${kind}</span><span class="tp-name">${escapeHtml(name)}<small>熟練度 40%</small></span><span class="tp-check" aria-hidden="true">✓</span>`;btn.addEventListener('click',()=>{choice=i;options.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('selected',j===i));});options.append(btn);});openDialog('閉關修煉',body,'開始閉關',()=>{TRAIN[p.id]={skill:picks[choice][1],start:Date.now()};saveTrain();p.status='training';closeDialog();toast('開始閉關：'+picks[choice][1]);renderDetail();renderRoster();});}
     function openEquipment(p,slot){const body=make('div');const note=make('p','sample-label',slot==='手'?'只能更換同種兵器':'庫房中相容的裝備');body.append(note);const options=make('div','dialog-options');let items=[];if(slot==='手'&&p.weapon!=='無（其他）'){const w=p.weapon;items=[['精製'+w,'珍品','+2 機敏'],['舊式'+w,'凡品','+1 臂力']];}else if(slot==='頭')items=[['青布冠','凡品','+1 定性'],['雲紋冠','珍品','+2 悟性']];else if(slot==='身體')items=[['素色長衫','凡品','+1 根骨'],['護心袍','珍品','+2 根骨']];else if(slot==='足')items=[['輕行靴','珍品','+2 機敏'],['布鞋','凡品','+1 福緣']];
       if(!items.length)body.append(make('p','empty','庫房無可換道具'));else items.forEach(([name,rarity,bonus])=>{const item=make('div','dialog-option');item.innerHTML=`<span style="color:${rarity==='珍品'?'#dfbf8a':'#d4c6a8'}">${name}・${rarity}</span><small>${bonus}</small>`;options.append(item);});body.append(options);openDialog(slot+'部位裝備',body);}
-    function faceMarkup(p){return `<span class="face-crop" style="--face-x:${p.face.x}%;--face-y:${p.face.y}%;--face-s:${p.face.s}"><img src="${portrait(p)}" alt=""></span>`;}
-    function renderTeamPreview(){const list=$('#team-preview-list');list.replaceChildren();const members=Object.entries(teams[0]||{}).sort(([a],[b])=>Number(a)-Number(b)).map(([,id])=>people.find(p=>p.id===id)).filter(Boolean).slice(0,6);members.forEach(p=>{const li=make('li');li.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>`;list.append(li);});list.hidden=members.length===0;$('#team-preview-empty').hidden=members.length!==0;}
-    function renderFormation(){const switcher=$('#team-switch');switcher.replaceChildren();for(let n=0;n<6;n++){const btn=make('button','',`第 ${n+1} 隊`);btn.type='button';btn.disabled=n>=2;btn.setAttribute('aria-pressed',String(team===n));if(n>=2)btn.innerHTML=`第 ${n+1} 隊<small>🔒 未解鎖</small>`;else btn.addEventListener('click',()=>{team=n;selection=null;renderFormation();});switcher.append(btn);}const grid=$('#formation-grid');grid.replaceChildren();for(let row=0;row<3;row++){grid.append(make('span','rank-label',['前','中','後'][row]));for(let col=0;col<5;col++){const index=row*5+col,id=teams[team][index],p=people.find(v=>v.id===id),btn=make('button','formation-cell'+(selection?.type==='cell'&&selection.index===index?' selected':''));btn.type='button';btn.dataset.index=index;btn.setAttribute('aria-label',['前','中','後'][row]+'排第'+(col+1)+'格'+(p?'，'+p.name:'，空格'));btn.innerHTML=p?`${faceMarkup(p)}<span class="face-name">${p.name}</span>`:'<span aria-hidden="true">＋</span>';btn.addEventListener('click',()=>clickCell(index));if(p)bindDrag(btn,{type:'cell',index,id:p.id});grid.append(btn);}}const candidates=$('#candidate-list');candidates.replaceChildren();people.forEach(p=>{const locked=p.status!=='idle',used=Object.values(teams[team]).includes(p.id),btn=make('button','candidate'+(locked?' locked':'')+(used?' used':'')+(selection?.type==='candidate'&&selection.id===p.id?' selected':''));btn.type='button';btn.dataset.id=p.id;btn.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>${used?'<span class="used-label">已編入</span>':''}${locked?'<span class="lock-mark" aria-hidden="true">🔒</span>':''}`;btn.setAttribute('aria-label',p.name+(used?'，已編入':'')+(locked?'，'+statusNames[p.status]+'，不可編入':''));btn.addEventListener('click',()=>{if(locked){toast(statusNames[p.status]+'，不能編入');return;}selection={type:'candidate',id:p.id};renderFormation();});if(!locked)bindDrag(btn,{type:'candidate',id:p.id});candidates.append(btn);});$('#remove-person').disabled=selection?.type!=='cell';$('#formation-hint').textContent=selection?.type==='candidate'?'已選 '+people.find(p=>p.id===selection.id).name+'：點格位編入或換人':selection?.type==='cell'?'已選格位：點另一格移動／交換，或點「移出」':'點候選門人，再點格位編入或換位。';}
-    function movePerson(source,target){const lineup=teams[team],id=source.type==='cell'?lineup[source.index]:source.id;if(!id)return false;const p=people.find(v=>v.id===id);if(p.status!=='idle'){toast(statusNames[p.status]+'，不能移動');return false;}const from=source.type==='cell'?source.index:Number(Object.keys(lineup).find(k=>lineup[k]===id));if(target.type==='remove'){if(source.type!=='cell')return false;delete lineup[from];return true;}const to=target.index,displaced=lineup[to];if(from===to)return false;if(displaced&&people.find(v=>v.id===displaced)?.status!=='idle'){toast('該門人目前不能移動');return false;}if(!Number.isInteger(from)&&!displaced&&Object.keys(lineup).length>=6){toast('每隊最多 6 人');return false;}if(Number.isInteger(from)){if(displaced)lineup[from]=displaced;else delete lineup[from];}lineup[to]=id;return true;}
-    function clickCell(index){if(!selection){if(teams[team][index])selection={type:'cell',index};renderFormation();return;}movePerson(selection,{type:'cell',index});selection=null;renderFormation();}
+    const FACEBOX={nie:[.60,.31,.10,.7467],gu:[.50,.15,.15,.7467],wu:[.48,.22,.14,.7467],luo:[.51,.21,.14,.7467],feng:[.50,.44,.12,1],li:[.42,.26,.15,.7467]};
+    function faceMarkup(p){const [fx,fy,fh,ar]=FACEBOX[p.id],H=1.1/fh,W=H*ar;let L=1.5-fx*W,T=1.3-fy*H;L=Math.min(0,Math.max(3-W,L));T=Math.min(0,Math.max(4-H,T));const f=v=>v.toFixed(1)+'%';return `<span class="face-crop"><img src="${portrait(p)}" alt="" style="width:${f(W/3*100)};height:${f(H/4*100)};left:${f(L/3*100)};top:${f(T/4*100)}"></span>`;}
+    function renderFormation(){const switcher=$('#team-switch');switcher.replaceChildren();for(let n=0;n<6;n++){const btn=make('button','',`第 ${n+1} 隊`);btn.type='button';btn.disabled=n>=2;btn.setAttribute('aria-pressed',String(team===n));if(n>=2)btn.innerHTML=`第 ${n+1} 隊<small>🔒 未解鎖</small>`;else btn.addEventListener('click',()=>{team=n;selection=null;renderFormation();});switcher.append(btn);}const grid=$('#formation-grid');grid.replaceChildren();for(let row=0;row<3;row++){grid.append(make('span','rank-label',['前','中','後'][row]));for(let col=0;col<5;col++){const index=row*5+col,id=teams[team][index],p=people.find(v=>v.id===id),btn=make('button','formation-cell'+(selection?.type==='cell'&&selection.index===index?' selected':''));btn.type='button';btn.dataset.index=index;btn.setAttribute('aria-label',['前','中','後'][row]+'排第'+(col+1)+'格'+(p?'，'+p.name:'，空格'));btn.innerHTML=p?`${faceMarkup(p)}<span class="face-name">${p.name}</span>`:'<span aria-hidden="true">＋</span>';btn.addEventListener('click',()=>clickCell(index));if(p)bindDrag(btn,{type:'cell',index,id:p.id});grid.append(btn);}}const candidates=$('#candidate-list');candidates.replaceChildren();people.forEach(p=>{const locked=p.status!=='idle',used=Object.values(teams[team]).includes(p.id),btn=make('button','candidate'+(locked?' locked':'')+(used?' used':'')+(selection?.type==='candidate'&&selection.id===p.id?' selected':''));btn.type='button';btn.dataset.id=p.id;btn.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>${used?'<span class="used-label">已編入</span>':''}${locked?'<span class="lock-mark" aria-hidden="true">🔒</span>':''}`;btn.setAttribute('aria-label',p.name+(used?'，已編入':'')+(locked?'，'+statusNames[p.status]+'，不可編入':''));btn.addEventListener('click',()=>{if(locked){toast(statusNames[p.status]+'，不能編入');return;}const lineup=teams[team];if(used){const at=Object.keys(lineup).find(k=>lineup[k]===p.id);delete lineup[at];saveTeams();renderFormation();return;}const open=SLOT_ORDER.find(i=>!lineup[i]);if(open===undefined||Object.keys(lineup).length>=6){toast('每隊最多 6 人');return;}lineup[open]=p.id;saveTeams();renderFormation();});if(!locked)bindDrag(btn,{type:'candidate',id:p.id});candidates.append(btn);});}
+    const SLOT_ORDER=[2,1,3,0,4,7,6,8,5,9,12,11,13,10,14];
+    function saveTeams(){try{localStorage.setItem(TEAM_KEY,JSON.stringify(teams));}catch(e){toast('儲存失敗：瀏覽器不允許存檔');}}
+    function movePerson(source,target){const ok=movePerson0(source,target);if(ok)saveTeams();return ok;}
+    function movePerson0(source,target){const lineup=teams[team],id=source.type==='cell'?lineup[source.index]:source.id;if(!id)return false;const p=people.find(v=>v.id===id);if(p.status!=='idle'){toast(statusNames[p.status]+'，不能移動');return false;}const from=source.type==='cell'?source.index:Number(Object.keys(lineup).find(k=>lineup[k]===id));if(target.type==='remove'){if(source.type!=='cell')return false;delete lineup[from];return true;}const to=target.index,displaced=lineup[to];if(from===to)return false;if(displaced&&people.find(v=>v.id===displaced)?.status!=='idle'){toast('該角色目前不能移動');return false;}if(!Number.isInteger(from)&&!displaced&&Object.keys(lineup).length>=6){toast('每隊最多 6 人');return false;}if(Number.isInteger(from)){if(displaced)lineup[from]=displaced;else delete lineup[from];}lineup[to]=id;return true;}
+    function clickCell(index){const id=teams[team][index],q=people.find(v=>v.id===id);if(q){if(q.status!=='idle'){toast(statusNames[q.status]+'，不能移動');return;}delete teams[team][index];saveTeams();}renderFormation();}
     let drag=null;
     function bindDrag(button,source){button.addEventListener('pointerdown',event=>{if(event.button!==0||drag)return;drag={pointerId:event.pointerId,source,startX:event.clientX,startY:event.clientY,button,active:false,ghost:null};document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);});}
     function dragMove(event){if(!drag||event.pointerId!==drag.pointerId)return;if(!drag.active&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<6)return;if(!drag.active){drag.active=true;const p=people.find(v=>v.id===drag.source.id);drag.ghost=make('div','drag-ghost');drag.ghost.innerHTML=`${faceMarkup(p)}<span>${p.name}</span>`;document.body.append(drag.ghost);}event.preventDefault();drag.ghost.style.left=(event.clientX+10)+'px';drag.ghost.style.top=(event.clientY+10)+'px';document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target)target.classList.add('drop-target');}
     function dragEnd(event){if(!drag||event.pointerId!==drag.pointerId)return;document.removeEventListener('pointermove',dragMove);document.removeEventListener('pointerup',dragEnd);document.removeEventListener('pointercancel',dragEnd);if(drag.active){const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target){const destination=target.classList.contains('formation-cell')?{type:'cell',index:Number(target.dataset.index)}:{type:'remove'};movePerson(drag.source,destination);}const oldButton=drag.button;oldButton.addEventListener('click',event=>{event.stopImmediatePropagation();event.preventDefault();},{capture:true,once:true});drag.ghost?.remove();selection=null;renderFormation();}document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));drag=null;}
+    setInterval(()=>{document.querySelectorAll('[data-train]').forEach(el=>{const t=TRAIN[el.dataset.train];if(t)el.textContent=fmtElapsed(Date.now()-t.start);});},1000);
     renderRoster();selectTab(0);showSection('roster');
     if(location.hash==='#formation')showSection('formation');
     if(location.hash.startsWith('#detail')){selectedPerson=0;renderDetail();showSection('detail');selectTab(location.hash==='#detail-skills'?1:location.hash==='#detail-breakthrough'?2:0);}
     $('#open-formation').addEventListener('click',()=>showSection('formation'));
-    $('#preview-formation').addEventListener('click',()=>showSection('formation'));
     $('#roster-sort').addEventListener('click',()=>toast('排序功能準備中'));
     $('#roster-filter').addEventListener('click',()=>toast('篩選功能準備中'));
-    $('#back-from-formation').addEventListener('click',()=>showSection('roster'));
     $('#back-to-roster').addEventListener('click',()=>showSection('roster'));
     $('#roster-nav').addEventListener('click',event=>{if(section!=='roster'){event.preventDefault();showSection('roster');}});
     $('#prev-person').addEventListener('click',()=>{selectedPerson=(selectedPerson+people.length-1)%people.length;renderDetail();selectTab(0);});
     $('#next-person').addEventListener('click',()=>{selectedPerson=(selectedPerson+1)%people.length;renderDetail();selectTab(0);});
     const tabs=[...$('#detail-tabs').querySelectorAll('[role="tab"]')];tabs.forEach((tab,i)=>tab.addEventListener('click',()=>selectTab(i)));
     $('#detail-tabs').addEventListener('keydown',event=>{const i=tabs.indexOf(event.target);if(i<0)return;let next;if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(event.key==='ArrowRight')next=(i+1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(next);tabs[next].focus();});
-    $('#remove-person').addEventListener('click',()=>{if(selection?.type!=='cell')return;delete teams[team][selection.index];selection=null;renderFormation();});
-    $('#save-team').addEventListener('click',()=>{try{localStorage.setItem(TEAM_KEY,JSON.stringify(teams));toast(team===0?'隊伍已儲存，戰鬥將依此站位開場':'隊伍已儲存');}catch(e){toast('儲存失敗：瀏覽器不允許存檔');}});
     $('#dialog-close').addEventListener('click',closeDialog);
     $('#dialog-confirm').addEventListener('click',()=>dialogAction?.());
     $('#dialog').addEventListener('click',event=>{if(event.target===$('#dialog'))closeDialog();});

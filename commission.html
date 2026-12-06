@@ -62,7 +62,7 @@
     .dialog-actions .confirm { background:#654328; color:#f6ead6; }
     :focus-visible { outline:2px solid #c39557; outline-offset:2px; }
     @media (max-width:360px) { .content { padding-inline:9px; } .task { padding-inline:11px; } .task h2 { font-size:17px; } }
-    /* U6b: 與門人頁共用的墨色木框、木旗與絹紙長籤 */
+    /* U6b: 與角色頁共用的墨色木框、木旗與絹紙長籤 */
     :root { --ink:#17110c; --ink-2:#25190f; --wood:#3b2518; --gold:#8b6b46; --gold-hi:#e9dcc0; --gold-deep:#8b6b46; --paper:#e9dcc0; --red:#a63f2c; --celadon:#6e9088; --muted:#b7a58d; }
     html { background:var(--ink); }
     .shell { --wood-grain:repeating-linear-gradient(96deg,#110a0628 0 2px,transparent 3px 12px,#cbb78a09 14px,transparent 19px 30px); isolation:isolate; background:var(--ink); box-shadow:0 0 0 1px var(--gold); }
@@ -123,7 +123,11 @@
     :focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
     @media (prefers-reduced-motion:reduce) { .toast { transition:none; } .dispatch,.dialog-actions button { transition:none; } }
     @media (max-width:360px) { .content { padding-inline:9px; } .task { padding-inline:11px; } .task h2 { font-size:17px; } .intro { gap:6px; } }
-  </style>
+      /* U21：與故事頁一致的標題與分頁列 */
+    .segments,.section-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:11px 12px 9px; padding:0; min-height:42px; border:0; border-radius:0; background:none; box-shadow:none; }
+    .segments a,.section-tabs a { display:grid; place-items:center; min-width:0; min-height:42px; border:1px solid var(--gold); border-radius:3px; background:var(--wood,#3b2518); color:var(--paper,#e9dcc0); box-shadow:inset 0 0 0 3px var(--wood,#3b2518),inset 0 0 0 4px #e9dcc044; font:700 14px var(--serif); letter-spacing:.06em; text-decoration:none; }
+    .segments a.active,.segments a[aria-current="page"],.section-tabs a[aria-current="page"] { background:var(--paper,#e9dcc0); color:var(--ink,#17110c); box-shadow:inset 0 0 0 3px var(--paper,#e9dcc0),inset 0 0 0 4px #8b6b4677; }
+</style>
   <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
@@ -139,11 +143,11 @@
     <symbol id="i-hide" viewBox="0 0 24 24"><path d="M5 4c-2 3 1 5 0 8s-2 5 0 8h14c-2-3 1-5 0-8s-2-5 0-8H5ZM8 8h8M8 16h8"/></symbol>
   </defs></svg>
   <main class="shell">
-    <header class="topbar"><div class="topline"><div class="banner"><h1 class="screen-title">委託</h1></div></div>
+    <header class="topbar"><div class="topline"><div class="banner"><h1 class="screen-title">故事</h1></div></div>
       <div class="section-tabs" role="navigation" aria-label="故事類別"><a href="story.html#main">主線</a><a href="story.html#side">支線</a><a href="map.html">歷練</a><a aria-current="page" href="commission.html">委託</a></div>
     </header>
     <div class="content"><div class="intro"><h2>任務清單</h2><span class="refresh-pill"><svg aria-hidden="true"><use href="#i-clock"/></svg>下次刷新 42:10（示意）</span></div><div class="cards" id="cards"></div></div>
-    <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg><use href="#i-people"/></svg><span>門人</span></a><a class="nav-btn" href="tavern.html"><svg><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg><use href="#i-gear"/></svg><span>設置</span></a></nav>
+    <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg><use href="#i-people"/></svg><span>角色</span></a><a class="nav-btn" href="tavern.html"><svg><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg><use href="#i-gear"/></svg><span>設置</span></a></nav>
     <div class="toast" role="status" aria-live="polite"></div>
     <div class="modal" id="modal" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">選擇派遣隊伍</h2><p id="chosen-task"></p><div class="choices"><label class="frame"><input type="radio" name="party" value="1" checked>第 1 隊</label><label class="frame locked"><input type="radio" name="party" value="2" disabled>第 2 隊・委託中</label><label class="frame"><input type="radio" name="party" value="3">第 3 隊</label></div><div class="dialog-actions"><button type="button" id="cancel">取消</button><button type="button" class="confirm" id="confirm">確定派遣</button></div></div></div>
   </main>

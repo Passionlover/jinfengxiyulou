@@ -125,7 +125,7 @@ const UNIT_DATA = [
  {id:'boss',name:'頭目',side:'enemy',weapon:'刀',range:1,sprite:'nie_front',tint:'sepia(.85) saturate(.75) hue-rotate(330deg) brightness(.65)',x:2,y:0,boss:true}
 ].map(u=>({...combatProfile(u),move:RULES.move+(u.id==='li'?1:0),skill:'',skillCd:0,skillArea:null,ultName:'',rage:0,passives:[],...u,sprite:spriteSetFor(u),tint:SPRITE_READY.includes(spriteKey(u))?'none':u.tint,facing:u.side==='ally'?'back':'front',flip:false,portrait:ART[u.id]?'assets/'+ART[u.id][0]:null,actionName:ART[u.id]?.[1]||(u.boss?'重擊':u.weapon==='弓'?'射':'斬')}));
 const DEFAULT_PLACEMENT = UNIT_DATA.filter(u=>u.side==='ally').map(({id,x,y})=>({id,x,y}));
-// 站位讀自門人頁「編隊」第 1 隊（5 欄×3 排：前排＝離敵最近的 y=4，中 y=5，後 y=6）；沒存過就用編隊頁預設隊伍
+// 站位讀自角色頁「編隊」第 1 隊（5 欄×3 排：前排＝離敵最近的 y=4，中 y=5，後 y=6）；沒存過就用編隊頁預設隊伍
 const TEAM_KEY='jfxyl6_teams',FORMATION_DEFAULT={1:'wu',2:'nie',3:'gu',5:'li',9:'feng',12:'luo'};
 function formationPlacement(){let t=null;try{t=JSON.parse(localStorage.getItem(TEAM_KEY)||'null')?.[0];}catch(e){t=null;}if(!t||typeof t!=='object'||!Object.keys(t).length)t=FORMATION_DEFAULT;const list=Object.entries(t).map(([i,id])=>({id,x:Number(i)%5,y:4+Math.floor(Number(i)/5)})).filter(p=>Number.isInteger(p.x)&&p.y>=4&&p.y<=6&&UNIT_DATA.some(u=>u.id===p.id&&u.side==='ally'));return list.length?list:DEFAULT_PLACEMENT;}
 const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
