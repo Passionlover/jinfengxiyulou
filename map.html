@@ -200,6 +200,8 @@
     .segments,.section-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:11px 12px 9px; padding:0; min-height:42px; border:0; border-radius:0; background:none; box-shadow:none; }
     .segments a,.section-tabs a { display:grid; place-items:center; min-width:0; min-height:42px; border:1px solid var(--gold); border-radius:3px; background:var(--wood,#3b2518); color:var(--paper,#e9dcc0); box-shadow:inset 0 0 0 3px var(--wood,#3b2518),inset 0 0 0 4px #e9dcc044; font:700 14px var(--serif); letter-spacing:.06em; text-decoration:none; }
     .segments a.active,.segments a[aria-current="page"],.section-tabs a[aria-current="page"] { background:var(--paper,#e9dcc0); color:var(--ink,#17110c); box-shadow:inset 0 0 0 3px var(--paper,#e9dcc0),inset 0 0 0 4px #8b6b4677; }
+/* U44：主頁相關頁面不顯示左下角紅色印章（jun 12-06） */
+body .shell::after{content:none;display:none}
 </style>
   <link rel="stylesheet" href="assets/theme.css">
 </head>

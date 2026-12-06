@@ -80,6 +80,9 @@
 <section class="overlay result leave-dialog" id="leave" hidden role="alertdialog" aria-modal="true" aria-label="脫離戰鬥"><span class="seal">脫離</span><h2>脫離戰鬥</h2><p>放棄此役並離開戰場？<br>本次戰鬥不計勝負，進度不會保留。</p><div class="result-btns"><button id="leave-cancel">繼續戰鬥</button><button id="leave-ok" class="danger">確定脫離</button></div></section>
 
 </main>
+<script src="assets/items.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/combat_stats.js"></script>
 <script>
 const ICON={auto:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6.5A5.2 5.2 0 0 0 3.6 4.6M3 9.5a5.2 5.2 0 0 0 9.4 1.9"/><path d="M13.2 2.6v3.9H9.3M2.8 13.4V9.5h3.9"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>',play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8c0 .6.6.9 1.1.6l8.3-5.4a.7.7 0 0 0 0-1.2L5.6 2c-.5-.3-1.1 0-1.1.6z"/></svg>',fast:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.2v9.6c0 .5.6.8 1 .5L8 9V12.8c0 .5.6.8 1 .5l6-4.8a.6.6 0 0 0 0-1L9 2.7c-.4-.3-1 0-1 .5V7L2.5 2.7c-.4-.3-1 0-1 .5z"/></svg>'};
 
@@ -126,9 +129,9 @@ const ENEMY_STATS=Object.freeze({
  boss:{str:19,con:16,agi:11,cou:18,will:14,wis:10,spr:10,app:11,luk:11}
 });
 const ALLY_SKILLS=Object.freeze({nie:'qiangfa',gu:'jianfa',wu:'gunfa',luo:'dianxue',feng:'jianfa',li:'cishu'});
-function combatProfile(u){const kind=u.boss?'boss':u.weapon==='弓'?'bow':'blade';return {stats:ALLY_STATS[u.id]||ENEMY_STATS[kind],level:u.side==='ally'?LEVEL_ALLY:u.boss?12:9,combat:ALLY_SKILLS[u.id]||(kind==='bow'?'gongshu':'daofa')};}
-function attackValue(u){const [a,b,m]=BASE_SKILLS[u.combat];return (7+u.level)*(1+u.level/100)*m*(1+(u.stats[a]+u.stats[b])/100);}
-function defenseValue(u){return u.level*(1+2*u.stats.con/100)*(1+u.level/100);}
+function combatProfile(u){const kind=u.boss?'boss':u.weapon==='弓'?'bow':'blade';return {stats:ALLY_STATS[u.id]||ENEMY_STATS[kind],level:u.side==='ally'?Progress.get(u.id).level:u.boss?5:3,combat:ALLY_SKILLS[u.id]||(kind==='bow'?'gongshu':'daofa'),...(u.side==='ally'?(({atk,def})=>({eqAtk:atk,eqDef:def}))(CombatStats.equipNumbers(u.id)):{eqAtk:0,eqDef:0})};}
+function attackValue(u){const [a,b,m]=BASE_SKILLS[u.combat];return (7+u.level+(u.eqAtk||0)/2)*(1+u.level/100)*m*(1+(u.stats[a]+u.stats[b])/100);}
+function defenseValue(u){return ((u.eqDef||0)+u.level)*(1+2*u.stats.con/100)*(1+u.level/100);}
 function maxHp(u){if(u.side==='enemy')return 28+u.stats.con*4+u.level*4;const bonus=u.id==='nie'?martialValue('nie','aux',.1):u.id==='wu'&&martialLevel('wu','aux')>=30?martialValue('wu','aux',.1):0;return Math.round((60+u.stats.con*6+u.level*8)*(1+bonus));}
 function isRanged(u){return ['anqi','gongshu','dianxue'].includes(u.combat);}
 function hitChance(u){return isRanged(u)?Math.min(1,.70+u.level*.0015*(1+(u.stats.cou+u.stats.agi)/100)):1;}
@@ -360,7 +363,7 @@ function render(){
  nodes.hint.textContent=state.phase==='ended'?'此役已終，可再戰一次。':paused?'已暫停，按繼續恢復行動。':busy?'交鋒中…':u?.side==='enemy'?'敵方正在判斷形勢…':auto?'自動行動中，可隨時關閉 AUTO。':state.afterActionMove?'可再移動一次，點自己結束':state.moved?'點朱砂框敵人出招，或待機。':'點青瓷格移動，點朱砂框敵人出招，點自己待機。';
   if(manual&&attackMode)nodes.hint.textContent=(sk=>(sk.shape==='single'?'點亮起的目標施放':'點選方向施放')+(sk.name||sk.art)+'，再按一次取消')(activeSkill(u));nodes.hint.title=nodes.hint.textContent;
  
- nodes.result.hidden=state.phase!=='ended';if(state.phase==='ended'){nodes.outcome.textContent=state.winner==='ally'?'勝利':'敗北';nodes.summary.textContent=`行動 ${state.count} 次｜我方存活 ${alive(state).filter(v=>v.side==='ally').length}/${state.units.filter(v=>v.side==='ally').length}｜敵方存活 ${alive(state).filter(v=>v.side==='enemy').length}/${state.units.filter(v=>v.side==='enemy').length}`;}
+ nodes.result.hidden=state.phase!=='ended';if(state.phase==='ended'){nodes.outcome.textContent=state.winner==='ally'?'勝利':'敗北';if(state.winner==='ally'&&!state.expAwarded){state.expAwarded=true;const mult=l=>l<=10?2.5:l<=40?2:l<=70?1.5:1,gain=Math.round(state.units.filter(v=>v.side==='enemy').reduce((a,v)=>a+v.level*mult(v.level),0));state.expGain=gain;state.expLines=state.units.filter(v=>v.side==='ally').map(v=>{const e=Progress.addExp(v.id,gain);return v.name+' +'+e.gained+(e.ups?'，升到 Lv'+e.level:'')});}nodes.summary.textContent=`行動 ${state.count} 次｜我方存活 ${alive(state).filter(v=>v.side==='ally').length}/${state.units.filter(v=>v.side==='ally').length}｜敵方存活 ${alive(state).filter(v=>v.side==='enemy').length}/${state.units.filter(v=>v.side==='enemy').length}`+(state.expLines?`｜經驗 ${state.expLines.join('、')}`:'');}
  if(job?.update)job.update(Math.min(1,job.elapsed/job.duration));
   flushEffects(state);
 }

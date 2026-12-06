@@ -294,7 +294,9 @@
     @media (prefers-reduced-motion:reduce) { :is(.round-btn,.continue,.chapter-card,.segments button,.reading-tool,.nav-btn):active { transform:none; } }
     /* U6a 驗收修正（Claude Code 12-05）：章節插圖對準臉部 */
     .chapter-card .portrait img { object-position:50% 10%; transform:scale(1.9); transform-origin:50% 14%; }
-  </style>
+  /* U44：主頁相關頁面不顯示左下角紅色印章（jun 12-06） */
+body .shell::after{content:none;display:none}
+</style>
   <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>

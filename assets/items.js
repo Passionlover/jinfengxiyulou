@@ -14,6 +14,13 @@ function statOf(slot,tier){if(slot==='手')return '攻擊 +'+tier*10;if(slot==='
 const MATERIALS=[['狼皮',1],['羊皮',1],['精鐵',10]];
 // 名稱 → 部位／階數／兵器類型（庫房用）
 const INDEX={};Object.entries(WEAPONS).forEach(([t,a])=>a.forEach(([n,tier])=>INDEX[n]={slot:'手',tier,type:t}));Object.entries(ARMOR).forEach(([s,a])=>a.forEach(([n,tier])=>INDEX[n]={slot:s,tier}));MATERIALS.forEach(([n,tier])=>INDEX[n]={slot:'素材',tier});
+// 素材賣價（銅）：動物素材、人形怪掉落物沿用 4.0 的素材賣價表；令牌／腰牌類 4.0 為劇情道具，賣價 0（不可出售）。
+// 藥材、礦石為 6.0 新增（12-06 jun 定）：賣價 20～100 銅，落在 4.0 素材賣價範圍內。商店買價＝賣價×10（6.0 商店規則：售價為買價十分之一）。
+const MAT_SELL={"乾糧":40,"兔毛":20,"兔肉":60,"副寨令牌":0,"副谷令牌":0,"古磚":60,"大量碎銀":600,"寨主令牌":0,"山匪腰牌":0,"山賊令牌":0,"教頭令牌":0,"煞星令牌":0,"熊掌":300,"熊皮":120,"犬王項圈":360,"犬皮":40,"狐尾":40,"狐皮":40,"狼王毛皮":500,"狼皮":60,"狼骨":20,"猴毛":20,"獒牙":52,"獒皮":60,"獺皮":40,"碎銀":80,"羊皮":40,"羊角":20,"蛇皮":40,"蛇膽":100,"蟒皮":72,"谷主令牌":0,"谷底腰牌":0,"豬王獠牙":440,"豬皮":40,"貓皮":40,"野豬肉":60,"陵盜腰牌":0,"雕羽":40,"雕骨":20,"馬賊令牌":0,"鷲羽":40,"鷺羽":20,"鹿皮":60,"鹿角":80,"麻繩":0,"黑風寨令":0,"甘草":20,"當歸":40,"黃芪":60,"人參":100,"銅礦":40,"鐵礦":60,"銀礦":100};
+Object.keys(MAT_SELL).forEach(n=>{INDEX[n]=Object.assign(INDEX[n]||{slot:'素材',tier:1},{slot:'素材',price:MAT_SELL[n]})});
+// 藥材／礦石依任務等級分級（等級下限由低到高）：委託蒐集用
+const HERBS=[[1,'甘草'],[11,'當歸'],[21,'黃芪'],[31,'人參']],ORES=[[1,'銅礦'],[16,'鐵礦'],[31,'銀礦']];
+function tierItem(table,level){let n=table[0][1];table.forEach(([lo,name])=>{if(level>=lo)n=name});return n}
 function typeFor(weapon){return ROSTER_WEAPON[weapon]||null}
-window.Items={WEAPONS,WTYPE_ICON,ARMOR,MATERIALS,INDEX,listFor,statOf,typeFor};
+window.Items={WEAPONS,WTYPE_ICON,ARMOR,MATERIALS,INDEX,MAT_SELL,HERBS,ORES,tierItem,listFor,statOf,typeFor};
 })();

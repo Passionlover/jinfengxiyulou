@@ -14,5 +14,10 @@ function get(id){const s=load();return s[id]?{cap:s[id].cap,shards:s[id].shards}
 function set(id,v){const s=load();s[id]={cap:v.cap,shards:v.shards};try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function add(id,n){const v=get(id);v.shards+=n;set(id,v);return v}
 function costOf(v){return v.cap>=100?null:BREAK_COST[(v.cap-30)/10]}
-window.Shards={BREAK_COST,get,set,add,costOf};
+// 萬用碎片：已突破到 100 的角色，多餘碎片 10 片換 1 片；可用於任何角色突破（自己的碎片不夠時補上）
+const WILD_KEY='jfxyl6_wild';
+function wild(){const v=Number(localStorage.getItem(WILD_KEY));return Number.isFinite(v)?v:0}
+function setWild(n){try{localStorage.setItem(WILD_KEY,String(Math.max(0,n)))}catch(e){}}
+const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨'};
+window.Shards={BREAK_COST,get,set,add,costOf,wild,setWild,NAMES};
 })();
