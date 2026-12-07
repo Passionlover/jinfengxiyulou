@@ -7,6 +7,7 @@
  *   neigong2 特殊內功等級（15 級起的人形怪）、natkLv 動物天生攻擊等級；
  *   pool＝true 表示屬於一般怪物池（委託掉落、隨機遭遇用）；story＝true 表示主線劇情專用敵人（等級依章節指定，不進一般怪物池）；
  *   noData＝true 表示 4.0 本身也沒有這隻的原始資料（4.0 用「九圍＝min(20,等級)、搏擊＝等級」的後備值）；design＝主線專用等級與模板。
+ *   夜末虹／夜無柔：4.0 原標為動物，2026-12-07 jun 裁定為人形。
  */
 (function(){
 const MOBS={
@@ -77,8 +78,8 @@ const MOBS={
   "伏牛惡漢":{"lv":22,"cat":"humanoid","pool":true,"stats":{"str":18,"con":13,"agi":19,"cou":15,"will":19,"wis":19,"spr":19,"app":19,"luk":19},"skills":{"boji":23,"daofa":23,"neigong":22},"main":"daofa","mlv":23,"art":"怒牛破嶽刀Lv23","loot":[[45,"碎銀"],[3,"寒鋒刀"],[3,"藤甲"]],"equip":{"手":50,"身體":30,"頭":10,"足":10},"weapon":"刀","neigong2":21},
   "伏牛鐵衛":{"lv":23,"cat":"humanoid","pool":true,"stats":{"str":18,"con":13,"agi":19,"cou":15,"will":19,"wis":19,"spr":19,"app":19,"luk":19},"skills":{"boji":24,"daofa":24,"neigong":23},"main":"daofa","mlv":24,"art":"怒牛破嶽刀Lv24","loot":[[40,"碎銀"],[30,"乾糧"],[3,"寒鋒刀"],[3,"藤鞋"]],"equip":{"手":50,"身體":30,"頭":10,"足":10},"weapon":"刀","neigong2":22},
   "伏牛糧將":{"lv":24,"cat":"humanoid","pool":true,"stats":{"str":19,"con":14,"agi":18,"cou":16,"will":19,"wis":19,"spr":19,"app":18,"luk":18},"skills":{"boji":26,"daofa":26,"neigong":24},"main":"daofa","mlv":26,"art":"怒牛破嶽刀Lv26","loot":[[45,"碎銀"],[20,"教頭令牌"],[3,"寒鋒刀"],[3,"藤笠"]],"equip":{"手":50,"身體":30,"頭":10,"足":10},"weapon":"刀","neigong2":23},
-  "夜末虹":{"lv":41,"cat":"animal","pool":false,"stats":{"str":20,"will":20,"wis":20,"cou":20,"con":20,"spr":20,"app":20,"luk":20,"agi":20},"skills":{"boji":41},"main":"boji","mlv":41,"art":"搏擊格鬥Lv41","loot":[],"noData":true},
-  "夜無柔":{"lv":41,"cat":"animal","pool":false,"stats":{"str":20,"will":20,"wis":20,"cou":20,"con":20,"spr":20,"app":20,"luk":20,"agi":20},"skills":{"boji":41},"main":"boji","mlv":41,"art":"搏擊格鬥Lv41","loot":[],"noData":true},
+  "夜末虹":{"lv":41,"cat":"humanoid","pool":false,"stats":{"str":20,"will":20,"wis":20,"cou":20,"con":20,"spr":20,"app":20,"luk":20,"agi":20},"skills":{"boji":41},"main":"boji","mlv":41,"art":"搏擊格鬥Lv41","loot":[],"noData":true},
+  "夜無柔":{"lv":41,"cat":"humanoid","pool":false,"stats":{"str":20,"will":20,"wis":20,"cou":20,"con":20,"spr":20,"app":20,"luk":20,"agi":20},"skills":{"boji":41},"main":"boji","mlv":41,"art":"搏擊格鬥Lv41","loot":[],"noData":true},
   "柳家村惡霸":{"lv":2,"cat":"humanoid","pool":false,"stats":{"str":18,"con":13,"agi":19,"cou":15,"will":19,"wis":19,"spr":19,"app":19,"luk":19},"skills":{"boji":3,"daofa":3,"neigong":2},"main":"daofa","mlv":3,"art":"刀法Lv3","loot":[[40,"碎銀"],[20,"短刀"],[3,"野鍛刀"],[3,"棉帽"]],"equip":{"手":10,"身體":6,"頭":2,"足":2},"weapon":"刀","story":true,"design":{"template":"毛賊","level":2}},
   "攔路悍匪":{"lv":4,"cat":"humanoid","pool":false,"stats":{"str":18,"con":13,"agi":19,"cou":19,"will":15,"wis":19,"spr":19,"app":19,"luk":19},"skills":{"boji":5,"gunfa":5,"neigong":4},"main":"gunfa","mlv":5,"art":"棍法Lv5","loot":[[40,"碎銀"],[15,"山匪腰牌"],[3,"攔路棍"],[3,"棉甲"]],"equip":{"手":10,"身體":6,"頭":2,"足":2},"weapon":"棍","story":true,"design":{"template":"山匪","level":4}},
   "地痞混混":{"lv":7,"cat":"humanoid","pool":false,"stats":{"str":18,"con":13,"agi":19,"cou":15,"will":19,"wis":19,"spr":19,"app":19,"luk":19},"skills":{"boji":8,"daofa":8,"neigong":7},"main":"daofa","mlv":8,"art":"刀法Lv8","loot":[[40,"碎銀"],[20,"短刀"],[3,"野鍛刀"],[3,"棉帽"]],"equip":{"手":20,"身體":12,"頭":4,"足":4},"weapon":"刀","story":true,"design":{"template":"毛賊","level":7}},
