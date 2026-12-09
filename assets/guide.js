@@ -1,5 +1,5 @@
 /* 金風細雨樓 6.0｜新手流程與擁有角色（共用模組，2026-12-09 jun 定骨架）
- * 流程：序章 prologue → 編隊 formation → 大地圖 map → 西湖 xihu → 酒樓招募 tavern → 完成 done
+ * 流程：序章 prologue → 編隊 formation → 裝備 equip（12-09 jun）→ 大地圖 map → 西湖 xihu → 酒樓招募 tavern → 完成 done
  * 每完成一步存檔；中途離開回來接著目前步驟。流程中未到的分頁變灰，點了顯示「完成引導後開放」。
  * 存檔：
  *   jfxyl6_newbie_v1   {step, seen:[提示/劇情 id]}
@@ -10,12 +10,13 @@
  */
 (function () {
   const KEY = 'jfxyl6_newbie_v1', OWNED_KEY = 'jfxyl6_owned_v1', DEF_KEY = 'jfxyl6_default_team', TEAM_KEY = 'jfxyl6_teams';
-  const STEPS = ['prologue', 'formation', 'map', 'xihu', 'tavern', 'done'];
+  const STEPS = ['prologue', 'formation', 'equip', 'map', 'xihu', 'tavern', 'done'];
   const ALL_HEROES = ['nie', 'gu', 'wu', 'li', 'feng', 'luo', 'chu', 'lin'];
   const START_HEROES = ['chu', 'lin'];
   const PAGE = {
     prologue: 'story.html?guide=prologue#read',
     formation: 'roster.html#formation',
+    equip: 'roster.html#equip',
     map: 'map.html',
     xihu: 'map.html',
     tavern: 'tavern.html',
@@ -25,9 +26,15 @@
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
   function wipeAll() { Object.keys(localStorage).filter(k => k.startsWith('jfxyl6_')).forEach(k => localStorage.removeItem(k)); }
+  // 12-09 jun：起始裝備＝3 階兵器＋1 階頭／身體／足。林靜詩開局已穿好；楚流雲那套放庫房，由裝備教學帶玩家穿上
+  const START_ARMOR = { '頭': '布巾（第 1 階）', '身體': '布衣（第 1 階）', '足': '布鞋（第 1 階）' };
+  const START_SET = { chu: '野鍛刀（第 3 階）', lin: '野鍛指套（第 3 階）' };
+  const startEquip = id => { const e = { '手': { label: START_SET[id] } }; for (const s in START_ARMOR) e[s] = { label: START_ARMOR[s] }; return e; };
   function newGame() {
     wipeAll();
     write(KEY, { step: 'prologue', seen: [] });
+    write('jfxyl6_equip_v2', { lin: startEquip('lin') });
+    write('jfxyl6_inv', { '野鍛刀': 1, '布巾': 1, '布衣': 1, '布鞋': 1 });
     write(OWNED_KEY, START_HEROES.slice());
     write(TEAM_KEY, [{}, {}]);
     write(DEF_KEY, 0);
@@ -41,6 +48,22 @@
   if (params.get('newgame') === '1') newGame();
   else if (params.get('dev') === '1') devMode();
   else if (!localStorage.getItem(KEY)) newGame();
+  // 12-09：裝備教學上線前就過了這一步的舊存檔——楚、林身上補穿起始裝備（只補一次、不重跑教學；已自己換過的部位不動）
+  (function patchOldSave() {
+    const s = read(KEY, null); if (!s || s.eqStart) return;
+    s.eqStart = 1; write(KEY, s);
+    const eq = read('jfxyl6_equip_v2', {}) || {};
+    const fill = id => { const own = eq[id] || {}, base = startEquip(id); for (const slot in base) if (!own[slot]) own[slot] = base[slot]; eq[id] = own; };
+    if (STEPS.indexOf(s.step) > STEPS.indexOf('equip')) { fill('chu'); fill('lin'); }
+    else {
+      // 還在教學中（序章／編隊／裝備）的舊存檔：林靜詩補穿好；楚流雲沒穿的那幾件放進庫房，讓裝備教學照常進行
+      fill('lin');
+      const inv = read('jfxyl6_inv', {}) || {}, chu = eq.chu || {}, base = startEquip('chu');
+      for (const slot in base) if (!chu[slot]) { const n = base[slot].label.replace(/（第 \d+ 階）$/, ''); inv[n] = Math.max(inv[n] || 0, 1); }
+      write('jfxyl6_inv', inv);
+    }
+    write('jfxyl6_equip_v2', eq);
+  })();
 
   // 12-09 jun：初始只開第 1 隊，第 2 隊鎖定（解鎖條件待定）。測試用 ?teams=2 可暫時當成開 2 隊（只影響該頁）
   const TEAM_UNLOCKED = Math.min(6, Math.max(1, Number(params.get('teams')) || 1));

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><script src="assets/prefs.js?v=20261209q"></script>
+<head><script src="assets/prefs.js?v=20261209z"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>金風細雨樓 · 山道交鋒</title>
-<script src="assets/guide.js?v=20261209q"></script><script src="assets/wallet.js?v=20261209q"></script>
-<script src="assets/story_trials.js?v=20261209q"></script>
+<script src="assets/guide.js?v=20261209z"></script><script src="assets/wallet.js?v=20261209z"></script>
+<script src="assets/story_trials.js?v=20261209z"></script>
 <!-- T1c: portrait battlefield HUD, matte cinnabar and celadon. -->
 <style>
 :root{color-scheme:dark;--ink:#252925;--paper:#ded6bf;--teal:#779e91;--red:#8a4a3c;--bronze:#8a6a3a;--appw:min(390px,100vw);--apph:min(844px,100dvh);--cell:min(calc((var(--appw) - 24px)/5),calc((var(--apph) - 178px)/7),80px);--cellh:clamp(var(--cell),calc((var(--apph) - 178px)/7),calc(var(--cell) * 1.35))}
@@ -95,10 +95,10 @@
 <section class="overlay result leave-dialog" id="leave" hidden role="alertdialog" aria-modal="true" aria-label="脫離戰鬥"><span class="seal">脫離</span><h2>脫離戰鬥</h2><p>放棄此役並離開戰場？<br>本次戰鬥不計勝負，進度不會保留。</p><div class="result-btns"><button id="leave-cancel">繼續戰鬥</button><button id="leave-ok" class="danger">確定脫離</button></div></section>
 
 </main>
-<script src="assets/items.js"></script>
-<script src="assets/progress.js"></script>
-<script src="assets/hero_stats.js"></script>
-<script src="assets/combat_stats.js"></script>
+<script src="assets/items.js?v=20261209z"></script>
+<script src="assets/progress.js?v=20261209z"></script>
+<script src="assets/hero_stats.js?v=20261209z"></script>
+<script src="assets/combat_stats.js?v=20261209z"></script>
 <script src="assets/mob_data.js?v=20261208a"></script>
 <script>
 const ICON={auto:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6.5A5.2 5.2 0 0 0 3.6 4.6M3 9.5a5.2 5.2 0 0 0 9.4 1.9"/><path d="M13.2 2.6v3.9H9.3M2.8 13.4V9.5h3.9"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>',play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8c0 .6.6.9 1.1.6l8.3-5.4a.7.7 0 0 0 0-1.2L5.6 2c-.5-.3-1.1 0-1.1.6z"/></svg>',fast:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.2v9.6c0 .5.6.8 1 .5L8 9V12.8c0 .5.6.8 1 .5l6-4.8a.6.6 0 0 0 0-1L9 2.7c-.4-.3-1 0-1 .5V7L2.5 2.7c-.4-.3-1 0-1 .5z"/></svg>'};
@@ -207,7 +207,7 @@ const UNIT_DATA_RAW = [
   {id:'nie',name:'聶寒',side:'ally',weapon:'槍',range:2,sprite:'nie_back',tint:'none',x:2,y:4,skill:'軍槍訣',ultName:'摧鋒裂軍陣',passives:['定心訣','穿陣步']},
  {id:'gu',name:'顧曉陽',side:'ally',weapon:'劍',range:1,sprite:'nie_back',tint:'hue-rotate(40deg) saturate(.7)',x:3,y:4},
  {id:'wu',name:'無心',side:'ally',weapon:'棍',range:2,sprite:'nie_back',tint:'hue-rotate(100deg) saturate(.55)',x:1,y:4},
- {id:'luo',name:'洛軒',side:'ally',weapon:'無（其他）',range:1,sprite:'nie_back',tint:'hue-rotate(180deg) saturate(.65)',x:2,y:6},
+ {id:'luo',name:'洛軒',side:'ally',weapon:'指套',range:1,sprite:'nie_back',tint:'hue-rotate(180deg) saturate(.65)',x:2,y:6},
  {id:'feng',name:'封玄',side:'ally',weapon:'劍',range:1,sprite:'nie_back',tint:'hue-rotate(230deg) saturate(.6)',x:4,y:5},
  {id:'li',name:'厲雨',side:'ally',weapon:'短刃',range:1,sprite:'nie_back',tint:'hue-rotate(290deg) saturate(.75)',x:0,y:5},
   {id:'chu',name:'楚流雲',side:'ally',weapon:'刀',range:1,sprite:'nie_back',tint:'none',x:0,y:6},
@@ -385,7 +385,7 @@ function simulate(n,{auto=true}={},seed=1,placement=DEFAULT_PLACEMENT){if(!Numbe
 
 // Presentation adapter: simulation above never reads document, window, clocks or animation state.
 let initialSeed=(()=>{const raw=new URLSearchParams(window.location.search).get('seed');return raw!==null&&raw.trim()!==''&&Number.isFinite(Number(raw))?Number(raw)>>>0:(Date.now()^Math.floor(Math.random()*4294967296))>>>0;})();
-let state=makeState(initialSeed,formationPlacement()),selected=null,rangeVisible=false,attackMode=false,auto=!!(window.Prefs&&Prefs.get('auto'))&&!(IS_STAGE&&Guide.active()),paused=false,speed=window.Prefs&&Prefs.get('speed')===2?2:1,busy=false,job=null,dying=null,damageView=null,idleTime=0,previousTime=null,formationSelected=null,stageIntroDone=false,stageOutroStarted=false,stageOutroDone=false,lastTutorialActor=null,lastTutorialCount=-1;
+let state=makeState(initialSeed,formationPlacement()),selected=null,rangeVisible=false,attackMode=false,auto=(URL_PARAMS.has('auto')?URL_PARAMS.get('auto')==='1':!!(window.Prefs&&Prefs.get('auto')))&&!(IS_STAGE&&Guide.active()),paused=false,speed=URL_PARAMS.has('spd')?(URL_PARAMS.get('spd')==='2'?2:1):(window.Prefs&&Prefs.get('speed')===2?2:1),busy=false,job=null,dying=null,damageView=null,idleTime=0,previousTime=null,formationSelected=null,stageIntroDone=false,stageOutroStarted=false,stageOutroDone=false,lastTutorialActor=null,lastTutorialCount=-1;
 const $=id=>document.getElementById(id);
 const nodes={};for(const id of ['cells','pieces','board','queue','count','auto','pause','speed','phase','stats','hint','effects','result','outcome','summary','paused','martial','martial-name','martial-state','martial-banner'])nodes[id]=$(id);
 const app=document.querySelector('.app'),waveTitle=$('wave-title'),formation=$('formation'),formationTray=$('formation-tray'),formationStart=$('formation-start');
@@ -438,7 +438,7 @@ function render(){
   const def=showKey?SKILL_DEFS[spriteKey(u)]:null,ultimate=showKey&&!!def.ult&&u.rage>=MARTIAL.rageMax&&u.skillCd<=0;
  nodes.martial.classList.toggle('ultimate-ready',ultimate);nodes.martial.setAttribute('aria-pressed',String(attackMode));
    nodes['martial-name'].textContent=ultimate?def.ult.name:(def?.art||'武學');nodes['martial-state'].textContent=status(u,'seal')?'封穴':u?.skillCd>0?'冷卻 '+cooldownActions(u):ultimate?'絕學':'可施放';
- nodes.count.textContent=state.count;nodes.auto.innerHTML=ICON.auto+'<span>AUTO</span>';nodes.auto.setAttribute('aria-pressed',String(auto));nodes.pause.innerHTML=paused?ICON.play:ICON.pause;nodes.pause.setAttribute('aria-pressed',String(paused));nodes.speed.innerHTML=ICON.fast+'<span>×'+speed+'</span>';nodes.paused.hidden=!paused;nodes.pause.setAttribute('aria-label',paused?'繼續':'暫停');
+ nodes.count.textContent=state.count;nodes.auto.innerHTML=ICON.auto+'<span>AUTO</span>';nodes.auto.setAttribute('aria-pressed',String(auto));nodes.pause.innerHTML=paused?ICON.play:ICON.pause;nodes.pause.setAttribute('aria-pressed',String(paused));if(nodes.speed.dataset.shown!==String(speed)){nodes.speed.dataset.shown=String(speed);nodes.speed.innerHTML=ICON.fast+'<span>×'+speed+'</span>';}nodes.paused.hidden=!paused;nodes.pause.setAttribute('aria-label',paused?'繼續':'暫停');
   nodes.phase.textContent=state.phase==='ended'?'結算':IS_STAGE&&state.phase==='setup'?'戰前':u?.side==='ally'?'我方行動':'敵方行動';
   for(const cell of nodes.cells.children){const x=Number(cell.dataset.x),y=Number(cell.dataset.y),choice=manual&&attackMode?skillAim(state,u,x,y):null;cell.classList.toggle('move',reachable.some(p=>p.x===x&&p.y===y));cell.classList.toggle('target',aim.some(v=>v.x===x&&v.y===y));cell.classList.toggle('in-range',!attackMode&&(rangeVisible||manual)&&state.phase==='battle'&&u&&inRange(u,{x,y},attackRange(u)));const occupant=at(state,x,y);cell.classList.toggle('skill-range',!!choice);cell.classList.toggle('skill-enemy',!!choice&&!!occupant&&occupant.side!==u.side);cell.dataset.direction=choice?.direction?DIRECTIONS.find(d=>d.id===choice.direction).label:'';cell.setAttribute('aria-label',`R${y+1} 第${x+1}欄${occupant?' '+occupant.name:''}${choice?' 施放':''}`);}
  nodes.pieces.replaceChildren();pieceNodes.clear();
@@ -456,7 +456,7 @@ function render(){
   nodes.hint.textContent=IS_STAGE&&state.phase==='setup'?'':state.phase==='ended'?'此役已終，可再戰一次。':paused?'已暫停，按繼續恢復行動。':busy?'交鋒中…':u?.side==='enemy'?'敵方正在判斷形勢…':auto?'自動行動中，可隨時關閉 AUTO。':state.afterActionMove?'可再移動一次，點自己結束':state.moved?'點朱砂框敵人出招，或待機。':'點青瓷格移動，點朱砂框敵人出招，點自己待機。';
   if(manual&&attackMode)nodes.hint.textContent=(sk=>(sk.shape==='single'?'點亮起的目標施放':'點選方向施放')+(sk.name||sk.art)+'，再按一次取消')(activeSkill(u));nodes.hint.title=nodes.hint.textContent;
  
-   nodes.result.hidden=state.phase!=='ended'||(IS_STAGE&&state.winner==='ally'&&!stageOutroDone);if(state.phase==='ended'){nodes.outcome.textContent=state.winner==='ally'?'勝利':'敗北';if(state.winner==='ally'&&!state.expAwarded){state.expAwarded=true;const mult=l=>l<=10?2.5:l<=40?2:l<=70?1.5:1,gain=Math.round(state.units.filter(v=>v.side==='enemy').reduce((a,v)=>a+v.level*mult(v.level),0));state.expGain=gain;state.expLines=state.units.filter(v=>v.side==='ally').map(v=>{const e=Progress.addExp(v.id,gain);return v.name+' +'+e.gained+(e.ups?'，升到 Lv'+e.level:'')});}if(IS_STAGE&&state.winner==='ally'&&!stageOutroStarted){stageOutroStarted=true;const trials=readTrials(),cleared=new Set(trials[STAGE_NAME]?.cleared||[]);const firstWin=!cleared.has(stageSeg);HeroTie.earn(firstWin?HeroTie.RATE.battleFirst:HeroTie.RATE.battleRepeat);cleared.add(stageSeg);trials[STAGE_NAME]={...(trials[STAGE_NAME]||{}),cleared:[...cleared].sort(),last:stageSeg};localStorage.setItem(TRIAL_KEY,JSON.stringify(trials));stageOutro(stageSeg,true).then(()=>{stageOutroDone=true;if(GUIDE_XIHU&&stageSeg===3)Guide.advance('tavern');render();stageTutorial('victory');});}nodes.summary.textContent=`行動 ${state.count} 次｜我方存活 ${alive(state).filter(v=>v.side==='ally').length}/${state.units.filter(v=>v.side==='ally').length}｜敵方存活 ${alive(state).filter(v=>v.side==='enemy').length}/${state.units.filter(v=>v.side==='enemy').length}`+(state.expLines?`｜經驗 ${state.expLines.join('、')}`:'');if(IS_STAGE){stageResultButtons();$('retry').hidden=state.winner==='ally'&&GUIDE_XIHU;$('exit-btn').textContent=state.winner==='ally'?(GUIDE_XIHU&&stageSeg===3?'回到本樓':'回到歷練'):'離開戰場';$('exit-btn').hidden=GUIDE_XIHU&&state.winner==='ally'&&stageSeg<3;if(state.winner==='ally'){const btn=$('exit-btn');const next=$('next-stage');if(stageSeg<3&&!next){const b=document.createElement('button');b.id='next-stage';b.textContent='下一段';b.addEventListener('click',()=>location.href=`tactics.html?stage=${STAGE_NAME}&seg=${stageSeg+1}`);btn.before(b);}}}}
+   nodes.result.hidden=state.phase!=='ended'||(IS_STAGE&&state.winner==='ally'&&!stageOutroDone);if(state.phase==='ended'){nodes.outcome.textContent=state.winner==='ally'?'勝利':'敗北';if(state.winner==='ally'&&!state.expAwarded){state.expAwarded=true;const mult=l=>l<=10?2.5:l<=40?2:l<=70?1.5:1,gain=Math.round(state.units.filter(v=>v.side==='enemy').reduce((a,v)=>a+v.level*mult(v.level),0));state.expGain=gain;state.expLines=state.units.filter(v=>v.side==='ally').map(v=>{const e=Progress.addExp(v.id,gain);return v.name+' +'+e.gained+(e.ups?'，升到 Lv'+e.level:'')});}if(IS_STAGE&&state.winner==='ally'&&!stageOutroStarted){stageOutroStarted=true;const trials=readTrials(),cleared=new Set(trials[STAGE_NAME]?.cleared||[]);const firstWin=!cleared.has(stageSeg);HeroTie.earn(firstWin?HeroTie.RATE.battleFirst:HeroTie.RATE.battleRepeat);cleared.add(stageSeg);trials[STAGE_NAME]={...(trials[STAGE_NAME]||{}),cleared:[...cleared].sort(),last:stageSeg};localStorage.setItem(TRIAL_KEY,JSON.stringify(trials));stageOutro(stageSeg,true).then(()=>{stageOutroDone=true;if(GUIDE_XIHU&&stageSeg===3)Guide.advance('tavern');render();stageTutorial('victory');});}nodes.summary.textContent=`行動 ${state.count} 次｜我方存活 ${alive(state).filter(v=>v.side==='ally').length}/${state.units.filter(v=>v.side==='ally').length}｜敵方存活 ${alive(state).filter(v=>v.side==='enemy').length}/${state.units.filter(v=>v.side==='enemy').length}`+(state.expLines?`｜經驗 ${state.expLines.join('、')}`:'');if(IS_STAGE){stageResultButtons();$('retry').hidden=state.winner==='ally';$('exit-btn').textContent=state.winner==='ally'?(GUIDE_XIHU&&stageSeg===3?'回到本樓':'回到歷練'):'離開戰場';$('exit-btn').hidden=GUIDE_XIHU&&state.winner==='ally'&&stageSeg<3;if(state.winner==='ally'){const btn=$('exit-btn');const next=$('next-stage');if(stageSeg<3&&!next){const b=document.createElement('button');b.id='next-stage';b.textContent='下一段';b.addEventListener('click',()=>location.href=`tactics.html?stage=${STAGE_NAME}&seg=${stageSeg+1}&auto=${auto?1:0}&spd=${speed}`);btn.before(b);}}}}
    updateFormation();syncTutorialTargets();
  if(job?.update)job.update(Math.min(1,job.elapsed/job.duration));
   flushEffects(state);
@@ -657,7 +657,7 @@ nodes.martial.addEventListener('click',()=>{const u=current(state);if(paused||bu
 nodes.auto.addEventListener('click',()=>{auto=!auto;attackMode=false;render();kickAI();});
 nodes.pause.addEventListener('click',()=>{paused=!paused;render();if(!paused)kickAI();});
 nodes.speed.addEventListener('click',()=>{speed=speed===1?2:1;render();});
-$('retry').addEventListener('click',()=>IS_STAGE&&state.winner==='ally'?location.reload():resetBattle());
+$('retry').addEventListener('click',()=>resetBattle());
 function tick(now){const dt=previousTime===null?0:Math.min(80,Math.max(0,now-previousTime));previousTime=now;if(!paused){advanceFx(dt*speed);idleTime+=dt*speed;if(job){const running=job;running.elapsed+=dt*speed;const t=Math.min(1,running.elapsed/running.duration);if(running.update)running.update(t);if(t>=1){job=null;running.done();}}else{for(const v of alive(state))setPose(v,idlePose());kickAI();}}window.requestAnimationFrame(tick);}
  window.__tactics={previewCutin:(id,name)=>playCutin({id},name||'測試絕學',()=>{}),getState:()=>JSON.parse(JSON.stringify({...state,auto,paused,speed,busy,attackMode,rangeVisible,selected})),setSeed:n=>{if(!Number.isFinite(Number(n)))throw new TypeError('種子必須是有限數字');initialSeed=Number(n)>>>0;state.seed=initialSeed;state.rng=initialSeed;return initialSeed;},setMartialLevel:(id,kind,n)=>{const result=setMartialLevel(id,kind,n),u=state.units.find(u=>u.id===id);if(u){const old=u.maxHp;u.maxHp=maxHp(u);u.hp=Math.min(u.maxHp,u.hp+u.maxHp-old);}render();return result;},sim:(n,options)=>simulate(n,options,initialSeed,DEFAULT_PLACEMENT),popDamage,popHeal,popCombo,popStatus,demoFx};
   if(IS_STAGE&&Guide.active())Guide.lock($('auto'));

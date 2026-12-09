@@ -10,14 +10,14 @@
 (function(){
 const BASE_SKILLS={qingxu:['spr','wis',.4],daofa:['str','cou',1.5],jianfa:['str','agi',1.5],anqi:['agi','will',1],boji:['str','con',1.5],gunfa:['str','will',1.5],cishu:['agi','cou',1.2],dianxue:['agi','wis',1],qiangfa:['str','cou',1.5],gongshu:['agi','will',1.2],bianfa:['agi','spr',1.3],yinlu:['spr','wis',1]};
 const SKILL={nie:'qiangfa',gu:'jianfa',wu:'gunfa',luo:'dianxue',feng:'jianfa',li:'cishu',chu:'daofa',lin:'dianxue'};
-const WEAPON={nie:'槍',gu:'劍',wu:'棍',luo:'無（其他）',feng:'劍',li:'短刃',chu:'刀',lin:'指套'};
+const WEAPON={nie:'槍',gu:'劍',wu:'棍',luo:'指套',feng:'劍',li:'短刃',chu:'刀',lin:'指套'};
 const MOVE_RANGE={nie:[1,2],gu:[1,1],wu:[1,2],luo:[1,1],feng:[1,1],li:[2,1],chu:[1,1],lin:[1,1]};
 const EQ_KEY='jfxyl6_equip_v2',SLOTS=['頭','手','身體','足','飾品'];
-// 未換過裝時的起始裝備（綿帽第 2 階、該兵器類型第 3 階、夾襖第 2 階）
-function equipBase(weapon){const w=Items.listFor('手',weapon);return {'頭':'綿帽（第 2 階）','手':w.length?w[2][0]+'（第 3 階）':'','身體':'夾襖（第 2 階）','足':'','飾品':''}}
-function equipLabels(id,weapon){let all={};try{all=JSON.parse(localStorage.getItem(EQ_KEY)||'{}')||{}}catch(e){}const base=equipBase(weapon||WEAPON[id]),own=all[id]||{},out={};SLOTS.forEach(s=>{out[s]=s in own?(own[s]?own[s].label:''):base[s]});return out}
+// 12-09 jun：新角色沒有任何裝備，只有兵器欄拿該兵器類型的新手兵器（攻擊 1）；兵器欄卸下後回到新手兵器
+function equipBase(weapon){return {'頭':'','手':Items.noviceFor(weapon),'身體':'','足':'','飾品':''}}
+function equipLabels(id,weapon){let all={};try{all=JSON.parse(localStorage.getItem(EQ_KEY)||'{}')||{}}catch(e){}const base=equipBase(weapon||WEAPON[id]),own=all[id]||{},out={};SLOTS.forEach(s=>{out[s]=own[s]?own[s].label:(s==='手'||!(s in own)?base[s]:'')});return out}
 // 4.0：兵器攻擊＝階×10；頭／足防禦＝階×2；身體防禦＝階×6
-function equipNumbers(id,weapon){const lab=equipLabels(id,weapon);let atk=0,def=0;SLOTS.forEach(s=>{const name=(lab[s]||'').split('（')[0],it=Items.INDEX[name];if(!it)return;if(s==='手')atk+=it.tier*10;else if(s==='身體')def+=it.tier*6;else if(s==='頭'||s==='足')def+=it.tier*2});return {atk,def}}
+function equipNumbers(id,weapon){const lab=equipLabels(id,weapon);let atk=0,def=0;SLOTS.forEach(s=>{const name=(lab[s]||'').split('（')[0],it=Items.INDEX[name];if(!it)return;if(s==='手')atk+=it.novice?Items.NOVICE_ATK:it.tier*10;else if(s==='身體')def+=it.tier*6;else if(s==='頭'||s==='足')def+=it.tier*2});return {atk,def}}
 // 武學氣血加成（與戰鬥頁一致）：聶寒輔助武學 10%；無心輔助武學 30 級起 10%；楚流雲樓憬心訣 12%（12-08，戰鬥頁待技能實作時接上）；隨輔助武學等級微增
 function hpBonus(id,auxLevel){const lv=auxLevel||1;if(id==='nie')return .1*(1+lv/200);if(id==='wu'&&lv>=30)return .1*(1+lv/200);if(id==='chu')return .12*(1+lv/200);return 0}
 function maxHp(id,level,stats,auxLevel){return Math.round((60+stats.con*6+level*8)*(1+hpBonus(id,auxLevel)))}

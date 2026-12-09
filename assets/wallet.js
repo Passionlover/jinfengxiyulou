@@ -1,5 +1,5 @@
 /* 金風細雨樓 6.0｜持有金額（商店、酒樓共用）
- * 單位：銅；1 金＝10,000 銅。
+ * 單位：銅；1 銀＝1,000 銅，1 金＝10 銀＝10,000 銅（照 4.0）。
  * 商店購買扣錢、出售加錢（買價十分之一）。酒樓招募不用錢，改用英雄帖（12-09 jun 定）。
  * 存在瀏覽器 localStorage「jfxyl6_money」。起始 1 金（12-09 jun 定，原 12 金 3,400 銅）。
  */
@@ -9,7 +9,7 @@ function get(){const v=Number(localStorage.getItem(KEY));return Number.isFinite(
 function set(v){try{localStorage.setItem(KEY,String(Math.max(0,Math.round(v))))}catch(e){}refresh()}
 function spend(c){const v=get();if(v<c)return false;set(v-c);return true}
 function earn(c){set(get()+c)}
-function fmt(copper){const g=Math.floor(copper/10000),r=copper%10000;return g?(r?g+' 金 '+r.toLocaleString('zh-TW')+' 銅':g+' 金'):copper.toLocaleString('zh-TW')+' 銅'}
+function fmt(copper){const t=Math.max(0,Math.floor(copper||0)),g=Math.floor(t/10000),s=Math.floor(t%10000/1000),c=t%1000,p=[];if(g)p.push(g+' 金');if(s)p.push(s+' 銀');if(c||!p.length)p.push(c.toLocaleString('zh-TW')+' 銅');return p.join(' ')} // 12-09 照 4.0：1 金＝10 銀，1 銀＝1,000 銅
 // 頁面上所有標 data-wallet 的元素自動顯示目前金額
 function refresh(){document.querySelectorAll('[data-wallet]').forEach(e=>e.textContent=fmt(get()))}
 window.Wallet={get,spend,earn,fmt,refresh};

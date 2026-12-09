@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><script src="assets/prefs.js?v=20261209q"></script>
+<head><script src="assets/prefs.js?v=20261209z"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>角色 · 金風細雨樓</title>
@@ -291,6 +291,12 @@
     .dialog-option { border:1px solid #806342; border-radius:4px; background:#28190f; padding:9px; color:#f0dec0; text-align:left; }
     .dialog-option.selected { border-color:#d7b87f; background:#604129; }
     .dialog-option small { display:block; color:#cbb695; margin-top:3px; }
+    .eq-desc { display:block; margin-top:4px; color:#bfae8f; font:12.5px/1.6 var(--serif); }
+    .eq-now .eq-desc { margin-top:3px; }
+    .eq-up { color:#9fc39a; } .eq-down { color:#d68b74; }
+    /* 換裝選項：名稱、數值、說明上下排（12-09） */
+    .dialog-option.eq-pick { display:block; } .dialog-option.eq-pick > span { display:block; font-weight:700; } .dialog-option.eq-pick small { display:block; }
+    .eq-now small.eq-desc { display:block; }
     .dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
     @media(max-width:370px){ .roster-card {gap:7px;padding:8px;} .formation-inner{padding-inline:7px;} .formation-grid{gap:3px;} .candidate-list{gap:3px;} .formation-cell img,.candidate img{width:27px;height:27px;} .formation-cell{height:58px;} }
     /* U5: 墨、紫檀、古銅與絹的嵌框名冊 */
@@ -1056,26 +1062,26 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 
   <div class="dialog-backdrop" id="dialog" hidden><div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="dialog-actions"><button class="small-btn" id="dialog-close" type="button">關閉</button><button class="metal-btn" id="dialog-confirm" type="button" hidden>確定</button></div></div></div>
 
-  <script src="assets/guide.js?v=20261209q"></script>
-<script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','xihu']:['formation'])){}}</script>
-<script src="assets/hero_stats.js"></script>
-<script src="assets/portrait_crop.js"></script>
-  <script src="assets/shards.js"></script>
-  <script src="assets/items.js"></script>
-  <script src="assets/inventory.js"></script>
+  <script src="assets/guide.js?v=20261209z"></script>
+<script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
+<script src="assets/hero_stats.js?v=20261209z"></script>
+<script src="assets/portrait_crop.js?v=20261209z"></script>
+  <script src="assets/shards.js?v=20261209z"></script>
+  <script src="assets/items.js?v=20261209z"></script><script src="assets/item_desc.js?v=20261209z"></script>
+  <script src="assets/inventory.js?v=20261209z"></script>
 <script src="assets/mob_data.js?v=20261208a"></script>
-<script src="assets/progress.js"></script>
-<script src="assets/wallet.js?v=20261209q"></script>
-<script src="assets/dispatch.js?v=20261209q"></script>
-<script src="assets/combat_stats.js"></script>
+<script src="assets/progress.js?v=20261209z"></script>
+<script src="assets/wallet.js?v=20261209z"></script>
+<script src="assets/dispatch.js?v=20261209z"></script>
+<script src="assets/combat_stats.js?v=20261209z"></script>
 
-<script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','xihu']:['formation'])){}}</script>
+<script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
   <script>
     const people = [
       {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.jpg',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
       {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.jpg',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle'},
       {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.jpg',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle'},
-      {id:'luo',name:'洛軒',school:'藥王居',weapon:'無（其他）',portrait:'portrait_luo.jpg',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
+      {id:'luo',name:'洛軒',school:'藥王居',weapon:'指套',portrait:'portrait_luo.jpg',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
       {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.png',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle'},
       {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle'},
       {id:'chu',name:'楚流雲',school:'金風細雨樓',weapon:'刀',portrait:'portrait_chu.jpg',face:{x:50,y:22,s:2.3},attack:'風沙刀法（攻）',ultimate:'風塵歸刀',defense:'風沙刀法（格）',support:'樓憬心訣',cooldown:2,status:'idle'},
@@ -1127,7 +1133,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
     function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'角色';if(next==='formation')renderFormation();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);recrop();}
     function gradeFor(p){const sum=Object.values(p.stats).reduce((a,b)=>a+b,0);return sum>=125?'絕':sum>=115?'精':sum>=105?'良':'凡';}
-    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="card"></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
+    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.dataset.id=p.id;btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="card"></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
     function renderDetail(){const p=people[selectedPerson],combatValues=CombatStats.summary(p.id,p.stats,p.weapon);$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪" data-pid="${p.id}" data-spec="hero">`+(p.status==='training'?`<div class="training-veil"><span class="tv-seal">閉關</span><span class="tv-line">修煉 ${escapeHtml(TRAIN[p.id]?.skill||'')}　<span data-train="${p.id}">${fmtElapsed(Date.now()-(TRAIN[p.id]?.start||Date.now()))}</span></span></div>`:'');$('#hero-name').textContent=p.name;renderLevel(p);$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();const eqAdd=eqBonus(p);Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');const a=eqAdd[key]||0;li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]+a}${a?`<em class="eq-add">+${a}</em>`:''}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);renderBreak(p);recrop();}
     function skillRows(p){const T=SKILL_TEXT[p.id];const cur=(arr)=>arr?arr[0][1]+(arr.length>1?'（Lv30、Lv50 再解鎖新效果）':''):'效果設計中';return [['攻',p.attack,T.atk.sum],['絕',p.ultimate,T.ult.sum+'・冷卻 '+p.cooldown+' 次出手'],['防',p.defense,cur(T.def)],['輔',p.support,cur(T.aux)]];}
     function renderSkills(p){const T=SKILL_TEXT[p.id],lv=1;const tiers=arr=>arr?'<ul class="tiers">'+arr.map(([l,t,g])=>{const n=parseInt(l.slice(2)),on=lv>=n;return `<li class="${on?'on':'off'}"><b>${l}</b><span>${escapeHtml(t)}${g?'<i class="grow">隨武學等級提升效果強度</i>':''}</span>${on?'':'<em class="lock">未解鎖</em>'}</li>`}).join('')+'</ul>':'';const box=make('div','sk-scroll');box.innerHTML=`<section class="d-card"><h3>武學<small>目前武學等級 Lv${lv}</small></h3><div class="d-skill"><div class="ds-head"><i>攻</i><b>${escapeHtml(p.attack)}</b></div><p>${escapeHtml(T.atk.sum)}</p></div><div class="d-skill"><div class="ds-head"><i>絕</i><b>${escapeHtml(p.ultimate)}</b><small>冷卻 ${p.cooldown} 次出手</small></div><p>${escapeHtml(T.ult.sum)}</p></div><div class="d-skill"><div class="ds-head"><i>防</i><b>${escapeHtml(p.defense)}</b></div>${tiers(T.def)}</div><div class="d-skill"><div class="ds-head"><i>輔</i><b>${escapeHtml(p.support)}</b></div>${tiers(T.aux)}</div></section>`;$('#panel-skills').replaceChildren(box);renderTrainBar(p);}
@@ -1136,7 +1142,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function equipBase(p){return CombatStats.equipBase(p.weapon);}
     const EQ_KEY='jfxyl6_equip_v2';let EQ=(()=>{try{return JSON.parse(localStorage.getItem(EQ_KEY)||'{}')||{}}catch(e){return {}}})();
     function saveEq(){try{localStorage.setItem(EQ_KEY,JSON.stringify(EQ))}catch(e){}}
-    function equipmentFor(p){const base=equipBase(p),own=EQ[p.id]||{},out={};slots.forEach(s=>{out[s]=s in own?(own[s]?own[s].label:''):base[s]});return out;}
+    function equipmentFor(p){const base=equipBase(p),own=EQ[p.id]||{},out={};slots.forEach(s=>{out[s]=own[s]?own[s].label:(s==='手'||!(s in own)?base[s]:'')});return out;}
     function eqBonus(p){return {};} // 商店一般品沒有九圍加成（4.0）；稀有掉落品的加成之後再接
     // 突破：消耗碎片解鎖等級上限 +10（30→100）。12-06 jun 定 A 案：每階 2、3、5、8、12、16、20，共 66 片
     const {BREAK_COST}=Shards;
@@ -1149,7 +1155,8 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function closeDialog(){$('#dialog').hidden=true;dialogAction=null;}
     function openReplace(kind,name){const body=make('div');body.innerHTML=`<p>同門派可替換武學・${kind}</p><div class="dialog-options"><div class="dialog-option">${escapeHtml(name)}<small>已裝備</small></div></div><p class="sample-label">其他同門派武學可從委託任務取得</p>`;openDialog('替換武學',body);}
     function openTraining(){const p=people[selectedPerson];const picks=[['攻',p.attack],['防',p.defense],['輔',p.support]];let choice=0;const body=make('div','train-pick');body.innerHTML='<p class="tp-lead">選一門武學專心修煉，熟練度會隨閉關時間累積。</p><div class="dialog-options"></div><p class="sample-label">閉關期間可離線；閉關中的角色不能出戰，隨時可結束。</p>';const options=body.querySelector('.dialog-options');picks.forEach(([kind,name],i)=>{const btn=make('button','dialog-option tp-opt'+(i===0?' selected':''));btn.type='button';btn.innerHTML=`<span class="slot-label">${kind}</span><span class="tp-name">${escapeHtml(name)}<small>熟練度 40%</small></span><span class="tp-check" aria-hidden="true">✓</span>`;btn.addEventListener('click',()=>{choice=i;options.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('selected',j===i));});options.append(btn);});openDialog('閉關修煉',body,'開始閉關',()=>{TRAIN[p.id]={skill:picks[choice][1],start:Date.now()};saveTrain();p.status='training';closeDialog();toast('開始閉關：'+picks[choice][1]);renderDetail();renderRoster();});}
-    function openEquipment(p,slot){const body=make('div');const note=make('p','sample-label',slot==='手'?'庫房中同種的兵器':slot==='飾品'?'':'庫房中的'+slot+'部位裝備');body.append(note);const options=make('div','dialog-options');const wt=Items.typeFor(p.weapon);const items=Inventory.list().filter(x=>x.slot===slot&&(slot!=='手'||x.type===wt)).sort((a,b)=>a.tier-b.tier);const cur=equipmentFor(p)[slot];const curName=cur?cur.replace(/（第 \d+ 階）$/,''):'';if(cur){const now=make('p','eq-now');now.innerHTML=`目前裝備：<b>${escapeHtml(curName)}</b>`;body.insertBefore(now,note);}if(!items.length)body.append(make('p','empty',slot==='飾品'?'庫房沒有飾品；飾品可從劇情、奇遇與歷練掉落取得':slot==='手'&&!wt?'此角色沒有可更換的兵器':'庫房沒有可換的裝備，可到商店購買'));else items.forEach(x=>{const stat=Items.statOf(slot,x.tier);const item=make('button','dialog-option eq-pick');item.type='button';item.innerHTML=`<span>${x.name}・第 ${x.tier} 階</span><small>${stat}・庫房 ${x.qty}</small>`;item.addEventListener('click',()=>{if(!Inventory.remove(x.name))return;if(curName)Inventory.add(curName);(EQ[p.id]=EQ[p.id]||{})[slot]={label:x.name+'（第 '+x.tier+' 階）'};saveEq();closeDialog();renderDetail();toast('已裝備 '+x.name+(curName?'，'+curName+' 放回庫房':''));});options.append(item);});if(cur){const off=make('button','dialog-option eq-pick eq-off');off.type='button';off.innerHTML='<span>卸下裝備</span><small>放回庫房</small>';off.addEventListener('click',()=>{Inventory.add(curName);(EQ[p.id]=EQ[p.id]||{})[slot]=null;saveEq();closeDialog();renderDetail();toast(curName+' 已卸下，放回庫房');});options.append(off);}body.append(options);openDialog(slot+'部位裝備',body);}
+    function openEquipment(p,slot){const body=make('div');const note=make('p','sample-label',slot==='手'?'庫房中同種的兵器':slot==='飾品'?'':'庫房中的'+slot+'部位裝備');body.append(note);const options=make('div','dialog-options');const wt=Items.typeFor(p.weapon);const items=Inventory.list().filter(x=>x.slot===slot&&(slot!=='手'||x.type===wt)).sort((a,b)=>a.tier-b.tier);const cur=equipmentFor(p)[slot];const curName=cur?cur.replace(/（第 \d+ 階）$/,''):'';const curNovice=!!(Items.INDEX[curName]&&Items.INDEX[curName].novice);const statVal=n=>{const it=Items.INDEX[n];if(!it)return 0;if(it.novice)return Items.NOVICE_ATK;return slot==='手'?it.tier*10:slot==='身體'?it.tier*6:it.tier*2;},statLabel=slot==='手'?'攻擊':'防禦',curVal=cur?statVal(curName):0,descOf=n=>(window.ItemDesc||{})[n]||'';
+    if(cur){const now=make('p','eq-now');now.innerHTML=`目前裝備：<b>${escapeHtml(curName)}</b>　${statLabel} +${curVal}`+(descOf(curName)?`<small class="eq-desc">${escapeHtml(descOf(curName))}</small>`:'');body.insertBefore(now,note);}if(!items.length)body.append(make('p','empty',slot==='飾品'?'庫房沒有飾品；飾品可從劇情、奇遇與歷練掉落取得':slot==='手'&&!wt?'此角色沒有可更換的兵器':'庫房沒有可換的裝備，可到商店購買'));else items.forEach(x=>{const stat=Items.statOf(slot,x.tier);const item=make('button','dialog-option eq-pick');item.type='button';const diff=statVal(x.name)-curVal,cmp=`（目前 +${curVal}，${diff>0?'<b class="eq-up">↑'+diff+'</b>':diff<0?'<b class="eq-down">↓'+(-diff)+'</b>':'持平'}）`;item.innerHTML=`<span>${x.name}・第 ${x.tier} 階</span><small>${stat}${cmp}・庫房 ${x.qty}</small>`+(descOf(x.name)?`<small class="eq-desc">${escapeHtml(descOf(x.name))}</small>`:'');item.addEventListener('click',()=>{if(!Inventory.remove(x.name))return;if(curName&&!curNovice)Inventory.add(curName);(EQ[p.id]=EQ[p.id]||{})[slot]={label:x.name+'（第 '+x.tier+' 階）'};saveEq();closeDialog();renderDetail();toast('已裝備 '+x.name+(curName&&!curNovice?'，'+curName+' 放回庫房':''));});options.append(item);});if(cur&&!curNovice){const back=slot==='手'?Items.noviceFor(p.weapon):'';const off=make('button','dialog-option eq-pick eq-off');off.type='button';off.innerHTML='<span>卸下裝備</span><small>放回庫房'+(back?'，換回'+back:'')+'</small>';off.addEventListener('click',()=>{Inventory.add(curName);(EQ[p.id]=EQ[p.id]||{})[slot]=null;saveEq();closeDialog();renderDetail();toast(curName+' 已卸下，放回庫房'+(back?'，換回'+back:''));});options.append(off);}body.append(options);openDialog(slot+'部位裝備',body);}
     // 臉部定位與裁切規範統一在 assets/portrait_crop.js
     function faceMarkup(p){return `<span class="face-crop"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="face" style="${PortraitCrop.cropStyle(p.id,.75,'face')}"></span>`;}
     function recrop(){requestAnimationFrame(()=>document.querySelectorAll('img[data-spec]').forEach(i=>PortraitCrop.applyCrop(i,i.dataset.pid,i.dataset.spec)));}
@@ -1199,12 +1206,12 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
       const active=newbieMode&&(Guide.is('formation')||isXihu), both=hasStarter('chu')&&hasStarter('lin');
       defaultRow.replaceChildren();
       if(Guide.teamUnlocked()>=2){const b=make('button','small-btn',Guide.defaultTeam()===team?'預設隊伍':'設為預設');b.type='button';b.disabled=Guide.defaultTeam()===team||team>=Guide.teamUnlocked()||teamBusy();b.addEventListener('click',()=>{Guide.setDefaultTeam(team);toast(`第 ${team+1} 隊已設為預設隊伍，歷練出戰用這一隊`);renderFormation();});defaultRow.append(b);}
-      proceed.style.display=active&&both?'block':'none';proceed.textContent=isXihu?'返回西湖':'前往歷練';
+      proceed.style.display=active&&both?'block':'none';proceed.textContent=isXihu?'返回西湖':'下一步：整備裝備';
       if(active){document.getElementById('back-to-roster').disabled=true;document.getElementById('roster-nav').setAttribute('aria-disabled','true');}
     }
     const oldRenderFormation=renderFormation;
     renderFormation=function(){oldRenderFormation();refreshG1();};
-    proceed.addEventListener('click',()=>{if(!hasStarter('chu')||!hasStarter('lin'))return;Guide.closeTip();if(isXihu){const seg=new URLSearchParams(location.search).get('seg')||'1';location.href=`tactics.html?stage=xihu&seg=${encodeURIComponent(seg)}`;}else{Guide.advance('map');location.href='map.html';}});
+    proceed.addEventListener('click',()=>{if(!hasStarter('chu')||!hasStarter('lin'))return;Guide.closeTip();if(isXihu){const seg=new URLSearchParams(location.search).get('seg')||'1';location.href=`tactics.html?stage=xihu&seg=${encodeURIComponent(seg)}`;}else{Guide.advance('equip');runEquipGuide();}});
     const _saveTeams=saveTeams;
     saveTeams=function(){_saveTeams();refreshG1();};
     if(newbieMode&&Guide.is('formation')){
@@ -1218,9 +1225,36 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
         if(!hasStarter('lin')){Guide.tip('點林靜詩，再點一個空格，把她也排進隊伍。',{target:'#candidate-list [data-id="lin"]',mode:'operation',pos:'bottom',id:Guide.seen('e4')?undefined:'e4'});await waitFor(()=>hasStarter('lin'));Guide.closeTip();}
         if(!Guide.seen('e5')) await Guide.tip('隊伍會自動儲存。點隊中角色再點別格可以換位置（也能拖曳）；點同一格兩次就移出隊伍。',{target:'#formation-grid',mode:'explain',pos:'bottom',id:'e5'});
         await waitFor(()=>hasStarter('chu')&&hasStarter('lin'));
-        await Guide.tip('隊伍排好了，出發去西湖吧！',{target:'#formation-proceed',mode:'operation',pos:'top',id:Guide.seen('e6')?undefined:'e6'});
+        await Guide.tip('隊伍排好了。出發前，先替楚流雲換上裝備。',{target:'#formation-proceed',mode:'operation',pos:'top',id:Guide.seen('e6')?undefined:'e6'});
       })();
     } else if(isXihu){showSection('formation');Guide.lock(['#back-to-roster','#roster-nav'],'完成引導後開放');Guide.lockNav(['roster-nav']);}
+    else if(newbieMode&&Guide.is('equip'))runEquipGuide();
+    // 12-09 jun 裝備教學：以楚流雲教兵器（逐步框），頭／身體／足讓玩家照樣自己換；四件都穿上才進大地圖。林靜詩開局已穿好
+    function runEquipGuide(){
+      const waitFor=predicate=>new Promise(resolve=>{const t=setInterval(()=>{if(predicate()){clearInterval(t);resolve();}},180);});
+      const chu=people.find(p=>p.id==='chu'),wear=()=>equipmentFor(chu),filled=s=>!!wear()[s]&&!(Items.INDEX[wear()[s].replace(/（第 \d+ 階）$/,'')]||{}).novice;
+      const onChu=()=>section==='detail'&&people[selectedPerson].id==='chu';
+      showSection('roster');renderRoster();Guide.lockNav([]);
+      const unlockOthers=Guide.lock([...document.querySelectorAll('#roster-list .roster-card')].filter(b=>b.dataset.id!=='chu').concat([...document.querySelectorAll('#open-formation,#roster-sort,#roster-filter')]),'先替楚流雲整備裝備');
+      const unlockDetail=Guide.lock(['#back-to-roster','#prev-person','#next-person','#detail-screen .metal-btn','#detail-screen a[href]'],'完成引導後開放');
+      (async()=>{
+        if(!onChu()){Guide.tip('楚流雲身上還沒有裝備，樓裡替他備了一套。點楚流雲。',{target:'#roster-list .roster-card[data-id="chu"]',mode:'operation',pos:'bottom'});await waitFor(onChu);Guide.closeTip();}
+        if(!filled('手')){
+          Guide.tip('點兵器欄，看看庫房裡能用的兵器。',{target:'#equipment-list li[data-slot="手"] .equipment-slot',mode:'operation',pos:'bottom'});
+          await waitFor(()=>!$('#dialog').hidden||filled('手'));Guide.closeTip();
+          if(!filled('手')){const pick=[...document.querySelectorAll('#dialog .eq-pick')].find(b=>b.textContent.includes('野鍛刀'));Guide.tip('選野鍛刀，替他換上。',{target:pick||'#dialog .eq-pick',mode:'operation',pos:'top'});await waitFor(()=>filled('手')||$('#dialog').hidden);Guide.closeTip();}
+          if(!filled('手')){runEquipGuide.again=true;unlockOthers();unlockDetail();return runEquipGuide();}
+          await Guide.tip('兵器能提高攻擊。一般兵器在商店都買得到。',{mode:'explain',pos:'middle',id:Guide.seen('q1')?undefined:'q1'});
+        }
+        const rest=['頭','身體','足'];
+        if(!rest.every(filled)){
+          Guide.tip('頭、身體、足也用同樣的方法換上。防具能提高防禦。',{target:rest.map(s=>'#equipment-list li[data-slot="'+s+'"] .equipment-slot'),mode:'operation',pos:'bottom'});
+          await waitFor(()=>rest.every(filled)&&$('#dialog').hidden);Guide.closeTip();
+        }
+        await Guide.tip('裝備完成，前往大地圖。',{mode:'explain',pos:'middle'});
+        unlockOthers();unlockDetail();Guide.advance('map');location.href='map.html';
+      })();
+    }
     if(location.search.includes('teams=2')&&Guide.teamUnlocked()<2){/* Guide 讀取網址參數，保留明確防呆 */}
     refreshG1();</script>
 </body>

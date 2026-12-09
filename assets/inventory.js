@@ -5,8 +5,8 @@
  */
 (function(){
 const KEY='jfxyl6_inv';
-// 樣品期的起始庫房（方便看到換裝選項）；正式版改為空
-const DEMO={'皮帽':1,'藤笠':1,'棉甲':1,'皮甲':1,'棉鞋':1,'皮靴':1,'精鋼槍':1,'寒鋒劍':1,'狼牙棒':1,'精鋼刺':1,'狼皮':12,'羊皮':8,'精鐵':3};
+// 12-09 jun：拿掉樣品期的示範庫房；新存檔的起始庫房（楚流雲那套起始裝備）由 guide.js 開新檔時寫入
+const DEMO={};
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')return v}catch(e){}return Object.assign({},DEMO)}
 function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
 function count(n){return load()[n]||0}
