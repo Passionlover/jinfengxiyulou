@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><script src="assets/prefs.js?v=20261209o"></script>
+<head><script src="assets/prefs.js?v=20261209q"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>金風細雨樓｜歷練大地圖</title>
@@ -296,13 +296,13 @@ body .shell::after{content:none;display:none}
       <path d="M11.5 12v-1.4a2.5 2.5 0 0 1 5 0V12M10 12h8v6h-8z" fill="#362b21" stroke="#fff0b1" stroke-width="1.25"/>
     </symbol>
   </defs></svg>
-  <script src="assets/guide.js?v=20261209o"></script>
+  <script src="assets/guide.js?v=20261209q"></script>
   <script src="assets/items.js"></script>
   <script src="assets/mob_data.js"></script>
   <script src="assets/progress.js"></script>
-  <script src="assets/wallet.js?v=20261209o"></script>
+  <script src="assets/wallet.js?v=20261209q"></script>
   <script src="assets/inventory.js"></script>
-  <script src="assets/dispatch.js?v=20261209o"></script>
+  <script src="assets/dispatch.js?v=20261209q"></script>
   <script>
     (() => {
     'use strict';
@@ -318,8 +318,10 @@ body .shell::after{content:none;display:none}
     // 歷練地點：10 個，等級區間沿用 4.0（西湖1~5…懸棺谷46~50），推薦等級取區間上限；星數／難度／敵人屬性／獎勵為示意
     const places = [
       { name: '西湖', px: 72, py: 68.5, stars: 0, locked: false },
-      { name: '梅林', px: 79, py: 72.5, stars: 0, locked: true },
+      { name: '梅林', px: 78.5, py: 69.8, stars: 0, locked: true },  // 12-09 jun：上移到梅樹林，讓出下方城鎮給泉州
       { name: '虎丘', px: 74.5, py: 76, stars: 0, locked: true },  // 12-08 jun：搬到杭州南側丘陵
+      { name: '蘭亭', px: 85, py: 70, stars: 0, locked: true },  // 12-09 jun：明州與梅林之間新增（內陸，會稽山陰）
+      { name: '泉州', px: 79.8, py: 76.8, stars: 0, locked: true },  // 12-09 jun：梅林下方城鎮新增
       { name: '黑風嶺', px: 54, py: 35, stars: 0, locked: true },
       { name: '伏牛山', px: 54, py: 44, stars: 0, locked: true },
       { name: '野豬林', px: 71.5, py: 19.5, stars: 0, locked: true },
@@ -331,7 +333,8 @@ body .shell::after{content:none;display:none}
     // 地標（城市／據點）：只顯示名牌，不可點選。type: capital＝京城；far＝極遠據點
     const landmarks = [
       { name: '南京（京城）', px: 73.6, py: 50.8, type: 'capital' },
-      { name: '杭州', px: 80, py: 65 }, { name: '楓林港', px: 91, py: 67 }, { name: '蘇州', px: 90.5, py: 52.7 },
+      { name: '杭州', px: 80, py: 65 }, { name: '明州', px: 91, py: 67 }, { name: '楓林港', px: 89.2, py: 63.2 }, // 12-09 jun：原楓林港位置改為明州，楓林港移到上方碼頭
+      { name: '蘇州', px: 90.5, py: 52.7 },
       { name: '洛陽', px: 60.5, py: 37.5 }, { name: '開封', px: 72, py: 36 }, { name: '襄陽', px: 56, py: 53 },
       { name: '長安（破軍府）', px: 46, py: 39 }, { name: '終南山', px: 45.6, py: 46 }, { name: '成都', px: 30.6, py: 58.6 },
       { name: '長沙', px: 57.5, py: 74 }, { name: '大理', px: 17, py: 81 }, { name: '昆明', px: 28.5, py: 86 },
@@ -352,6 +355,9 @@ body .shell::after{content:none;display:none}
     // 12-09 jun：虎丘＝第二個歷練地點，西湖三段全破即解鎖；練到 Lv5
     let huqiuCleared=[];try{huqiuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').huqiu?.cleared||[];}catch(e){}
     const huqiu=places.find(p=>p.name==='虎丘');huqiu.locked=![1,2,3].every(n=>xihuCleared.includes(n));huqiu.stars=huqiuCleared.length;huqiu.level='3～5 級';huqiu.traits=['野兔','山羊','野狐'];huqiu.rewards=[0,0,0];huqiu.stage='huqiu';
+    // 12-09 jun：梅林＝第三個歷練地點，虎丘三段全破即解鎖；練到 Lv7
+    let meilinCleared=[];try{meilinCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').meilin?.cleared||[];}catch(e){}
+    const meilin=places.find(p=>p.name==='梅林');meilin.locked=![1,2,3].every(n=>huqiuCleared.includes(n));meilin.stars=meilinCleared.length;meilin.level='5～8 級';meilin.traits=['青竹絲','石猴','野貓'];meilin.rewards=[0,0,0];meilin.stage='meilin';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -423,8 +429,9 @@ body .shell::after{content:none;display:none}
       if (width === view.width && height === view.height) return;
       stopCamera();
       // 12-09 jun：從歷練點離開回到地圖時，鏡頭停在該歷練點（網址 ?at=xihu）；其餘照舊以本樓置中
-      const focus = ({ xihu: '西湖', huqiu: '虎丘' })[new URLSearchParams(location.search).get('at')];
-      const latest = [...places].reverse().find(p => !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
+      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林' })[new URLSearchParams(location.search).get('at')];
+      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林']; // 歷練地點開放順序（與 places 陣列順序不同）
+      const latest = UNLOCK_ORDER.map(n => places.find(p => p.name === n)).reverse().find(p => p && !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
       const start = (focus && [...places, ...landmarks].find(p => p.name === focus)) || latest || tower;
       const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - start.x;
       const y = view.height ? camera.y + (height - view.height) / 2 : height / 2 - start.y;

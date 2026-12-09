@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><script src="assets/prefs.js?v=20261209o"></script>
+<head><script src="assets/prefs.js?v=20261209q"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>金風細雨樓 · 山道交鋒</title>
-<script src="assets/guide.js?v=20261209o"></script><script src="assets/wallet.js?v=20261209o"></script>
-<script src="assets/story_trials.js?v=20261209o"></script>
+<script src="assets/guide.js?v=20261209q"></script><script src="assets/wallet.js?v=20261209q"></script>
+<script src="assets/story_trials.js?v=20261209q"></script>
 <!-- T1c: portrait battlefield HUD, matte cinnabar and celadon. -->
 <style>
 :root{color-scheme:dark;--ink:#252925;--paper:#ded6bf;--teal:#779e91;--red:#8a4a3c;--bronze:#8a6a3a;--appw:min(390px,100vw);--apph:min(844px,100dvh);--cell:min(calc((var(--appw) - 24px)/5),calc((var(--apph) - 178px)/7),80px);--cellh:clamp(var(--cell),calc((var(--apph) - 178px)/7),calc(var(--cell) * 1.35))}
@@ -128,8 +128,10 @@ const BEAST_SETS=Object.freeze({a:['otter','egret','hare','goat','fox'],b:['snak
 const URL_PARAMS=new URLSearchParams(window.location.search),FOE=URL_PARAMS.get('foe'),TRIAL_KEY='jfxyl6_trials_v1';
 const STAGES={xihu:{1:{title:'湖畔漁村',map:'assets/maps/map_07_xihu_village.png',enemies:[['otter','水獺',1,1],['otter','水獺',2,1],['otter','水獺',3,1]]},2:{title:'蘆葦蕩',map:'assets/maps/map_08_xihu_reeds.png',enemies:[['otter','水獺',1,1],['otter','水獺',2,1],['otter','水獺',3,1],['egret','白鷺',0,0],['egret','白鷺',4,0]]},3:{title:'湖心小洲',map:'assets/maps/map_09_xihu_islet.png',enemies:[['otter9','老獺',2,0],['otter','水獺',1,1],['otter','水獺',3,1]],rage:100}},
  // 12-09 jun 定：虎丘（第二個歷練地點，練到 Lv5；一般練功地點不設頭目、不寫劇情）
- huqiu:{1:{title:'山腳',map:'assets/maps/map_10_huqiu_foot.png',enemies:[['goat','山羊',2,0],['hare','野兔',1,1],['hare','野兔',2,1],['hare','野兔',3,1]]},2:{title:'山道',map:'assets/maps/map_11_huqiu_path.png',enemies:[['fox','野狐',2,0],['goat','山羊',1,1],['goat','山羊',3,1],['hare','野兔',0,1],['hare','野兔',4,1]]},3:{title:'山頂',map:'assets/maps/map_12_huqiu_summit.png',enemies:[['fox','野狐',1,0],['fox','野狐',3,0],['goat','山羊',1,1],['goat','山羊',3,1],['hare','野兔',2,1]]}}};
-const STAGE_LABEL={xihu:'西湖',huqiu:'虎丘'};
+ huqiu:{1:{title:'山腳',map:'assets/maps/map_10_huqiu_foot.png',enemies:[['goat','山羊',2,0],['hare','野兔',1,1],['hare','野兔',2,1],['hare','野兔',3,1]]},2:{title:'山道',map:'assets/maps/map_11_huqiu_path.png',enemies:[['fox','野狐',2,0],['goat','山羊',1,1],['goat','山羊',3,1],['hare','野兔',0,1],['hare','野兔',4,1]]},3:{title:'山頂',map:'assets/maps/map_12_huqiu_summit.png',enemies:[['fox','野狐',1,0],['fox','野狐',3,0],['goat','山羊',1,1],['goat','山羊',3,1],['hare','野兔',2,1]]}},
+ // 12-09 jun 定：梅林（第三個歷練地點，虎丘全破解鎖，練到 Lv7）
+ meilin:{1:{title:'梅林外圍',map:'assets/maps/map_13_meilin_edge.png',enemies:[['fox','野狐',1,0],['fox','野狐',3,0],['snake','青竹絲',1,1],['snake','青竹絲',2,1],['snake','青竹絲',3,1]]},2:{title:'林間小徑',map:'assets/maps/map_14_meilin_path.png',enemies:[['monkey','石猴',1,0],['monkey','石猴',3,0],['snake','青竹絲',1,1],['fox','野狐',2,1],['snake','青竹絲',3,1]]},3:{title:'梅林深處',map:'assets/maps/map_15_meilin_grove.png',enemies:[['wildcat','野貓',1,0],['wildcat','野貓',3,0],['monkey','石猴',1,1],['snake','青竹絲',2,1],['monkey','石猴',3,1]]}}};
+const STAGE_LABEL={xihu:'西湖',huqiu:'虎丘',meilin:'梅林'};
 const STAGE_NAME=URL_PARAMS.get('stage'),IS_STAGE=!!STAGES[STAGE_NAME];
 function readTrials(){try{const x=JSON.parse(localStorage.getItem(TRIAL_KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 if(IS_STAGE&&Guide.route(['xihu']))throw new Error('guide-redirect');
