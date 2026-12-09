@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
+<head><script src="assets/prefs.js?v=20261209o"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>金風細雨樓｜歷練大地圖</title>
@@ -71,6 +71,9 @@
     }
     .landmark.capital { padding: 2px 10px 3px; border-color: var(--gold-hi); color: #fff0bd; font-size: 14px; background: linear-gradient(#5a3519e8, #2a170be8); box-shadow: inset 0 1px #ffe299aa, 0 0 10px #c9ae7866, 0 2px 5px #100802cc; }
     .landmark.far { opacity: .85; font-size: 12px; font-style: normal; border-style: dashed; }
+    /* 12-08 jun：大地圖所有地點先標「尚未開放」（動線與故事設計完再逐一開放） */
+    .landmark.locked { color: #dad0bb; border-color: #807868; background: linear-gradient(#4a4339e8, #29251fe8); box-shadow: inset 0 1px #cbb78a26, 0 2px 4px #100802aa; }
+    .landmark .lock-note { display: block; margin-top: 1px; font: 600 10px/1.2 var(--serif); letter-spacing: .08em; color: #bdb29c; text-align: center; }
     .landscapes::after {
       content: "";
       background: radial-gradient(ellipse at 50% 49%, transparent 44%, #2a140b99 100%), #ad6e2c20;
@@ -293,8 +296,17 @@ body .shell::after{content:none;display:none}
       <path d="M11.5 12v-1.4a2.5 2.5 0 0 1 5 0V12M10 12h8v6h-8z" fill="#362b21" stroke="#fff0b1" stroke-width="1.25"/>
     </symbol>
   </defs></svg>
+  <script src="assets/guide.js?v=20261209o"></script>
+  <script src="assets/items.js"></script>
+  <script src="assets/mob_data.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/wallet.js?v=20261209o"></script>
+  <script src="assets/inventory.js"></script>
+  <script src="assets/dispatch.js?v=20261209o"></script>
   <script>
+    (() => {
     'use strict';
+    if (Guide.route(['map', 'xihu'])) return;
 
     // 2026-12-03 H5：世界底圖改為 assets/world_map_v3.png（1536×1024 的江湖古地圖）。
     // 座標一律用圖上百分比 (px,py)，載入時換算成世界像素。位置依 Codex H4 報告的目視估計，驗收後再微調。
@@ -305,10 +317,10 @@ body .shell::after{content:none;display:none}
     const VELOCITY_WINDOW = 90;
     // 歷練地點：10 個，等級區間沿用 4.0（西湖1~5…懸棺谷46~50），推薦等級取區間上限；星數／難度／敵人屬性／獎勵為示意
     const places = [
-      { name: '西湖', px: 72, py: 68.5, stars: 14, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 5, rewards: [180, 6, 1] },
-      { name: '梅林', px: 79, py: 72.5, stars: 12, cleared: true, difficulty: '通常', traits: ['外功', '輕功', '毒'], level: 10, rewards: [320, 12, 2] },
-      { name: '虎丘', px: 88.5, py: 48, stars: 9, cleared: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 15, rewards: [480, 18, 2] },
-      { name: '黑風嶺', px: 54, py: 35, stars: 3, fresh: true, difficulty: '通常', traits: ['外功', '格擋', '輕功'], level: 20, rewards: [680, 24, 3] },
+      { name: '西湖', px: 72, py: 68.5, stars: 0, locked: false },
+      { name: '梅林', px: 79, py: 72.5, stars: 0, locked: true },
+      { name: '虎丘', px: 74.5, py: 76, stars: 0, locked: true },  // 12-08 jun：搬到杭州南側丘陵
+      { name: '黑風嶺', px: 54, py: 35, stars: 0, locked: true },
       { name: '伏牛山', px: 54, py: 44, stars: 0, locked: true },
       { name: '野豬林', px: 71.5, py: 19.5, stars: 0, locked: true },
       { name: '北邙峯', px: 58, py: 32, stars: 0, locked: true },
@@ -328,12 +340,18 @@ body .shell::after{content:none;display:none}
       { name: '無相寺', px: 65, py: 44 }, { name: '藥王居', px: 71, py: 59.5 }, { name: '血羅聖教', px: 50, py: 49.5 },
       { name: '邙山派', px: 64.5, py: 29 }, { name: '清虛觀', px: 18, py: 51 }, { name: '煌火宮', px: 34, py: 28.3 }, { name: '九黎教', px: 21, py: 75.5 },
       { name: '太湖', px: 80, py: 56 },
+      { name: '鏡月島', px: 83, py: 52 },  // 12-08 jun：太湖中的島是鏡月島，不是金風細雨樓
       { name: '崑崙山', px: 5, py: 41, type: 'far' }, { name: '西域', px: 4, py: 19.5, type: 'far' }, { name: '北域', px: 78, py: 5, type: 'far' },
     ];
-    // 本樓（金風細雨樓，太湖畔）：回到本樓鈕的目標，也是開啟時的置中點
-    const tower = { name: '金風細雨樓', px: 83, py: 51.5, type: 'capital' };
+    // 本樓（金風細雨樓，12-08 jun 定：太湖東岸、原虎丘位置）：回到本樓鈕的目標，也是開啟時的置中點
+    const tower = { name: '金風細雨樓', px: 88.5, py: 48, type: 'capital' };
     landmarks.push(tower);
     for (const p of [...places, ...landmarks]) { p.x = Math.round(p.px / 100 * WORLD.width); p.y = Math.round(p.py / 100 * WORLD.height); }
+    let xihuCleared=[];try{xihuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').xihu?.cleared||[];}catch(e){}
+    const xihu=places.find(p=>p.name==='西湖');xihu.stars=xihuCleared.length;xihu.level='1～2 級';xihu.traits=['水獺','白鷺','老獺'];xihu.rewards=[0,0,0];xihu.stage='xihu';
+    // 12-09 jun：虎丘＝第二個歷練地點，西湖三段全破即解鎖；練到 Lv5
+    let huqiuCleared=[];try{huqiuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').huqiu?.cleared||[];}catch(e){}
+    const huqiu=places.find(p=>p.name==='虎丘');huqiu.locked=![1,2,3].every(n=>xihuCleared.includes(n));huqiu.stars=huqiuCleared.length;huqiu.level='3～5 級';huqiu.traits=['野兔','山羊','野狐'];huqiu.rewards=[0,0,0];huqiu.stage='huqiu';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -347,10 +365,15 @@ body .shell::after{content:none;display:none}
     const toast = document.querySelector('.toast');
     const template = document.querySelector('#location-template');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const guideStep = Guide.step();
+    const tutorialMap = guideStep === 'map';
+    const tutorialXihu = guideStep === 'xihu';
+    let tutorialVisitActive = tutorialMap || tutorialXihu;
     const markerPlaces = new Map();
     const camera = { x: 0, y: 0 };
     const view = { width: 0, height: 0, minX: 0, minY: 0 };
     let selected = null;
+    let mapTipStage = ''; // 新手大地圖提示進行到哪一則
     let gesture = null;
     let frame = null;
     let toastTimer;
@@ -399,8 +422,12 @@ body .shell::after{content:none;display:none}
       const height = viewport.clientHeight;
       if (width === view.width && height === view.height) return;
       stopCamera();
-      const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - tower.x;
-      const y = view.height ? camera.y + (height - view.height) / 2 : height / 2 - tower.y;
+      // 12-09 jun：從歷練點離開回到地圖時，鏡頭停在該歷練點（網址 ?at=xihu）；其餘照舊以本樓置中
+      const focus = ({ xihu: '西湖', huqiu: '虎丘' })[new URLSearchParams(location.search).get('at')];
+      const latest = [...places].reverse().find(p => !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
+      const start = (focus && [...places, ...landmarks].find(p => p.name === focus)) || latest || tower;
+      const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - start.x;
+      const y = view.height ? camera.y + (height - view.height) / 2 : height / 2 - start.y;
       Object.assign(view, { width, height, minX: Math.min(0, width - WORLD.width), minY: Math.min(0, height - WORLD.height) });
       paintCamera(x, y);
       if (gesture) {
@@ -410,11 +437,13 @@ body .shell::after{content:none;display:none}
       }
     }
 
-    function centerPlace(place, raised = false) {
+    function centerPlace(place, raised = false, duration = 360) {
       const panelClearance = Math.max(24, view.height - panel.offsetHeight - 8 - 58);
       const y = raised ? Math.min(view.height * .35, panelClearance) : view.height / 2;
       const x = clampTranslation(view.width / 2 - place.x, view.minX);
-      animateCamera(x, clampTranslation(y - place.y, view.minY), 360);
+      const ty = clampTranslation(y - place.y, view.minY);
+      if (!(duration > 0)) { stopCamera(); paintCamera(x, ty); return; } // 12-09 修：duration 0 會算出 NaN 讓鏡頭失效
+      animateCamera(x, ty, duration);
     }
 
     function showToast(message) {
@@ -431,6 +460,7 @@ body .shell::after{content:none;display:none}
       selected?.button.setAttribute('aria-pressed', 'false');
       const focusWasInPanel = panel.contains(document.activeElement);
       selected = place;
+      if (place && place.name === '西湖' && mapTipStage === 'm2') { mapTipStage = ''; setTimeout(() => Guide.closeTip(), 350); } // 12-09 補：點西湖完成 m2
       shell.classList.toggle('has-selection', Boolean(place));
       if (!place && focusWasInPanel) viewport.focus({ preventScroll: true });
       panel.inert = !place;
@@ -442,12 +472,26 @@ body .shell::after{content:none;display:none}
       difficulty.textContent = place.difficulty;
       difficulty.classList.toggle('hard', place.difficulty === '困難');
       traits.forEach((trait, index) => { trait.textContent = place.traits[index]; });
-      recommendation.textContent = `角色 Lv. ${place.level}`;
+      recommendation.textContent = place.stage ? place.level : `角色 Lv. ${place.level}`;
       rewards.forEach((reward, index) => {
         reward.textContent = place.rewards[index].toLocaleString('zh-TW');
         reward.parentElement.setAttribute('aria-label', `${reward.dataset.reward} ${reward.textContent}`);
       });
       centerPlace(place, true);
+    }
+
+    let mapTipsStarted = false;
+    async function runMapTips() {
+      if (mapTipsStarted) return;
+      mapTipsStarted = true;
+      await Guide.tip('這是歷練大地圖。各地都能磨練門人，走得越遠越危險。', { mode: 'explain', pos: 'bottom' });
+      if (!tutorialVisitActive) return;
+      mapTipStage = 'm2';
+      if (selected?.name === '西湖') mapTipStage = ''; else await Guide.tip('點西湖，看看那裡的情況。', { target: xihu.button, mode: 'operation', pos: 'top' });
+      if (!tutorialVisitActive) return;
+      await Guide.tip('這裡寫著建議等級、會遇到的對手，還有已經打過幾段。', { target: '.details-copy', mode: 'explain', pos: 'top' });
+      if (!tutorialVisitActive) return;
+      await Guide.tip('按「出發」，前往西湖。', { target: '.depart', mode: 'operation', pos: 'top' });
     }
 
     function activatePlace(place) {
@@ -460,8 +504,12 @@ body .shell::after{content:none;display:none}
 
     for (const mark of landmarks) {
       const el = document.createElement('span');
-      el.className = `landmark${mark.type ? ' ' + mark.type : ''}`;
+      el.className = `landmark${mark.type ? ' ' + mark.type : ''} locked`;
       el.textContent = mark.name;
+      const note = document.createElement('small');
+      note.className = 'lock-note';
+      note.textContent = '尚未開放';
+      el.append(note);
       el.style.left = `${mark.x}px`;
       el.style.top = `${mark.y}px`;
       el.setAttribute('aria-hidden', 'true');
@@ -470,6 +518,7 @@ body .shell::after{content:none;display:none}
 
     for (const [index, place] of places.entries()) {
       const button = template.content.firstElementChild.cloneNode(true);
+      button.dataset.place = place.name;
       button.style.left = `${place.x}px`;
       button.style.top = `${place.y}px`;
       button.style.setProperty('--phase', `${index * -.55}s`);
@@ -589,7 +638,29 @@ body .shell::after{content:none;display:none}
       centerPlace(tower);
     });
     document.querySelectorAll('[data-toast]').forEach((button) => {
-      button.addEventListener('click', () => showToast(button.dataset.toast));
+      button.addEventListener('click', () => {
+        if (button.classList.contains('depart') && selected?.stage) {
+          const stage = selected.stage;
+          const lineup = Guide.defaultLineup();
+          if (!Object.keys(lineup).length) { Guide.toast('預設隊伍沒有人，先去編隊'); return; }
+          if (Dispatch.of(Guide.defaultTeam())) { Guide.toast('預設隊伍委託中'); return; }
+          let cleared = [], last;
+          try {
+            const state = JSON.parse(localStorage.getItem('jfxyl6_trials_v1') || '{}');
+            cleared = Array.isArray(state?.[stage]?.cleared) ? state[stage].cleared : [];
+            last = state?.[stage]?.last;
+          } catch (e) {}
+          const seg = [1, 2, 3].find(n => !cleared.includes(n)) || ([1, 2, 3].includes(last) ? last : 1); // 全破後從上次打的那段出發（刷關）
+          if (tutorialMap) {
+            tutorialVisitActive = false;
+            Guide.closeTip();
+            Guide.advance('xihu');
+          }
+          location.href = `tactics.html?stage=${stage}&seg=${seg}`;
+          return;
+        }
+        showToast(button.dataset.toast);
+      });
     });
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) stopCamera();
@@ -597,6 +668,33 @@ body .shell::after{content:none;display:none}
 
     measureViewport();
     new ResizeObserver(measureViewport).observe(viewport);
+    if (tutorialMap || tutorialXihu) {
+      Guide.lock('.segments a:not([aria-current="page"]), .return-tower');
+      Guide.lockNav();
+      const startTutorialCamera = () => {
+        if (tutorialXihu) {
+          centerPlace(xihu, true, 0);
+          Guide.tip('西湖的歷練還沒結束，點西湖繼續。', { target: xihu.button, mode: 'explain', pos: 'bottom' });
+          return;
+        }
+        if (reducedMotion.matches) {
+          centerPlace(xihu, true, 0);
+          runMapTips();
+          return;
+        }
+        centerPlace(tower, false, 0);
+        setTimeout(() => {
+          if (!tutorialVisitActive) return;
+          centerPlace(xihu, true, 1000);
+          setTimeout(() => {
+            if (!tutorialVisitActive) return;
+            runMapTips();
+          }, 1000);
+        }, 1000);
+      };
+      requestAnimationFrame(startTutorialCamera);
+    }
+    })();
   </script>
 </body>
 </html>

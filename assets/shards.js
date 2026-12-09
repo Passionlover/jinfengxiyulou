@@ -18,6 +18,6 @@ function costOf(v){return v.cap>=100?null:BREAK_COST[(v.cap-30)/10]}
 const WILD_KEY='jfxyl6_wild';
 function wild(){const v=Number(localStorage.getItem(WILD_KEY));return Number.isFinite(v)?v:0}
 function setWild(n){try{localStorage.setItem(WILD_KEY,String(Math.max(0,n)))}catch(e){}}
-const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨'};
+const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨',chu:'楚流雲',lin:'林靜詩'};
 window.Shards={BREAK_COST,get,set,add,costOf,wild,setWild,NAMES};
 })();

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
+<head><script src="assets/prefs.js?v=20261209o"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>故事 · 金風細雨樓</title>
@@ -152,8 +152,11 @@
     }
     .reader-cover h1 { margin: 0; font-size: 32px; line-height: 1.12; }
     .reader-cover p { margin: 0; }
-    .prose { padding: 12px 18px 22px; font: var(--text-size)/1.85 var(--serif); overflow-wrap: anywhere; }
+    .prose { padding: 12px 18px 22px; font: var(--text-size)/calc(1.85 * var(--pref-line, 1)) var(--serif); overflow-wrap: anywhere; }
     .prose > p:not(.reading-end) { margin: 0 0 14px; text-indent: 2em; }
+    .prose > p.notice { text-indent: 0; margin: 4px 6px 18px; padding: 12px 14px; border: 1px solid #a78650a0; background: linear-gradient(180deg,#e9dcc01c,#e9dcc00a); font-family: var(--serif); line-height: 1.9; }
+    .prose > p.notice span { display: block; }
+    .prose > p.notice .notice-sign { text-align: right; margin-top: 6px; }
     .speech { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 14px; }
     .speech .portrait { flex: 0 0 40px; width: 40px; height: 40px; margin: 1px 0 0; }
     .speech-copy { display: grid; min-width: 0; max-width: calc(100% - 49px); }
@@ -282,6 +285,8 @@
     .speech .portrait { flex:0 0 40px; width:40px; height:40px; }
     .speech-name { justify-self:start; width:max-content; margin-bottom:5px; padding:2px 7px; border:1px solid var(--red); border-radius:2px; background:var(--red); color:var(--paper); font:700 12px/1.4 var(--serif); }
     .speech.right .speech-name { justify-self:end; }
+    .speech.no-portrait .portrait { display:none; }
+    .speech.no-portrait .speech-copy { max-width:100%; }
     .speech p { border:1px solid var(--gold); border-radius:3px; background:linear-gradient(180deg,#4a3020,#2b1c13 55%,#1b130e); box-shadow:inset 0 0 0 3px #291b13,inset 0 0 0 4px #e9dcc050,inset 0 6px 12px #0c080766; }
     .speech p::before { border-color:var(--gold); background:#2b1c13; }
     .reading-tool { border:1px solid var(--gold); border-radius:3px; background:var(--wood); color:var(--paper); box-shadow:inset 0 0 0 3px var(--wood),inset 0 0 0 4px #e9dcc044; }
@@ -296,6 +301,20 @@
     .chapter-card .portrait img { object-position:50% 10%; transform:scale(1.9); transform-origin:50% 14%; }
   /* U44：主頁相關頁面不顯示左下角紅色印章（jun 12-06） */
 body .shell::after{content:none;display:none}
+
+    /* 12-09 jun：本節完之後放英雄帖領取鈕，讓玩家明確知道拿到什麼 */
+    .reading-reward { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px auto 72px; width:min(300px,92%); padding:12px 14px; border:1px solid #8b6b46; border-radius:4px; background:#e9dcc0; color:#28180b; box-shadow:inset 0 0 0 3px #e9dcc0, inset 0 0 0 4px #8b6b4677; }
+    .reading-reward[hidden] { display:none; }
+    .reading-reward .rw-label { font-size:12px; color:#6b5236; letter-spacing:1px; }
+    .reading-reward .rw-amount { font:700 18px var(--serif, serif); letter-spacing:1px; }
+    .reading-reward .rw-amount b { color:#8e3a2c; }
+    .reading-reward .rw-have { font-size:11px; color:#6b5236; margin-top:2px; }
+    .reading-reward button { flex:none; min-width:76px; min-height:40px; padding:6px 12px; border:1px solid #5e2219; border-radius:3px; background:#8e3a2c; color:#f1e3c8; font:700 15px var(--serif, serif); letter-spacing:2px; box-shadow:inset 0 0 0 2px #8e3a2c, inset 0 0 0 3px #e9dcc044; }
+    .reading-reward button:active { transform:scale(.96); }
+    .reading-reward.claimed button { background:transparent; color:#8e3a2c; border:2px solid #8e3a2c; box-shadow:none; transform:rotate(-8deg); letter-spacing:1px; }
+    .reading-reward.just-claimed button { animation: rw-stamp .35s ease-out; }
+    @keyframes rw-stamp { from { transform:rotate(-8deg) scale(1.6); opacity:0; } to { transform:rotate(-8deg) scale(1); opacity:1; } }
+    @media (prefers-reduced-motion: reduce) { .reading-reward.just-claimed button { animation:none; } }
 </style>
   <link rel="stylesheet" href="assets/theme.css">
 </head>
@@ -325,7 +344,7 @@ body .shell::after{content:none;display:none}
         <button class="round-btn" type="button" aria-label="設定" data-toast="設定尚未開放" style="visibility:hidden" aria-hidden="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
       </div>
       <div class="reading-meter" id="reading-meter" hidden>
-        <div class="track" id="scroll-progress" role="progressbar" aria-label="本節閱讀進度" aria-valuenow="0"><i></i></div><span>2／5</span>
+        <div class="track" id="scroll-progress" role="progressbar" aria-label="本節閱讀進度" aria-valuenow="0"><i></i></div><span id="meter-pos">1／3</span>
       </div>
     </header>
 
@@ -340,9 +359,9 @@ body .shell::after{content:none;display:none}
         <section class="resume-card frame">
           <div class="resume-copy">
             <div class="eyebrow">續讀</div>
-            <h1>第三章 · 山樓夜雨</h1>
-            <p>第 2 節／共 5 節</p>
-            <div class="track" role="progressbar" aria-label="章節進度" aria-valuenow="40"><i></i></div>
+            <h1 id="resume-title">序章</h1>
+            <p id="resume-pos">第 1 節／共 3 節</p>
+            <div class="track" role="progressbar" aria-label="章節進度" aria-valuenow="0" id="resume-track"><i></i></div>
           </div>
           <a class="continue" href="#read" id="resume-link">續讀</a>
         </section>
@@ -354,12 +373,13 @@ body .shell::after{content:none;display:none}
       <div class="scroller" id="reading-scroll" tabindex="0" aria-label="本節正文">
         <div id="reading-content">
           <header class="reader-cover">
-            <span>第三章</span>
-            <h1>山樓夜雨</h1>
-            <p>第 2 節　燈下</p>
+            <span id="cover-chapter">序章</span>
+            <h1 id="cover-title"></h1>
+            <p id="cover-pos"></p>
           </header>
           <article class="prose" id="prose">
             <p class="reading-end" id="reading-end">本節完</p>
+            <div class="reading-reward" id="reading-reward" hidden><div><div class="rw-label">本節獎勵</div><div class="rw-amount">英雄帖 <b>+50</b></div><div class="rw-have"></div></div><button type="button" id="reward-claim">領取</button></div>
           </article>
         </div>
       </div>
@@ -373,12 +393,12 @@ body .shell::after{content:none;display:none}
       <a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a>
     </nav>
     <nav class="bottom-bar reader-bar" id="reader-bar" aria-label="閱讀工具" hidden>
-      <button class="reading-tool previous" type="button" data-toast="樣品：載入第 1 節">上一節</button>
+      <button class="reading-tool previous" type="button" id="prev-section">上一節</button>
       <div class="text-tools" role="group" aria-label="調整正文字級">
         <button class="reading-tool" type="button" id="smaller" aria-label="縮小正文字級">A−</button>
         <button class="reading-tool" type="button" id="larger" aria-label="放大正文字級">A+</button>
       </div>
-      <button class="continue" type="button" id="next-section" data-toast="樣品：載入第 3 節">下一節</button>
+      <button class="continue" type="button" id="next-section">下一節</button>
     </nav>
     <div class="toast" id="toast" role="status" aria-atomic="true"></div>
   </main>
@@ -408,15 +428,11 @@ body .shell::after{content:none;display:none}
     <div class="divider" role="separator"><svg aria-hidden="true"><use href="#i-diamond"/></svg></div>
   </template>
 
+  <script src="assets/guide.js?v=20261209o"></script><script src="assets/wallet.js?v=20261209o"></script>
+  <script src="assets/story_main.js?v=20261209o"></script>
   <script>
     const chapters = {
-      main: [
-        { name: '序章 · 山樓初開', count: 3, state: 'done', person: 'hero' },
-        { name: '第一章 · 舊友來訪', count: 4, state: 'done', person: 'chu' },
-        { name: '第二章 · 酒館風聲', count: 5, state: 'done', person: 'miao' },
-        { name: '第三章 · 山樓夜雨', count: 5, state: 'current', person: 'lin', section: 2, hasSample: true },
-        { name: '第四章 · 故人歸隊', count: 4, state: 'unread', person: 'ye' }
-      ],
+      main: [],
       side: [
         { name: '顧曉陽 · 初陽', count: 3, state: 'done', person: 'gu', group: '人物故事' },
         { name: '洛軒 · 青囊', count: 4, state: 'current', person: 'luo', section: 1, group: '人物故事' },
@@ -429,17 +445,43 @@ body .shell::after{content:none;display:none}
       current: { text: '閱讀中', icon: '#i-bookmark' },
       unread: { text: '未讀', icon: '#i-circle' }
     };
-    const samplePassage = [
-      { text: '夜雨初歇，山樓的燈火卻未熄。簷下積水一滴一滴落在青石上，像是有人在數著更漏。' },
-      { text: '樓中人影不多，案前一盞孤燈，映著攤開的舊卷。' },
-      { person: 'chu', name: '楚流雲', text: '這麼晚了，你還不歇著？' },
-      { person: 'hero', name: '樓主', right: true, text: '睡不著。有些事，總得想明白。' },
-      { text: '窗外風過竹梢，沙沙作響。他沒有回頭，只是將卷軸輕輕合上。' },
-      { person: 'lin', name: '林靜詩', text: '外頭的消息，我都打聽過了。' },
-      { person: 'hero', name: '樓主', right: true, text: '說吧。' },
-      { sceneBreak: true },
-      { text: '三更鼓響，雨又下了起來。' }
-    ];
+    // 12-09：主線讀 assets/story_main.js（由 tools/build_story.py 從 story_text 正本產生，逐字）；進度存 localStorage
+    // 12-09 新手流程：步驟不是序章就導走；GUIDE_PROLOGUE＝正在走第①步
+    if (Guide.route(['prologue'])) throw new Error('guide-redirect');
+    const GUIDE_PROLOGUE = Guide.is('prologue');
+    const STORY_KEY = 'jfxyl6_story_v1';
+    const mainStory = window.StoryMain || [];
+    function loadProgress() { try { return JSON.parse(localStorage.getItem(STORY_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function saveProgress(p) { try { localStorage.setItem(STORY_KEY, JSON.stringify(p)); } catch (e) {} }
+    let storyProgress = loadProgress();
+    let reading = { chapter: 0, section: 0 };
+    function chapterProgress(ch) { return storyProgress[ch.id] || { section: 0, read: [] }; }
+    function chapterState(ch) {
+      const p = chapterProgress(ch);
+      if (p.read.length >= ch.sections.length) return 'done';
+      return p.read.length || p.section ? 'current' : 'unread';
+    }
+    function refreshMain() {
+      chapters.main = mainStory.map((ch, index) => {
+        const p = chapterProgress(ch), state = chapterState(ch);
+        return { name: ch.name, count: ch.sections.length, state, person: 'chu', section: state === 'current' ? p.section + 1 : 0, story: index };
+      });
+      const target = mainStory.findIndex(ch => chapterState(ch) !== 'done');
+      const ch = mainStory[target < 0 ? mainStory.length - 1 : target];
+      if (!ch) return;
+      const p = chapterProgress(ch), done = chapterState(ch) === 'done';
+      document.querySelector('#resume-title').textContent = ch.name + ' · ' + ch.sections[done ? 0 : p.section].title;
+      document.querySelector('#resume-pos').textContent = done ? '已讀完，可重溫' : '第 ' + (p.section + 1) + ' 節／共 ' + ch.sections.length + ' 節';
+      const pct = Math.round(p.read.length / ch.sections.length * 100);
+      document.querySelector('#resume-track').setAttribute('aria-valuenow', String(pct));
+      document.querySelector('#resume-track i').style.width = pct + '%';
+      resumeTarget = { chapter: mainStory.indexOf(ch), section: done ? 0 : p.section };
+    }
+    let resumeTarget = { chapter: 0, section: 0 };
+    function markRead(ci, si) {
+      const ch = mainStory[ci]; const p = { ...chapterProgress(ch) }; p.read = [...new Set([...(p.read || []), si])].sort((a, b) => a - b); p.section = si;
+      storyProgress = { ...storyProgress, [ch.id]: p }; saveProgress(storyProgress);
+    }
 
     const chapterList = document.querySelector('#chapters');
     const segments = document.querySelector('#segments');
@@ -452,6 +494,8 @@ body .shell::after{content:none;display:none}
     const readingEnd = document.querySelector('#reading-end');
     const progress = document.querySelector('#scroll-progress');
     const nextSection = document.querySelector('#next-section');
+    const prevSection = document.querySelector('#prev-section');
+    const prose = document.querySelector('#prose');
     const smaller = document.querySelector('#smaller');
     const larger = document.querySelector('#larger');
     const back = document.querySelector('#back');
@@ -463,7 +507,7 @@ body .shell::after{content:none;display:none}
     const readerBar = document.querySelector('#reader-bar');
     const toast = document.querySelector('#toast');
     const sizes = ['small', 'medium', 'large'];
-    let sizeIndex = 1;
+    let sizeIndex = Math.max(0, sizes.indexOf(window.Prefs ? Prefs.get('font') : 'medium'));
     let isReading = false;
     let readingBuilt = false;
     let opener = resume;
@@ -502,13 +546,16 @@ body .shell::after{content:none;display:none}
           position.hidden = false;
           position.textContent = chapter.section + '／' + chapter.count;
         }
-        if (chapter.hasSample) {
+        if (chapter.story !== undefined) {
           button.addEventListener('click', () => {
             opener = button;
+            const ch = mainStory[chapter.story], p = chapterProgress(ch);
+            reading = { chapter: chapter.story, section: chapterState(ch) === 'done' ? 0 : p.section };
+            readingBuilt = false;
             location.hash = 'read';
           });
         } else {
-          button.dataset.toast = '樣品：此章尚無示意正文';
+          button.dataset.toast = '此章尚無正文';
         }
         const items = [];
         if (chapter.group && chapter.group !== previousGroup) {
@@ -526,27 +573,91 @@ body .shell::after{content:none;display:none}
     }
 
     function buildReading() {
+      prose.querySelectorAll(':scope > :not(#reading-end):not(#reading-reward)').forEach(node => node.remove());
+      const ch = mainStory[reading.chapter]; if (!ch) return;
+      const sec = ch.sections[reading.section];
+      document.querySelector('#cover-chapter').textContent = ch.name;
+      document.querySelector('#cover-title').textContent = sec.title;
+      document.querySelector('#meter-pos').textContent = (reading.section + 1) + '／' + ch.sections.length;
+      document.querySelector('#cover-pos').textContent = '第 ' + (reading.section + 1) + ' 節／共 ' + ch.sections.length + ' 節';
       const body = document.createDocumentFragment();
-      for (let block = 0; block < 5; block++) {
-        for (const entry of samplePassage) {
-          if (entry.sceneBreak) {
-            body.append(cloneTemplate('divider-template'));
-          } else if (entry.person) {
-            const speech = cloneTemplate('speech-template');
-            setPortrait(speech, entry.person);
-            speech.classList.toggle('right', Boolean(entry.right));
-            speech.querySelector('.speech-name').textContent = entry.name;
-            speech.querySelector('p').textContent = entry.text;
-            body.append(speech);
-          } else {
-            const paragraph = document.createElement('p');
-            paragraph.textContent = entry.text;
-            body.append(paragraph);
-          }
+      for (const entry of sec.blocks) {
+        if (entry.person) {
+          const speech = cloneTemplate('speech-template');
+          if (entry.noPortrait) speech.classList.add('no-portrait'); else setPortrait(speech, entry.person); // 12-09 jun：樓主也放頭像（主角圖）；沒頭圖的角色（前代樓主）才不放
+          speech.classList.toggle('right', Boolean(entry.right));
+          speech.querySelector('.speech-name').textContent = entry.name;
+          speech.querySelector('p').textContent = entry.text;
+          body.append(speech);
+        } else {
+          const paragraph = document.createElement('p');
+          if (entry.notice) { // 12-09：告示等引文；最後一行（署名）靠右
+            paragraph.className = 'notice';
+            const lines = entry.text.split(String.fromCharCode(10));
+            lines.forEach((line, k) => { const s = document.createElement('span'); s.textContent = line; if (k && k === lines.length - 1) s.className = 'notice-sign'; paragraph.append(s); });
+          } else paragraph.textContent = entry.text;
+          body.append(paragraph);
         }
       }
       readingEnd.before(body);
+      const last = reading.section >= ch.sections.length - 1;
+      readingEnd.textContent = last ? (ch.end || ch.name + '完') : '本節完';
+      nextSection.textContent = last ? '讀完' : '下一節';
+      prevSection.disabled = reading.section === 0;
+      prevSection.setAttribute('aria-disabled', String(reading.section === 0));
+      markRead(reading.chapter, reading.section);
+      renderReward(false);
       readingBuilt = true;
+    }
+    // 12-09 英雄帖領取鈕：放在「本節完」之後；沒按就往下一節也會自動領，不會漏
+    const rewardBox = document.querySelector('#reading-reward'), rewardBtn = document.querySelector('#reward-claim');
+    function rewardKey() { return 'main:' + reading.chapter + ':' + reading.section; }
+    function renderReward(just) {
+      if (!window.HeroTie) { rewardBox.hidden = true; return; }
+      const done = HeroTie.isClaimed(rewardKey()), amt = HeroTie.RATE.mainSection;
+      rewardBox.hidden = false;
+      rewardBox.classList.toggle('claimed', done);
+      rewardBox.classList.toggle('just-claimed', Boolean(just));
+      rewardBox.querySelector('.rw-amount b').textContent = '+' + amt;
+      rewardBox.querySelector('.rw-have').textContent = '持有 ' + HeroTie.fmt(HeroTie.get());
+      rewardBtn.textContent = done ? '已領取' : '領取';
+      rewardBtn.disabled = done;
+    }
+    rewardBtn.addEventListener('click', () => {
+      if (!window.HeroTie || HeroTie.isClaimed(rewardKey())) return;
+      HeroTie.earnOnce(rewardKey(), HeroTie.RATE.mainSection);
+      renderReward(true);
+      if (rewardTipOpen) { rewardTipOpen = false; Guide.closeTip(); }
+      if (GUIDE_PROLOGUE && !Guide.seen('p2')) setTimeout(() => Guide.tip('英雄帖用來在酒樓招募門人。每讀完一節，都記得捲到最下面領取。', { target: '#reading-reward', mode: 'explain', pos: 'top', id: 'p2' }), 450);
+    });
+    // 12-09 jun：新手引導要教「捲到最下面、按領取」。序章第一節捲到領取卡時提示；沒領就按下一節，先帶回領取卡
+    let rewardTipOpen = false;
+    function showRewardTip() {
+      if (rewardTipOpen || !window.HeroTie || HeroTie.isClaimed(rewardKey())) return;
+      rewardTipOpen = true;
+      Guide.tip('讀完一節，可以領取英雄帖。按「領取」收下。', { target: '#reward-claim', mode: 'operation', pos: 'top' });
+    }
+    if (GUIDE_PROLOGUE && 'IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting) && reading.chapter === 0 && reading.section === 0 && isReading) showRewardTip();
+      }, { threshold: 0.9 }).observe(rewardBox);
+    }
+    function gotoSection(delta) {
+      const ch = mainStory[reading.chapter]; if (!ch) return;
+      if (GUIDE_PROLOGUE && delta > 0 && reading.chapter === 0 && reading.section === 0 && window.HeroTie && !HeroTie.isClaimed(rewardKey())) {
+        readingScroll.scrollTo({ top: readingScroll.scrollHeight, behavior: 'smooth' }); setTimeout(showRewardTip, 500); return;
+      }
+      const next = reading.section + delta;
+      if (next < 0) return;
+      // 12-09 英雄帖：往下一節（或讀完本章）＝讀完目前這節，每節只給一次
+      if (delta > 0 && window.HeroTie) HeroTie.earnOnce('main:' + reading.chapter + ':' + reading.section, HeroTie.RATE.mainSection);
+      if (next >= ch.sections.length) {
+        // 12-09 新手流程：序章讀完 → 第②步編隊
+        if (GUIDE_PROLOGUE && reading.chapter === 0) { Guide.advance('formation'); location.href = 'roster.html#formation'; return; }
+        location.hash = '#main'; return;
+      }
+      reading = { ...reading, section: next };
+      buildReading(); readingScroll.scrollTop = 0; updateProgress();
     }
 
     function updateProgress() {
@@ -569,7 +680,7 @@ body .shell::after{content:none;display:none}
       readingMeter.hidden = !read;
       bottomNav.hidden = read;
       readerBar.hidden = !read;
-      screenTitle.textContent = read ? '第三章 · 山樓夜雨' : '故事';
+      screenTitle.textContent = read ? (mainStory[reading.chapter]?.name || '故事') : '故事';
       back.setAttribute('href', read ? '#main' : 'story.html');back.style.visibility = read ? 'visible' : 'hidden';
       back.setAttribute('aria-label', '返回故事列表');
       if (switched && read) {
@@ -584,6 +695,7 @@ body .shell::after{content:none;display:none}
     function setTextSize(index) {
       sizeIndex = Math.min(sizes.length - 1, Math.max(0, index));
       reader.dataset.size = sizes[sizeIndex];
+      if (window.Prefs) Prefs.set('font', sizes[sizeIndex]);
       smaller.setAttribute('aria-disabled', String(sizeIndex === 0));
       larger.setAttribute('aria-disabled', String(sizeIndex === sizes.length - 1));
       updateProgress();
@@ -592,8 +704,10 @@ body .shell::after{content:none;display:none}
     tracks.forEach(button => button.addEventListener('click', () => {
       if (segments.dataset.track !== button.dataset.track) { showChapters(button.dataset.track); history.replaceState(null, '', '#' + button.dataset.track); }
     }));
-    resume.addEventListener('click', () => { opener = resume; });
-    window.addEventListener('hashchange', () => { if (location.hash === '#main' || location.hash === '#side') showChapters(location.hash.slice(1)); renderScreen(true); });
+    resume.addEventListener('click', () => { opener = resume; reading = { ...resumeTarget }; readingBuilt = false; });
+    nextSection.addEventListener('click', () => gotoSection(1));
+    prevSection.addEventListener('click', () => gotoSection(-1));
+    window.addEventListener('hashchange', () => { if (location.hash === '#main' || location.hash === '#side') { refreshMain(); showChapters(location.hash.slice(1)); } renderScreen(true); });
     readingScroll.addEventListener('scroll', updateProgress, { passive: true });
     const readingResize = new ResizeObserver(updateProgress);
     readingResize.observe(readingScroll);
@@ -612,8 +726,16 @@ body .shell::after{content:none;display:none}
       }, 2000);
     });
 
+    refreshMain();
+    reading = { ...resumeTarget };
+    // 12-09 新手流程第①步：直接打開序章閱讀，不能回列表、不能整段跳過（可逐節閱讀）
+    if (GUIDE_PROLOGUE) {
+      reading = { chapter: 0, section: chapterProgress(mainStory[0]).section || 0 };
+      if (location.hash !== '#read') history.replaceState(null, '', location.pathname + location.search + '#read');
+      Guide.lock(back, '讀完序章後開放');
+    }
     showChapters(location.hash === '#side' ? 'side' : 'main');
-    setTextSize(1);
+    setTextSize(sizeIndex);
     renderScreen();
   </script>
 </body>

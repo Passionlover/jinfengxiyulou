@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
+<head><script src="assets/prefs.js?v=20261209o"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>金風細雨樓｜委託</title>
@@ -142,6 +142,7 @@ body .shell::after{content:none;display:none}
 .avatars img{width:26px;height:26px}
 </style>
   <link rel="stylesheet" href="assets/theme.css">
+<script src="assets/guide.js?v=20261209o"></script><script>/* 12-09 新手流程中：導到目前步驟的頁面 */if(Guide.active())location.replace(Guide.pageFor());</script>
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -166,11 +167,11 @@ body .shell::after{content:none;display:none}
   <div class="modal" id="result" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="result-title"><h2 id="result-title"></h2><div id="result-body" class="result-body"></div><div class="dialog-actions"><button type="button" class="confirm" id="result-ok">知道了</button></div></div></div>
   </main>
   <script src="assets/items.js"></script>
-  <script src="assets/mob_data.js"></script>
+  <script src="assets/mob_data.js?v=20261208a"></script>
   <script src="assets/progress.js"></script>
-  <script src="assets/wallet.js"></script>
+  <script src="assets/wallet.js?v=20261209o"></script>
   <script src="assets/inventory.js"></script>
-  <script src="assets/dispatch.js"></script>
+  <script src="assets/dispatch.js?v=20261209o"></script>
   <script>
     const cards = document.querySelector('#cards'), toastEl = document.querySelector('.toast'), pill = document.querySelector('.refresh-pill');
     function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 2600); }
@@ -194,7 +195,7 @@ body .shell::after{content:none;display:none}
     function showResult(res) {
       const lines = res.members.map(m => m.name + '　經驗 +' + m.gained.toLocaleString() + (m.ups ? '，升到 Lv' + m.level : '') + (m.capped ? '（已達等級上限，需突破）' : ''));
       document.querySelector('#result-title').textContent = res.name + '・委託完成';
-      document.querySelector('#result-body').innerHTML = '<p>獲得 ' + money(res.copper) + '　素材：' + itemsText(res.items) + '</p><ul>' + lines.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+      document.querySelector('#result-body').innerHTML = '<p>獲得 ' + money(res.copper) + (res.tie ? '　英雄帖 ' + res.tie : '') + '　素材：' + itemsText(res.items) + '</p><ul>' + lines.map(t => '<li>' + t + '</li>').join('') + '</ul>';
       document.querySelector('#result').hidden = false;
     }
     function renderCards() {
@@ -203,7 +204,7 @@ body .shell::after{content:none;display:none}
         const a = el('article', 'task frame' + (t.job ? ' active-task' : ''));
         a.dataset.id = t.id;
         a.innerHTML = '<div class="task-top"><h2></h2><span class="type"></span></div><div class="facts"><span>需 Lv' + t.level + '</span><span>耗時 ' + t.minutes + ' 分</span></div><p class="condition"></p>'
-          + '<div class="rewards"><strong>預計收穫</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-coin"/></svg>錢 ' + money(t.copper) + '</span><span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>每人經驗 +' + t.exp.toLocaleString() + '</span></div><span class="skill-reward"><svg aria-hidden="true"><use href="#i-hide"/></svg>素材：' + t.drop + '</span></div>';
+          + '<div class="rewards"><strong>預計收穫</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-coin"/></svg>錢 ' + money(t.copper) + '</span>' + (window.HeroTie && HeroTie.RATE.commission[t.minutes] ? '<span class="reward-item">英雄帖 ' + HeroTie.RATE.commission[t.minutes] + '</span>' : '') + '<span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>每人經驗 +' + t.exp.toLocaleString() + '</span></div><span class="skill-reward"><svg aria-hidden="true"><use href="#i-hide"/></svg>素材：' + t.drop + '</span></div>';
         a.querySelector('h2').textContent = t.name; a.querySelector('.type').textContent = t.type; a.querySelector('.condition').textContent = t.flavor;
         if (t.job) {
           const n = t.team;

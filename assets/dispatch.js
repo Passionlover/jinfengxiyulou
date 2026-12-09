@@ -20,11 +20,11 @@
  */
 (function(){
 const JOB_KEY='jfxyl6_dispatch',TASK_KEY='jfxyl6_commission_tasks',DONE_KEY='jfxyl6_commission_done',TEAM_KEY='jfxyl6_teams',TRAIN_KEY='jfxyl6_training';
-const TEAM_COUNT=2; // 目前已解鎖隊伍數（第 3～6 隊未解鎖）
+const TEAM_COUNT=1; // 12-09 jun：初始只開第 1 隊，第 2 隊鎖定（解鎖條件待定）；與 assets/guide.js TEAM_UNLOCKED 一致
 const REFRESH_MS=60*60*1000;
 const DEFAULT_TEAMS=[{1:'wu',2:'nie',3:'gu',5:'li',9:'feng',12:'luo'},{}];
-const PORTRAITS={nie:'portrait_nie.jpg',gu:'portrait_gu.jpg',wu:'portrait_wuxin.jpg',luo:'portrait_luo.jpg',feng:'portrait_fengxuan.png',li:'portrait_liyu.jpg'};
-const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨'};
+const PORTRAITS={nie:'portrait_nie.jpg',gu:'portrait_gu.jpg',wu:'portrait_wuxin.jpg',luo:'portrait_luo.jpg',feng:'portrait_fengxuan.png',li:'portrait_liyu.jpg',chu:'portrait_chu.jpg',lin:'portrait_lin.jpg'};
+const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨',chu:'楚流雲',lin:'林靜詩'};
 const TYPES={'鏢局':{minutes:12,rate:60},'掃蕩':{minutes:30,rate:40},'蒐集':{minutes:20,rate:30}};
 // 六個委託（名稱、類型、起始等級、說明皆沿用 4.0 派遣模板）；kind＝掉落種類
 const TASKS=[
@@ -71,11 +71,11 @@ function busyIds(){const j=all();return Object.keys(j).flatMap(i=>j[i].ids)}
 function pending(){settle();return read(DONE_KEY,[])}
 // 隊伍能不能接這個委託；回傳空字串＝可以，否則是原因
 function blocker(team,id){const def=taskDef(id),level=levelOf(id);if(Object.values(all()).some(j=>j.taskId===id))return '此委託已有隊伍執行中';if(of(team))return '委託中';const ids=members(team);if(!ids.length)return '沒有隊員';const tr=training();if(ids.some(x=>tr[x]))return '有隊員閉關中';const low=ids.filter(x=>Progress.get(x).level<level);if(low.length)return '隊員等級不足（需 Lv'+level+'：'+low.map(x=>NAMES[x]+' Lv'+Progress.get(x).level).join('、')+'）';return ''}
-function start(team,id){const why=blocker(team,id);if(why)return {ok:false,reason:why};const def=taskDef(id),level=levelOf(id),p=plan(def,level),now=Date.now(),jobs=read(JOB_KEY,{});jobs[team]={taskId:id,name:def.name,level,start:now,end:now+p.minutes*60000,ids:members(team),rewards:{copper:p.copper,exp:p.exp,items:rollDrops(def,level)}};write(JOB_KEY,jobs);return {ok:true}}
+function start(team,id){const why=blocker(team,id);if(why)return {ok:false,reason:why};const def=taskDef(id),level=levelOf(id),p=plan(def,level),now=Date.now(),jobs=read(JOB_KEY,{});jobs[team]={taskId:id,name:def.name,level,start:now,end:now+p.minutes*60000,ids:members(team),rewards:{copper:p.copper,exp:p.exp,tie:(window.HeroTie?HeroTie.RATE.commission[p.minutes]:0)||0,items:rollDrops(def,level)}};write(JOB_KEY,jobs);return {ok:true}}
 // 中斷：不給任何成長與收穫；任務等級立刻重抽
 function cancel(team){const jobs=read(JOB_KEY,{}),j=jobs[team];if(!j)return false;delete jobs[team];write(JOB_KEY,jobs);rerollTask(j.taskId);return true}
 // 領取已完成委託的收穫：錢、每位隊員經驗（到等級上限的不增加）、素材放進庫房
-function claim(index){const list=read(DONE_KEY,[]),r=list[index];if(!r)return null;list.splice(index,1);write(DONE_KEY,list);const res={name:r.name,level:r.level,copper:r.rewards.copper,items:r.rewards.items,members:[]};Wallet.earn(r.rewards.copper);Object.entries(r.rewards.items).forEach(([n,q])=>Inventory.add(n,q));r.ids.forEach(id=>{const e=Progress.addExp(id,r.rewards.exp);res.members.push({id,name:NAMES[id],gained:e.gained,ups:e.ups,level:e.level,capped:e.gained<r.rewards.exp})});return res}
+function claim(index){const list=read(DONE_KEY,[]),r=list[index];if(!r)return null;list.splice(index,1);write(DONE_KEY,list);const res={name:r.name,level:r.level,copper:r.rewards.copper,items:r.rewards.items,members:[]};Wallet.earn(r.rewards.copper);res.tie=r.rewards.tie||(window.HeroTie?HeroTie.RATE.commission[(TYPES[(taskDef(r.taskId)||{}).type]||{}).minutes]:0)||0;if(res.tie&&window.HeroTie)HeroTie.earn(res.tie,{toast:false});Object.entries(r.rewards.items).forEach(([n,q])=>Inventory.add(n,q));r.ids.forEach(id=>{const e=Progress.addExp(id,r.rewards.exp);res.members.push({id,name:NAMES[id],gained:e.gained,ups:e.ups,level:e.level,capped:e.gained<r.rewards.exp})});return res}
 // 頁面用的任務清單
 function view(){settle();const jobs=read(JOB_KEY,{});return TASKS.map(def=>{const level=levelOf(def.id),p=plan(def,level),team=Object.keys(jobs).find(i=>jobs[i].taskId===def.id);return Object.assign({},def,{level,minutes:p.minutes,copper:p.copper,exp:p.exp,drop:dropText(def,level),team:team===undefined?null:Number(team),job:team===undefined?null:jobs[team]})})}
 window.Dispatch={TEAM_COUNT,DEFAULT_TEAMS,PORTRAITS,NAMES,TYPES,TASKS,all,of,busyIds,pending,blocker,start,cancel,claim,view,teams,members,training,nextRefreshMs,refreshIfDue,settle};

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
+<head><script src="assets/prefs.js?v=20261209o"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>角色 · 金風細雨樓</title>
@@ -517,6 +517,8 @@
     .formation-actions { flex:none; margin-top:7px; }
     .formation-actions button { min-height:32px; }
     .formation-cell.drop-target,.candidate-list.drop-target,#remove-person.drop-target { outline:2px solid var(--paper); outline-offset:-2px; background:#60432c; }
+    .formation-cell img,.candidate img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+    .formation-cell.selected{outline:2px solid #dec18a;outline-offset:-2px;background:#594229}
     .drag-ghost { position:fixed; z-index:100; width:48px; height:58px; pointer-events:none; border:1px solid var(--gold); background:#24180f; box-shadow:0 4px 12px #0009; text-align:center; font-size:10px; }
     .drag-ghost img { display:block; width:42px; height:42px; margin:2px auto; object-fit:cover; }
     @media(max-width:370px) { .roster-list { gap:6px 3px; }.roster-name { font-size:10px; }.face-crop { width:29px; height:29px; }.equipment-list li { min-width:52px; } }
@@ -979,6 +981,9 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 .hero-vitals strong{grid-row:1/3;align-self:center}
 .hero-vitals>span:not(.hp-track){white-space:nowrap}
 .hero-vitals .hp-track{height:4px;min-width:40px}
+
+/* 12-09 預設隊伍朱印（啞光，不發光） */
+#team-switch small.default-seal{display:inline-block;margin-top:2px;padding:0 4px;border:1px solid #7d2a1e;border-radius:2px;background:#9a3b2b;color:#f1e3c8;font:700 10px/1.5 "DFKai-SB",serif;letter-spacing:1px;box-shadow:inset 0 0 0 1px #c46a5444}
 </style>
 </head>
 <body>
@@ -1016,7 +1021,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     </header>
 
     <section class="screen list-screen" id="roster-screen" aria-label="角色名冊">
-      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span>角色 6／12</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
+      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span id="roster-count">角色 8／12</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
       <div class="scroller list-scroll" id="list-scroll" tabindex="0" role="region" aria-label="名冊列表"><ul class="roster-list" id="roster-list"></ul></div>
     </section>
 
@@ -1051,32 +1056,40 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 
   <div class="dialog-backdrop" id="dialog" hidden><div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="dialog-actions"><button class="small-btn" id="dialog-close" type="button">關閉</button><button class="metal-btn" id="dialog-confirm" type="button" hidden>確定</button></div></div></div>
 
-  <script src="assets/portrait_crop.js"></script>
+  <script src="assets/guide.js?v=20261209o"></script>
+<script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','xihu']:['formation'])){}}</script>
+<script src="assets/hero_stats.js"></script>
+<script src="assets/portrait_crop.js"></script>
   <script src="assets/shards.js"></script>
   <script src="assets/items.js"></script>
   <script src="assets/inventory.js"></script>
-<script src="assets/mob_data.js"></script>
+<script src="assets/mob_data.js?v=20261208a"></script>
 <script src="assets/progress.js"></script>
-<script src="assets/wallet.js"></script>
-<script src="assets/dispatch.js"></script>
+<script src="assets/wallet.js?v=20261209o"></script>
+<script src="assets/dispatch.js?v=20261209o"></script>
 <script src="assets/combat_stats.js"></script>
+
+<script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','xihu']:['formation'])){}}</script>
   <script>
     const people = [
-      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.jpg',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle',stats:{str:18,con:9,agi:18,cou:18,will:18,wis:7,spr:6,app:13,luk:13}},
-      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.jpg',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle',stats:{str:20,con:9,agi:16,cou:12,will:11,wis:18,spr:18,app:8,luk:8}},
-      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.jpg',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle',stats:{str:20,con:16,agi:12,cou:18,will:16,wis:9,spr:8,app:13,luk:8}},
-      {id:'luo',name:'洛軒',school:'藥王居',weapon:'無（其他）',portrait:'portrait_luo.jpg',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle',stats:{str:9,con:16,agi:15,cou:8,will:15,wis:20,spr:13,app:12,luk:12}},
-      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.png',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle',stats:{str:8,con:10,agi:14,cou:18,will:10,wis:20,spr:20,app:12,luk:8}},
-      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle',stats:{str:13,con:13,agi:19,cou:16,will:16,wis:8,spr:16,app:9,luk:10}}
+      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.jpg',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
+      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.jpg',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle'},
+      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.jpg',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle'},
+      {id:'luo',name:'洛軒',school:'藥王居',weapon:'無（其他）',portrait:'portrait_luo.jpg',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
+      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.png',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle'},
+      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle'},
+      {id:'chu',name:'楚流雲',school:'金風細雨樓',weapon:'刀',portrait:'portrait_chu.jpg',face:{x:50,y:22,s:2.3},attack:'風沙刀法（攻）',ultimate:'風塵歸刀',defense:'風沙刀法（格）',support:'樓憬心訣',cooldown:2,status:'idle'},
+      {id:'lin',name:'林靜詩',school:'金風細雨樓',weapon:'指套',portrait:'portrait_lin.jpg',face:{x:64,y:19,s:2.3},attack:'拈花指',ultimate:'落英點',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'}
     ];
-    const statusNames={idle:'待命',commission:'委託中',training:'閉關中'};
+    people.forEach(p=>p.stats=HeroStats[p.id]);
+    const statusNames={idle:'待命',commission:'委託中',training:'閉關中',locked:'戰鬥尚未開放'};
 
     const TRAIN_KEY='jfxyl6_training';
     const TRAIN=(()=>{try{return JSON.parse(localStorage.getItem(TRAIN_KEY)||'{}')||{};}catch(e){return {};}})();
     people.forEach(p=>{if(TRAIN[p.id])p.status='training';});
     // 派遣中的隊伍：隊員狀態改為委託中（委託結束或中斷後恢復）
     Dispatch.busyIds().forEach(id=>{const p=people.find(v=>v.id===id);if(p)p.status='commission';});
-    const HINT_DEFAULT='點候選角色加入隊伍，點隊中角色移出；也可拖曳調整站位。異動自動儲存。';
+    const HINT_DEFAULT='點角色再點格子，就能排到指定位置；也可以直接拖曳。點隊中角色可換位，再點一次移出。異動自動儲存。';
     function teamBusy(){const d=Dispatch.of(team);if(d)toast('第 '+(team+1)+' 隊正在執行委託，中斷或結束後才能編輯');return !!d;}
     function saveTrain(){try{localStorage.setItem(TRAIN_KEY,JSON.stringify(TRAIN));}catch(e){}}
     const fmtElapsed=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');};
@@ -1093,11 +1106,13 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
         aux:[['Lv1','防禦 +15%',1],['Lv30','最大氣血 +10%',1],['Lv50','行動開始時，有 30% 機率移除自身一個負面狀態',1]]},
       luo:{atk:{sum:'治療友軍・射程 0～2 格，100% 治療量',moves:'青囊回春針'},ult:{sum:'治療友軍・射程 0～2 格，220% 治療量'},def:[['Lv1','閃避成功後，25% 機率替自己療傷一次（青囊回春針 1.0 倍）',1],['Lv30','閃避成功時，怒氣提升',1],['Lv50','替自己療傷時，同時解除自身一個負面狀態',0]],aux:[['Lv1','治療量 +10%；每次治療有 50% 機率解除目標的中毒或內傷',1],['Lv30','治療時，目標防禦提升，持續 1 次行動',1],['Lv50','治療氣血低於 30% 的目標時，治療量提升',1]]},
       feng:{atk:{sum:'射程 1～4 格・單段 130% 傷害；命中時 30% 觸發「正一增益」：自身攻擊 +10%，持續 2 次行動',moves:'引風化劍、清泉映月'},ult:{sum:'射程 1～4 格・兩段，140% 與 84% 傷害'},def:[['Lv1','閃避成功後，下一次正一古書本篇命中必定觸發正一增益',0],['Lv30','閃避率提升',1],['Lv50','閃避成功時，獲得怒氣',1]],aux:[['Lv1','每次輪到封玄行動時，30% 觸發「清心守一」：2 次行動內，正一古書本篇與枯木迎霜傷害 +15%',1],['Lv30','清心守一期間，普攻也獲得傷害加成',0],['Lv50','觸發清心守一時，射程內一名友軍獲得一半效果',0]]},
-      li:{atk:{sum:'射程 1 格・單段 140% 傷害',moves:'血羅穿喉、鴆羽穿肌、枯魂噬骨、血羅蝕魂、紅羅血痕'},ult:{sum:'射程 1～3 格・單段 220% 傷害'},def:[['Lv1','移動力 +1',0],['Lv30','閃避率提升',1],['Lv50','閃避成功後，下一次攻擊傷害 +20%',1]],aux:[['Lv1','造成傷害時，30% 使目標中毒：持續 3 次行動，每次輪到中毒者行動時扣其最大氣血 4%',1],['Lv30','中毒持續時間 +1 次行動',0],['Lv50','對中毒目標造成的傷害提升',1]]}
+      li:{atk:{sum:'射程 1 格・單段 140% 傷害',moves:'血羅穿喉、鴆羽穿肌、枯魂噬骨、血羅蝕魂、紅羅血痕'},ult:{sum:'射程 1～3 格・單段 220% 傷害'},def:[['Lv1','移動力 +1',0],['Lv30','閃避率提升',1],['Lv50','閃避成功後，下一次攻擊傷害 +20%',1]],aux:[['Lv1','造成傷害時，30% 使目標中毒：持續 3 次行動，每次輪到中毒者行動時扣其最大氣血 4%',1],['Lv30','中毒持續時間 +1 次行動',0],['Lv50','對中毒目標造成的傷害提升',1]]},
+      chu:{atk:{sum:'射程 1 格・橫劈前方一排 3 格（目標＋左右兩格），每人 90% 傷害',moves:'塵沙劈、孤旅刀、沙塵引、過客一刀、隨風斬'},ult:{sum:'射程 1 格・單段 200% 傷害；自身每少 10% 氣血，傷害 +8%（最多 +40%）'},def:[['Lv1','拆招率 +15%',1],['Lv30','拆招成功時，怒氣提升',1],['Lv50','每場第一次氣血低於 30% 後，接下來 3 次行動受到傷害 −30%',1]],aux:[['Lv1','最大氣血 +12%',1],['Lv30','我方任一角色受傷時，自身怒氣提升',1],['Lv50','同門（金風細雨樓）在場時，彼此攻擊提升',1]]},
+      lin:{atk:{sum:'射程 1 格・單段 100% 傷害；35% 使目標「封穴」：下一次行動不能使用武學（攻）與絕學',moves:'拈花指、指尖露、歸塵指、花徑引、輕羅引'},ult:{sum:'射程 1～3 格・單段 150% 傷害，必定封穴'},def:[['Lv1','閃避率提升',1],['Lv30','閃避成功後，下一次攻擊傷害提升（最高 30%）',1],['Lv50','閃避成功時，有機率封穴攻擊者',1]],aux:[['Lv1','拈花指封穴機率提升',1],['Lv30','我方任一角色閃避或拆招成功時，自身怒氣提升',1],['Lv50','同門在場時，被她封穴的目標受到同門傷害提升',1]]}
     };
     const statNames={str:'臂力',con:'根骨',agi:'機敏',cou:'膽識',will:'定性',wis:'悟性',spr:'靈性',app:'容貌',luk:'福緣'};
-    const schoolSeals={'破軍府':'破','純陽劍派':'陽','無相寺':'相','藥王居':'藥','清虛觀':'虛','血羅聖教':'羅'};
-    const weaponIcons={'槍':'i-spear','劍':'i-sword','棍':'i-staff','短刃':'i-dagger','無（其他）':'i-herb'};
+    const schoolSeals={'破軍府':'破','純陽劍派':'陽','無相寺':'相','藥王居':'藥','清虛觀':'虛','血羅聖教':'羅','金風細雨樓':'樓'};
+    const weaponIcons={'槍':'i-spear','劍':'i-sword','棍':'i-staff','短刃':'i-dagger','無（其他）':'i-herb','刀':'i-sword','指套':'i-herb'};
     const slotIcons={'頭':'i-helm','身體':'i-robe','足':'i-boot','飾品':'i-ring'};
     const slots=['頭','手','身體','足','飾品'];
     const $=selector=>document.querySelector(selector);
@@ -1112,7 +1127,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
     function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'角色';if(next==='formation')renderFormation();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);recrop();}
     function gradeFor(p){const sum=Object.values(p.stats).reduce((a,b)=>a+b,0);return sum>=125?'絕':sum>=115?'精':sum>=105?'良':'凡';}
-    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.forEach((p,i)=>{const li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="card"></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
+    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="card"></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
     function renderDetail(){const p=people[selectedPerson],combatValues=CombatStats.summary(p.id,p.stats,p.weapon);$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪" data-pid="${p.id}" data-spec="hero">`+(p.status==='training'?`<div class="training-veil"><span class="tv-seal">閉關</span><span class="tv-line">修煉 ${escapeHtml(TRAIN[p.id]?.skill||'')}　<span data-train="${p.id}">${fmtElapsed(Date.now()-(TRAIN[p.id]?.start||Date.now()))}</span></span></div>`:'');$('#hero-name').textContent=p.name;renderLevel(p);$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();const eqAdd=eqBonus(p);Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');const a=eqAdd[key]||0;li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]+a}${a?`<em class="eq-add">+${a}</em>`:''}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);renderBreak(p);recrop();}
     function skillRows(p){const T=SKILL_TEXT[p.id];const cur=(arr)=>arr?arr[0][1]+(arr.length>1?'（Lv30、Lv50 再解鎖新效果）':''):'效果設計中';return [['攻',p.attack,T.atk.sum],['絕',p.ultimate,T.ult.sum+'・冷卻 '+p.cooldown+' 次出手'],['防',p.defense,cur(T.def)],['輔',p.support,cur(T.aux)]];}
     function renderSkills(p){const T=SKILL_TEXT[p.id],lv=1;const tiers=arr=>arr?'<ul class="tiers">'+arr.map(([l,t,g])=>{const n=parseInt(l.slice(2)),on=lv>=n;return `<li class="${on?'on':'off'}"><b>${l}</b><span>${escapeHtml(t)}${g?'<i class="grow">隨武學等級提升效果強度</i>':''}</span>${on?'':'<em class="lock">未解鎖</em>'}</li>`}).join('')+'</ul>':'';const box=make('div','sk-scroll');box.innerHTML=`<section class="d-card"><h3>武學<small>目前武學等級 Lv${lv}</small></h3><div class="d-skill"><div class="ds-head"><i>攻</i><b>${escapeHtml(p.attack)}</b></div><p>${escapeHtml(T.atk.sum)}</p></div><div class="d-skill"><div class="ds-head"><i>絕</i><b>${escapeHtml(p.ultimate)}</b><small>冷卻 ${p.cooldown} 次出手</small></div><p>${escapeHtml(T.ult.sum)}</p></div><div class="d-skill"><div class="ds-head"><i>防</i><b>${escapeHtml(p.defense)}</b></div>${tiers(T.def)}</div><div class="d-skill"><div class="ds-head"><i>輔</i><b>${escapeHtml(p.support)}</b></div>${tiers(T.aux)}</div></section>`;$('#panel-skills').replaceChildren(box);renderTrainBar(p);}
@@ -1139,33 +1154,74 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function faceMarkup(p){return `<span class="face-crop"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="face" style="${PortraitCrop.cropStyle(p.id,.75,'face')}"></span>`;}
     function recrop(){requestAnimationFrame(()=>document.querySelectorAll('img[data-spec]').forEach(i=>PortraitCrop.applyCrop(i,i.dataset.pid,i.dataset.spec)));}
     addEventListener('resize',recrop);
-    function renderFormation(){const switcher=$('#team-switch');switcher.replaceChildren();for(let n=0;n<6;n++){const btn=make('button','',`第 ${n+1} 隊`);btn.type='button';btn.disabled=n>=2;btn.setAttribute('aria-pressed',String(team===n));if(n>=2)btn.innerHTML=`第 ${n+1} 隊<small>🔒 未解鎖</small>`;else if(Dispatch.of(n)){btn.innerHTML=`第 ${n+1} 隊<small class="on-task">委託中</small>`;btn.classList.add('on-task-tab');}if(n<2)btn.addEventListener('click',()=>{team=n;selection=null;renderFormation();});switcher.append(btn);}const job=Dispatch.of(team),hint=$('#formation-hint');hint.textContent=job?`第 ${team+1} 隊正在執行「${job.name}」，隊伍鎖定；到委託頁中斷或等委託結束後才能編輯。`:HINT_DEFAULT;hint.classList.toggle('busy-hint',!!job);$('#formation-grid').classList.toggle('team-busy',!!job);const grid=$('#formation-grid');grid.replaceChildren();for(let row=0;row<3;row++){grid.append(make('span','rank-label',['前','中','後'][row]));for(let col=0;col<5;col++){const index=row*5+col,id=teams[team][index],p=people.find(v=>v.id===id),btn=make('button','formation-cell'+(selection?.type==='cell'&&selection.index===index?' selected':''));btn.type='button';btn.dataset.index=index;btn.setAttribute('aria-label',['前','中','後'][row]+'排第'+(col+1)+'格'+(p?'，'+p.name:'，空格'));btn.innerHTML=p?`${faceMarkup(p)}<span class="face-name">${p.name}</span>`:'<span aria-hidden="true">＋</span>';btn.addEventListener('click',()=>clickCell(index));if(p)bindDrag(btn,{type:'cell',index,id:p.id});grid.append(btn);}}const candidates=$('#candidate-list');candidates.replaceChildren();people.forEach(p=>{const locked=p.status!=='idle',used=Object.values(teams[team]).includes(p.id),other=teams.findIndex((t,i)=>i!==team&&Object.values(t).includes(p.id)),elsewhere=other>=0,btn=make('button','candidate'+(locked?' locked':'')+(used||elsewhere?' used':'')+(elsewhere?' elsewhere':'')+(selection?.type==='candidate'&&selection.id===p.id?' selected':''));btn.type='button';btn.dataset.id=p.id;btn.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>${used?'<span class="used-label">已編入</span>':elsewhere?`<span class="used-label">已編入第${other+1}隊</span>`:''}${locked?'<span class="lock-mark" aria-hidden="true">🔒</span>':''}`;btn.setAttribute('aria-label',p.name+(used?'，已編入':elsewhere?'，已編入第'+(other+1)+'隊':'')+(locked?'，'+statusNames[p.status]+'，不可編入':''));btn.addEventListener('click',()=>{if(teamBusy())return;if(locked){toast(statusNames[p.status]+'，不能編入');return;}if(elsewhere){toast(p.name+' 已在第'+(other+1)+'隊，一名角色只能加入一隊');return;}const lineup=teams[team];if(used){const at=Object.keys(lineup).find(k=>lineup[k]===p.id);delete lineup[at];saveTeams();renderFormation();return;}const open=SLOT_ORDER.find(i=>!lineup[i]);if(open===undefined||Object.keys(lineup).length>=6){toast('每隊最多 6 人');return;}lineup[open]=p.id;saveTeams();renderFormation();});if(!locked&&!elsewhere)bindDrag(btn,{type:'candidate',id:p.id});candidates.append(btn);});}
+    function renderFormation(){const switcher=$('#team-switch');switcher.replaceChildren();for(let n=0;n<6;n++){const unlocked=Guide.teamUnlocked();const btn=make('button','',`第 ${n+1} 隊`);btn.type='button';btn.disabled=n>=unlocked;btn.setAttribute('aria-pressed',String(team===n));if(n>=unlocked)btn.innerHTML=`第 ${n+1} 隊<small>🔒 未解鎖</small>`;else if(unlocked>=2&&Guide.defaultTeam()===n)btn.innerHTML=`第 ${n+1} 隊<small class="default-seal">預設</small>`;else if(Dispatch.of(n)){btn.innerHTML=`第 ${n+1} 隊<small class="on-task">委託中</small>`;btn.classList.add('on-task-tab');}if(n<unlocked)btn.addEventListener('click',()=>{team=n;selection=null;renderFormation();});switcher.append(btn);}const job=Dispatch.of(team),hint=$('#formation-hint');hint.textContent=job?`第 ${team+1} 隊正在執行「${job.name}」，隊伍鎖定；到委託頁中斷或等委託結束後才能編輯。`:HINT_DEFAULT;hint.classList.toggle('busy-hint',!!job);$('#formation-grid').classList.toggle('team-busy',!!job);const grid=$('#formation-grid');grid.replaceChildren();for(let row=0;row<3;row++){grid.append(make('span','rank-label',['前','中','後'][row]));for(let col=0;col<5;col++){const index=row*5+col,id=teams[team][index],p=people.find(v=>v.id===id),btn=make('button','formation-cell'+(selection?.type==='cell'&&selection.index===index?' selected':''));btn.type='button';btn.dataset.index=index;btn.setAttribute('aria-label',['前','中','後'][row]+'排第'+(col+1)+'格'+(p?'，'+p.name:'，空格'));btn.innerHTML=p?`${faceMarkup(p)}<span class="face-name">${p.name}</span>`:'<span aria-hidden="true">＋</span>';btn.addEventListener('click',()=>clickCell(index));if(p)bindDrag(btn,{type:'cell',index,id:p.id});grid.append(btn);}}const candidates=$('#candidate-list');candidates.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach(p=>{const locked=p.status!=='idle',used=Object.values(teams[team]).includes(p.id),other=teams.findIndex((t,i)=>i!==team&&Object.values(t).includes(p.id)),elsewhere=other>=0,btn=make('button','candidate'+(locked?' locked':'')+(used||elsewhere?' used':'')+(elsewhere?' elsewhere':'')+(selection?.type==='candidate'&&selection.id===p.id?' selected':''));btn.type='button';btn.dataset.id=p.id;btn.innerHTML=`${faceMarkup(p)}<span class="face-name">${p.name}</span>${used?'<span class="used-label">已編入</span>':elsewhere?`<span class="used-label">已編入第${other+1}隊</span>`:p.status==='locked'?'<span class="used-label">戰鬥未開放</span>':''}${locked?'<span class="lock-mark" aria-hidden="true">🔒</span>':''}`;btn.setAttribute('aria-label',p.name+(used?'，已編入':elsewhere?'，已編入第'+(other+1)+'隊':'')+(locked?'，'+statusNames[p.status]+'，不可編入':''));btn.addEventListener('click',()=>{if(teamBusy())return;if(locked){toast(statusNames[p.status]+'，不能編入');return;}if(elsewhere){toast(p.name+' 已在第'+(other+1)+'隊，一名角色只能加入一隊');return;}const lineup=teams[team];if(used){const at=Object.keys(lineup).find(k=>lineup[k]===p.id);delete lineup[at];selection=null;saveTeams();renderFormation();return;}if(selection?.type==='candidate'&&selection.id===p.id){selection=null;renderFormation();return;}if(Object.keys(lineup).length>=6){toast('每隊最多 6 人');return;}selection={type:'candidate',id:p.id};renderFormation();toast('點一個格子，讓 '+p.name+' 站到那裡');});if(!locked&&!elsewhere)bindDrag(btn,{type:'candidate',id:p.id});candidates.append(btn);});}
     const SLOT_ORDER=[2,1,3,0,4,7,6,8,5,9,12,11,13,10,14];
     function saveTeams(){try{localStorage.setItem(TEAM_KEY,JSON.stringify(teams));}catch(e){toast('儲存失敗：瀏覽器不允許存檔');}}
     function movePerson(source,target){const ok=movePerson0(source,target);if(ok)saveTeams();return ok;}
     function movePerson0(source,target){if(teamBusy())return false;const lineup=teams[team],id=source.type==='cell'?lineup[source.index]:source.id;if(!id)return false;const p=people.find(v=>v.id===id);if(p.status!=='idle'){toast(statusNames[p.status]+'，不能移動');return false;}const from=source.type==='cell'?source.index:Number(Object.keys(lineup).find(k=>lineup[k]===id));if(target.type==='remove'){if(source.type!=='cell')return false;delete lineup[from];return true;}const to=target.index,displaced=lineup[to];if(from===to)return false;if(displaced&&people.find(v=>v.id===displaced)?.status!=='idle'){toast('該角色目前不能移動');return false;}if(!Number.isInteger(from)&&!displaced&&Object.keys(lineup).length>=6){toast('每隊最多 6 人');return false;}if(Number.isInteger(from)){if(displaced)lineup[from]=displaced;else delete lineup[from];}lineup[to]=id;return true;}
-    function clickCell(index){if(teamBusy())return;const id=teams[team][index],q=people.find(v=>v.id===id);if(q){if(q.status!=='idle'){toast(statusNames[q.status]+'，不能移動');return;}delete teams[team][index];saveTeams();}renderFormation();}
+    // 12-09 jun 回報編隊無法指定位置：改成「點角色→點格子」放到指定位置；點隊中角色選取後可點別格換位，再點同一格移出
+    function clickCell(index){if(teamBusy())return;const id=teams[team][index],q=people.find(v=>v.id===id);
+      if(selection){const sel=selection;selection=null;if(sel.type==='cell'&&sel.index===index){if(q){delete teams[team][index];saveTeams();}renderFormation();return;}movePerson(sel.type==='cell'?{type:'cell',index:sel.index,id:teams[team][sel.index]}:sel,{type:'cell',index});renderFormation();return;}
+      if(q){if(q.status!=='idle'){toast(statusNames[q.status]+'，不能移動');return;}selection={type:'cell',index,id};renderFormation();toast('點別的格子換位置，再點一次移出隊伍');return;}
+      toast('先點下方的角色，再點格子');}
     let drag=null;
-    function bindDrag(button,source){button.addEventListener('pointerdown',event=>{if(event.button!==0||drag)return;drag={pointerId:event.pointerId,source,startX:event.clientX,startY:event.clientY,button,active:false,ghost:null};document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);});}
+    document.addEventListener('dragstart',e=>{if(e.target.closest?.('.formation-cell,.candidate'))e.preventDefault();});
+    function bindDrag(button,source){button.addEventListener('pointerdown',event=>{if(event.button!==0)return;if(drag){drag.ghost?.remove();drag=null;}drag={pointerId:event.pointerId,source,startX:event.clientX,startY:event.clientY,button,active:false,ghost:null};document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);});}
     function dragMove(event){if(!drag||event.pointerId!==drag.pointerId)return;if(!drag.active&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<6)return;if(!drag.active){drag.active=true;const p=people.find(v=>v.id===drag.source.id);drag.ghost=make('div','drag-ghost');drag.ghost.innerHTML=`${faceMarkup(p)}<span>${p.name}</span>`;document.body.append(drag.ghost);}event.preventDefault();drag.ghost.style.left=(event.clientX+10)+'px';drag.ghost.style.top=(event.clientY+10)+'px';document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target)target.classList.add('drop-target');}
     function dragEnd(event){if(!drag||event.pointerId!==drag.pointerId)return;document.removeEventListener('pointermove',dragMove);document.removeEventListener('pointerup',dragEnd);document.removeEventListener('pointercancel',dragEnd);if(drag.active){const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target){const destination=target.classList.contains('formation-cell')?{type:'cell',index:Number(target.dataset.index)}:{type:'remove'};movePerson(drag.source,destination);}const oldButton=drag.button;oldButton.addEventListener('click',event=>{event.stopImmediatePropagation();event.preventDefault();},{capture:true,once:true});drag.ghost?.remove();selection=null;renderFormation();}document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));drag=null;}
     setInterval(()=>{document.querySelectorAll('[data-train]').forEach(el=>{const t=TRAIN[el.dataset.train];if(t)el.textContent=fmtElapsed(Date.now()-t.start);});},1000);
-    renderRoster();selectTab(0);showSection('roster');
-    if(location.hash==='#formation')showSection('formation');
-    if(location.hash.startsWith('#detail')){selectedPerson=0;renderDetail();showSection('detail');selectTab(location.hash==='#detail-skills'?1:location.hash==='#detail-breakthrough'?2:0);}
+    const START_HASH=location.hash; // 12-09 修：showSection('roster') 會清掉網址 hash，先記下來
+    renderRoster();selectTab(0);showSection('roster');$('#roster-count')&&($('#roster-count').textContent='角色 '+people.filter(p=>Guide.owns(p.id)).length+'／12');
+    if(START_HASH==='#formation')showSection('formation');
+    if(START_HASH.startsWith('#detail')){selectedPerson=0;renderDetail();showSection('detail');selectTab(START_HASH==='#detail-skills'?1:START_HASH==='#detail-breakthrough'?2:0);}
     $('#open-formation').addEventListener('click',()=>showSection('formation'));
     $('#roster-sort').addEventListener('click',()=>toast('排序功能準備中'));
     $('#roster-filter').addEventListener('click',()=>toast('篩選功能準備中'));
     $('#back-to-roster').addEventListener('click',()=>showSection('roster'));
     $('#roster-nav').addEventListener('click',event=>{if(section!=='roster'){event.preventDefault();showSection('roster');}});
-    $('#prev-person').addEventListener('click',()=>{selectedPerson=(selectedPerson+people.length-1)%people.length;renderDetail();selectTab(0);});
-    $('#next-person').addEventListener('click',()=>{selectedPerson=(selectedPerson+1)%people.length;renderDetail();selectTab(0);});
+    $('#prev-person').addEventListener('click',()=>{const ids=people.map((p,i)=>Guide.owns(p.id)?i:-1).filter(i=>i>=0),at=ids.indexOf(selectedPerson);selectedPerson=ids[(at+ids.length-1)%ids.length];renderDetail();selectTab(0);});
+    $('#next-person').addEventListener('click',()=>{const ids=people.map((p,i)=>Guide.owns(p.id)?i:-1).filter(i=>i>=0),at=ids.indexOf(selectedPerson);selectedPerson=ids[(at+1)%ids.length];renderDetail();selectTab(0);});
     const tabs=[...$('#detail-tabs').querySelectorAll('[role="tab"]')];tabs.forEach((tab,i)=>tab.addEventListener('click',()=>selectTab(i)));
     $('#detail-tabs').addEventListener('keydown',event=>{const i=tabs.indexOf(event.target);if(i<0)return;let next;if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(event.key==='ArrowRight')next=(i+1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(next);tabs[next].focus();});
     $('#dialog-close').addEventListener('click',closeDialog);
     $('#dialog-confirm').addEventListener('click',()=>dialogAction?.());
     $('#dialog').addEventListener('click',event=>{if(event.target===$('#dialog'))closeDialog();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#dialog').hidden)closeDialog();});
-  </script>
+      // G1 新手編隊與隊伍預設
+    const newbieMode=!!(window.Guide&&Guide.active()), isXihu=newbieMode&&Guide.is('xihu')&&new URLSearchParams(location.search).get('from')==='xihu';
+    let defaultRow=document.getElementById('default-team-row');
+    if(!defaultRow){defaultRow=document.createElement('div');defaultRow.id='default-team-row';defaultRow.style.cssText='display:flex;justify-content:flex-end;gap:8px;margin:8px 0';document.getElementById('team-switch').after(defaultRow);}
+    let proceed=document.getElementById('formation-proceed');
+    if(!proceed){proceed=document.createElement('button');proceed.id='formation-proceed';proceed.type='button';proceed.className='metal-btn';proceed.style.cssText='display:none;width:100%;margin:10px 0 14px;min-height:44px;font:700 16px var(--serif)';document.querySelector('.battle-mat').after(proceed);}
+    function newbieLineup(){return Object.values(teams[0]||{});}
+    function hasStarter(id){return newbieLineup().includes(id);}
+    function refreshG1(){
+      const active=newbieMode&&(Guide.is('formation')||isXihu), both=hasStarter('chu')&&hasStarter('lin');
+      defaultRow.replaceChildren();
+      if(Guide.teamUnlocked()>=2){const b=make('button','small-btn',Guide.defaultTeam()===team?'預設隊伍':'設為預設');b.type='button';b.disabled=Guide.defaultTeam()===team||team>=Guide.teamUnlocked()||teamBusy();b.addEventListener('click',()=>{Guide.setDefaultTeam(team);toast(`第 ${team+1} 隊已設為預設隊伍，歷練出戰用這一隊`);renderFormation();});defaultRow.append(b);}
+      proceed.style.display=active&&both?'block':'none';proceed.textContent=isXihu?'返回西湖':'前往歷練';
+      if(active){document.getElementById('back-to-roster').disabled=true;document.getElementById('roster-nav').setAttribute('aria-disabled','true');}
+    }
+    const oldRenderFormation=renderFormation;
+    renderFormation=function(){oldRenderFormation();refreshG1();};
+    proceed.addEventListener('click',()=>{if(!hasStarter('chu')||!hasStarter('lin'))return;Guide.closeTip();if(isXihu){const seg=new URLSearchParams(location.search).get('seg')||'1';location.href=`tactics.html?stage=xihu&seg=${encodeURIComponent(seg)}`;}else{Guide.advance('map');location.href='map.html';}});
+    const _saveTeams=saveTeams;
+    saveTeams=function(){_saveTeams();refreshG1();};
+    if(newbieMode&&Guide.is('formation')){
+      showSection('formation');
+      Guide.lock(['#back-to-roster','#roster-nav'],'完成引導後開放');Guide.lockNav(['roster-nav']);
+      const waitFor=predicate=>new Promise(resolve=>{const t=setInterval(()=>{if(predicate()){clearInterval(t);resolve();}},180);});
+      (async()=>{
+        await Guide.tip('這是第 1 隊的陣型。出戰時，大家就照這裡的位置站。',{target:'#formation-grid',mode:'explain',pos:'bottom',id:'e1'});
+        if(!hasStarter('chu')){Guide.tip('點楚流雲，再點一個空格，讓他上陣。',{target:'#candidate-list [data-id="chu"]',mode:'operation',pos:'bottom',id:Guide.seen('e2')?undefined:'e2'});await waitFor(()=>hasStarter('chu'));Guide.closeTip();}
+        if(!Guide.seen('e3')) await Guide.tip('站前排的人先挨打。根骨高、血多的，適合站前面。',{target:'#formation-grid .formation-cell:nth-child(-n+6)',mode:'explain',pos:'top',id:'e3'});
+        if(!hasStarter('lin')){Guide.tip('點林靜詩，再點一個空格，把她也排進隊伍。',{target:'#candidate-list [data-id="lin"]',mode:'operation',pos:'bottom',id:Guide.seen('e4')?undefined:'e4'});await waitFor(()=>hasStarter('lin'));Guide.closeTip();}
+        if(!Guide.seen('e5')) await Guide.tip('隊伍會自動儲存。點隊中角色再點別格可以換位置（也能拖曳）；點同一格兩次就移出隊伍。',{target:'#formation-grid',mode:'explain',pos:'bottom',id:'e5'});
+        await waitFor(()=>hasStarter('chu')&&hasStarter('lin'));
+        await Guide.tip('隊伍排好了，出發去西湖吧！',{target:'#formation-proceed',mode:'operation',pos:'top',id:Guide.seen('e6')?undefined:'e6'});
+      })();
+    } else if(isXihu){showSection('formation');Guide.lock(['#back-to-roster','#roster-nav'],'完成引導後開放');Guide.lockNav(['roster-nav']);}
+    if(location.search.includes('teams=2')&&Guide.teamUnlocked()<2){/* Guide 讀取網址參數，保留明確防呆 */}
+    refreshG1();</script>
 </body>
 </html>
