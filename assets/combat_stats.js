@@ -9,9 +9,9 @@
  */
 (function(){
 const BASE_SKILLS={qingxu:['spr','wis',.4],daofa:['str','cou',1.5],jianfa:['str','agi',1.5],anqi:['agi','will',1],boji:['str','con',1.5],gunfa:['str','will',1.5],cishu:['agi','cou',1.2],dianxue:['agi','wis',1],qiangfa:['str','cou',1.5],gongshu:['agi','will',1.2],bianfa:['agi','spr',1.3],yinlu:['spr','wis',1]};
-const SKILL={nie:'qiangfa',gu:'jianfa',wu:'gunfa',luo:'dianxue',feng:'jianfa',li:'cishu',chu:'daofa',lin:'dianxue'};
-const WEAPON={nie:'槍',gu:'劍',wu:'棍',luo:'指套',feng:'劍',li:'短刃',chu:'刀',lin:'指套'};
-const MOVE_RANGE={nie:[1,2],gu:[1,1],wu:[1,2],luo:[1,1],feng:[1,1],li:[2,1],chu:[1,1],lin:[1,1]};
+const SKILL={nie:'qiangfa',gu:'jianfa',wu:'gunfa',luo:'dianxue',feng:'jianfa',li:'cishu',chu:'daofa',lin:'dianxue',qinxi:'jianfa',lvqiu:'jianfa',tususu:'gongshu',miaoqing:'dianxue',yeruochen:'anqi',wunian:'boji'};
+const WEAPON={nie:'槍',gu:'劍',wu:'棍',luo:'指套',feng:'劍',li:'短刃',chu:'刀',lin:'指套',qinxi:'劍',lvqiu:'劍',tususu:'弓',miaoqing:'指套',yeruochen:'飛刀',wunian:'拳套'};
+const MOVE_RANGE={nie:[1,2],gu:[1,1],wu:[1,2],luo:[1,1],feng:[1,1],li:[2,1],chu:[1,1],lin:[1,1],qinxi:[1,1],lvqiu:[1,1],tususu:[1,4],miaoqing:[1,1],yeruochen:[1,3],wunian:[1,1]};
 const EQ_KEY='jfxyl6_equip_v2',SLOTS=['頭','手','身體','足','飾品'];
 // 12-09 jun：新角色沒有任何裝備，只有兵器欄拿該兵器類型的新手兵器（攻擊 1）；兵器欄卸下後回到新手兵器
 function equipBase(weapon){return {'頭':'','手':Items.noviceFor(weapon),'身體':'','足':'','飾品':''}}
