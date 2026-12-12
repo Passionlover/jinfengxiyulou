@@ -1066,16 +1066,16 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 
   <script src="assets/guide.js?v=20261209z"></script>
 <script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
-<script src="assets/hero_stats.js?v=20261211wn2"></script>
-<script src="assets/portrait_crop.js?v=20261211wn"></script>
-  <script src="assets/shards.js?v=20261211wn"></script>
+<script src="assets/hero_stats.js?v=20261212mx2"></script>
+<script src="assets/portrait_crop.js?v=20261212mx2"></script>
+  <script src="assets/shards.js?v=20261212mx2"></script>
   <script src="assets/items.js?v=20261209z"></script><script src="assets/item_desc.js?v=20261209z"></script>
   <script src="assets/inventory.js?v=20261209z"></script>
 <script src="assets/mob_data.js?v=20261208a"></script>
 <script src="assets/progress.js?v=20261209z"></script>
 <script src="assets/wallet.js?v=20261209z"></script>
-  <script src="assets/dispatch.js?v=20261211wn"></script>
-  <script src="assets/combat_stats.js?v=20261211wn"></script>
+  <script src="assets/dispatch.js?v=20261212mx2"></script>
+  <script src="assets/combat_stats.js?v=20261212mx2"></script>
 
 <script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
   <script>
@@ -1093,7 +1093,9 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
        {id:'tususu',name:'屠素素',school:'破軍府',weapon:'弓',portrait:'portrait_tususu.jpg',face:{x:54,y:27,s:3.0},attack:'軍弓訣（屠素素版）',ultimate:'開弓貫朔漠',defense:'穿陣步（屠素素版）',support:'定心訣（屠素素版）',cooldown:2,status:'idle'},
        {id:'miaoqing',name:'苗青',school:'藥王居',weapon:'指套',portrait:'portrait_miaoqing.jpg',face:{x:50,y:21,s:2.4},attack:'青囊回春針（苗青版）',ultimate:'一縷探生門',defense:'懸壺身法（苗青版）',support:'岐黃養正訣（苗青版）',cooldown:1,status:'idle'},
        {id:'yeruochen',name:'葉若塵',school:'血羅聖教',weapon:'飛刀',portrait:'portrait_yeruochen.jpg',face:{x:51,y:29,s:2.2},attack:'血袖針（葉若塵版）',ultimate:'血袖奪魂',defense:'紅羅夜影步（葉若塵版）',support:'枯榮心經（葉若塵版）',cooldown:2,status:'idle'},
-       {id:'wunian',name:'無念',school:'無相寺',weapon:'拳套',portrait:'portrait_wunian.jpg',face:{x:51,y:21,s:2.2},attack:'無相拳',ultimate:'見性擒心',defense:'渡雲身法（無念版）',support:'洗塵明心訣（無念版）',cooldown:2,status:'idle'}
+       {id:'wunian',name:'無念',school:'無相寺',weapon:'拳套',portrait:'portrait_wunian.jpg',face:{x:51,y:21,s:2.2},attack:'無相拳',ultimate:'見性擒心',defense:'渡雲身法（無念版）',support:'洗塵明心訣（無念版）',cooldown:2,status:'idle'},
+       {id:'huoxunlie',name:'火尋烈',school:'煌火宮',weapon:'刀',portrait:'portrait_huoxunlie.jpg',face:{x:58,y:16,s:2.2},attack:'燼煬刀',ultimate:'炙魂斬',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
+       {id:'muxuan',name:'穆煊',school:'煌火宮',weapon:'拳套',portrait:'portrait_muxuan.jpg',face:{x:59,y:16,s:2.2},attack:'赤焰手',ultimate:'燒骨手',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'}
     ];
     people.forEach(p=>p.stats=HeroStats[p.id]);
     const statusNames={idle:'待命',commission:'委託中',training:'閉關中',locked:'戰鬥尚未開放'};
@@ -1128,7 +1130,9 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
       tususu:{atk:{sum:'射程 2～5 格・二連射，每段 75% 傷害；掩護射擊：目標身邊一圈有我方隊友時，傷害 +20%',moves:'扣弦懸滿月、覘準避鋒隙、沉腕鎖敵蹤、卷羽藏鋒鏑、滿彀摧九關'},ult:{sum:'選一個方向，一箭貫穿整條直線上的所有敵人，每人 130% 傷害'},def:[['Lv1','前方一格有隊友時，受到傷害 −10%（上限 20%）',1],['Lv30','閃避率 +6%（上限 12%）',1],['Lv50','閃避成功時，怒氣 +8',1]],aux:[['Lv1','開場行動條 +20，先射第一箭',1],['Lv30','前方隊友每被攻擊一次，屠素素行動條 +4',1],['Lv50','我方有人倒下時，屠素素行動條 +30，立刻補射',1]]},
       miaoqing:{atk:{sum:'治療友軍・射程 0～2 格：當下回復 50%，之後 2 次行動開始時各再回復 30%（合計 110%）',moves:'青囊回春針'},ult:{sum:'治療友軍・射程 0～2 格：當下回復 100%，之後 2 次行動開始時各再回復 60%（合計 220%），必定解除一個負面狀態'},def:[['Lv1','閃避成功時，25% 機率自身獲得持續回復（2 次行動各 50%）',1],['Lv30','閃避成功時，解除自身一個負面狀態',1],['Lv50','閃避成功時，怒氣 +6',1]],aux:[['Lv1','治療氣血高於 50% 的隊友時治療量 +10%；每次治療 50% 機率解除目標一個負面狀態',1],['Lv30','持續回復每次生效時，50% 機率解除目標一個負面狀態',1],['Lv50','目標身上還有她的持續回復時，治療量 +20%',1]]},
       yeruochen:{atk:{sum:'射程 1～3 格・單段 90% 傷害；會心率 +20%（上限 35%）',moves:'袖裡藏鋒、三更潛渡、一針封喉、暗香浮動、紫電穿雲'},ult:{sum:'射程 1～4 格・單人 140% 傷害，必定會心'},def:[['Lv1','閃避率 +10%（上限 20%）',1],['Lv30','閃避成功時，25% 機率反擲一刀，對出手的敵人造成 50% 傷害',0],['Lv50','閃避成功後，下一次攻擊必定會心',0]],aux:[['Lv1','會心時，回復本次傷害 15% 的氣血',0],['Lv30','會心傷害由 1.5 倍提高到 1.8 倍',0],['Lv50','自身氣血低於 50% 時，會心率 +10%',0]]},
-      wunian:{atk:{sum:'射程 1 格・兩段，每段 70% 傷害',moves:'破妄、一印斷念、一指伏妄、空拳歸真、懾心一印'},ult:{sum:'射程 1 格・單人四段，每段 50% 傷害'},def:[['Lv1','被攻擊後，下一次攻擊傷害 +15%',1],['Lv30','閃避率 +5%',1],['Lv50','擊倒敵人時，怒氣 +15',0]],aux:[['Lv1','被近戰攻擊後，30% 機率立刻還一拳，造成 50% 傷害（機率上限 45%）',1],['Lv30','身邊每有一名敵人，自身攻擊 +5%（最多 +15%）',0],['Lv50','還手傷害由 50% 提高到 80%',0]]}
+      wunian:{atk:{sum:'射程 1 格・兩段，每段 70% 傷害',moves:'破妄、一印斷念、一指伏妄、空拳歸真、懾心一印'},ult:{sum:'射程 1 格・單人四段，每段 50% 傷害'},def:[['Lv1','被攻擊後，下一次攻擊傷害 +15%',1],['Lv30','閃避率 +5%',1],['Lv50','擊倒敵人時，怒氣 +15',0]],aux:[['Lv1','被近戰攻擊後，30% 機率立刻還一拳，造成 50% 傷害（機率上限 45%）',1],['Lv30','身邊每有一名敵人，自身攻擊 +5%（最多 +15%）',0],['Lv50','還手傷害由 50% 提高到 80%',0]]},
+      huoxunlie:{atk:{sum:'射程 1 格・單人 130% 傷害；命中時灼燒 +1 級（最高 3 級）',moves:'烈灼斬、焦骨斬、炙魂斬、狼煙斬、燒鋒斬'},ult:{sum:'射程 1 格・單人 200% 傷害；灼燒直接升到 3 級'},def:[['Lv1','攻擊 +15%、自身防禦 −15%（放棄防禦換攻擊）',1],['Lv30','攻擊灼燒中的敵人，傷害 +10%',1],['Lv50','每次讓敵人陷入或加深灼燒，怒氣 +10',0]],aux:[['Lv1','最大氣血 +15%',1],['Lv30','出手時 30% 機率攻擊 +20%，持續 2 次行動',0],['Lv50','自己造成的灼燒，每級降防由 −8% 提高到 −12%',0]]},
+      muxuan:{atk:{sum:'射程 1 格・兩段，每段 65% 傷害；每段命中灼燒 +1 級（最高 3 級）',moves:'烈炙手、焦灼手、炙魂手、狠焰手、燒骨手'},ult:{sum:'射程 1 格・單人 160% 傷害；目標每 1 級灼燒再 +15%'},def:[['Lv1','攻擊 +10%、自身防禦 −15%',1],['Lv30','閃避 +6%',1],['Lv50','每次讓敵人陷入或加深灼燒，怒氣 +5',0]],aux:[['Lv1','最大氣血 +15%',1],['Lv30','攻擊灼燒中的敵人，傷害 +10%',1],['Lv50','自己造成的灼燒，每級扣血由 2% 提高到 3%',0]]}
     };
     const statNames={str:'臂力',con:'根骨',agi:'機敏',cou:'膽識',will:'定性',wis:'悟性',spr:'靈性',app:'容貌',luk:'福緣'};
     const schoolSeals={'破軍府':'破','純陽劍派':'陽','無相寺':'相','藥王居':'藥','清虛觀':'虛','血羅聖教':'羅','金風細雨樓':'樓'};

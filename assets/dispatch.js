@@ -23,8 +23,8 @@ const JOB_KEY='jfxyl6_dispatch',TASK_KEY='jfxyl6_commission_tasks',DONE_KEY='jfx
 const TEAM_COUNT=1; // 12-09 jun：初始只開第 1 隊，第 2 隊鎖定（解鎖條件待定）；與 assets/guide.js TEAM_UNLOCKED 一致
 const REFRESH_MS=60*60*1000;
 const DEFAULT_TEAMS=[{1:'wu',2:'nie',3:'gu',5:'li',9:'feng',12:'luo'},{}];
-const PORTRAITS={nie:'portrait_nie.jpg',gu:'portrait_gu.jpg',wu:'portrait_wuxin.jpg',luo:'portrait_luo.jpg',feng:'portrait_fengxuan.png',li:'portrait_liyu.jpg',chu:'portrait_chu.jpg',lin:'portrait_lin.jpg',qinxi:'portrait_qinxi.jpg',lvqiu:'portrait_lvqiu.jpg',tususu:'portrait_tususu.jpg',miaoqing:'portrait_miaoqing.jpg',yeruochen:'portrait_yeruochen.jpg',wunian:'portrait_wunian.jpg'};
-const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨',chu:'楚流雲',lin:'林靜詩',qinxi:'秦夕',lvqiu:'閭丘清音',tususu:'屠素素',miaoqing:'苗青',yeruochen:'葉若塵',wunian:'無念'};
+const PORTRAITS={nie:'portrait_nie.jpg',gu:'portrait_gu.jpg',wu:'portrait_wuxin.jpg',luo:'portrait_luo.jpg',feng:'portrait_fengxuan.png',li:'portrait_liyu.jpg',chu:'portrait_chu.jpg',lin:'portrait_lin.jpg',qinxi:'portrait_qinxi.jpg',lvqiu:'portrait_lvqiu.jpg',tususu:'portrait_tususu.jpg',miaoqing:'portrait_miaoqing.jpg',yeruochen:'portrait_yeruochen.jpg',wunian:'portrait_wunian.jpg',huoxunlie:'portrait_huoxunlie.jpg',muxuan:'portrait_muxuan.jpg'};
+const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨',chu:'楚流雲',lin:'林靜詩',qinxi:'秦夕',lvqiu:'閭丘清音',tususu:'屠素素',miaoqing:'苗青',yeruochen:'葉若塵',wunian:'無念',huoxunlie:'火尋烈',muxuan:'穆煊'};
 const TYPES={'鏢局':{minutes:12,rate:60},'掃蕩':{minutes:30,rate:40},'蒐集':{minutes:20,rate:30}};
 // 六個委託（名稱、類型、起始等級、說明皆沿用 4.0 派遣模板）；kind＝掉落種類
 const TASKS=[
