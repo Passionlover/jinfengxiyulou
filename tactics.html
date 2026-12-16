@@ -174,7 +174,7 @@ const STAGES={xihu:{1:{title:'湖畔漁村',map:'assets/maps/map_07_xihu_village
  // 12-16 jun 定：楓林港（第八個歷練地點，錢塘江口漕運港）三段，戰場沿用明州海堤／泉州市集／泉州碼頭；MOB 全人形 15～17 級
  fenglin:{1:{title:'江口長堤',map:'assets/maps/map_25_mingzhou_seawall.png',enemies:[['matou','碼頭打手',1,0],['matou','碼頭打手',3,0],['matou','碼頭打手',2,1],['caobang','漕幫水手',1,1],['caobang','漕幫水手',3,1]]},2:{title:'商行街',map:'assets/maps/map_16_quanzhou_market.png',enemies:[['jiangfei','江匪',2,0],['matou','碼頭打手',1,1],['matou','碼頭打手',3,1],['caobang','漕幫水手',1,0],['caobang','漕幫水手',3,0]]},3:{title:'碼頭區',map:'assets/maps/map_17_quanzhou_dock.png',enemies:[['jiangfei','江匪',1,1],['jiangfei','江匪',2,1],['jiangfei','江匪',3,1],['caobang','漕幫水手',1,0],['caobang','漕幫水手',3,0]]}}
 };
-const STAGE_LABEL={xihu:'西湖',huqiu:'虎丘',meilin:'梅林',quanzhou:'泉州',lanting:'蘭亭',hangzhou:'杭州',mingzhou:'明州',fenglin:'楓林港'};
+const STAGE_LABEL={xihu:'西湖',huqiu:'虎丘',meilin:'梅林',quanzhou:'泉州',lanting:'蘭亭',hangzhou:'杭州南郊',mingzhou:'明州',fenglin:'楓林港'};
 const STAGE_NAME=URL_PARAMS.get('stage'),IS_STAGE=!!STAGES[STAGE_NAME];
 function readTrials(){try{const x=JSON.parse(localStorage.getItem(TRIAL_KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 if(IS_STAGE&&Guide.route(['xihu']))throw new Error('guide-redirect');
