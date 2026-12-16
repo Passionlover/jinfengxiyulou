@@ -377,6 +377,9 @@ body .shell::after{content:none;display:none}
     // 12-16 jun：楓林港＝第八個歷練地點（江口長堤／商行街／碼頭區），與明州同時在杭州三段全破後解鎖
     let fenglinCleared=[];try{fenglinCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').fenglin?.cleared||[];}catch(e){}
     const fenglin=places.find(p=>p.name==='楓林港');fenglin.locked=mingzhou.locked;fenglin.stars=fenglinCleared.length;fenglin.level='15～17 級';fenglin.traits=['碼頭打手','漕幫水手','江匪'];fenglin.rewards=[0,0,0];fenglin.stage='fenglin';
+    // 12-16 jun：京杭官道＝第九個歷練地點（城南官道／官道茶棚／林間夾道），楓林港三段全破即解鎖
+    let jinghangCleared=[];try{jinghangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').jinghang?.cleared||[];}catch(e){}
+    const jinghang=places.find(p=>p.name==='京杭官道');jinghang.locked=![1,2,3].every(n=>fenglinCleared.includes(n));jinghang.stars=jinghangCleared.length;jinghang.level='17～19 級';jinghang.traits=['剪徑賊','攔路賊','響馬'];jinghang.rewards=[0,0,0];jinghang.stage='jinghang';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -448,8 +451,8 @@ body .shell::after{content:none;display:none}
       if (width === view.width && height === view.height) return;
       stopCamera();
       // 12-09 jun：從歷練點離開回到地圖時，鏡頭停在該歷練點（網址 ?at=xihu）；其餘照舊以本樓置中
-      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港' })[new URLSearchParams(location.search).get('at')];
-      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港']; // 歷練地點開放順序（與 places 陣列順序不同）
+      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道' })[new URLSearchParams(location.search).get('at')];
+      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道']; // 歷練地點開放順序（與 places 陣列順序不同）
       const latest = UNLOCK_ORDER.map(n => places.find(p => p.name === n)).reverse().find(p => p && !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
       const start = (focus && [...places, ...landmarks].find(p => p.name === focus)) || latest || tower;
       const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - start.x;
