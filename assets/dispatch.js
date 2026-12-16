@@ -23,8 +23,8 @@ const JOB_KEY='jfxyl6_dispatch',TASK_KEY='jfxyl6_commission_tasks',DONE_KEY='jfx
 const TEAM_COUNT=1; // 12-09 jun：初始只開第 1 隊，第 2 隊鎖定（解鎖條件待定）；與 assets/guide.js TEAM_UNLOCKED 一致
 const REFRESH_MS=60*60*1000;
 const DEFAULT_TEAMS=[{1:'wu',2:'nie',3:'gu',5:'li',9:'feng',12:'luo'},{}];
-const PORTRAITS={nie:'portrait_nie.jpg',gu:'portrait_gu.jpg',wu:'portrait_wuxin.jpg',luo:'portrait_luo.jpg',feng:'portrait_fengxuan.png',li:'portrait_liyu.jpg',chu:'portrait_chu.jpg',lin:'portrait_lin.jpg',qinxi:'portrait_qinxi.jpg',lvqiu:'portrait_lvqiu.jpg',tususu:'portrait_tususu.jpg',miaoqing:'portrait_miaoqing.jpg',yeruochen:'portrait_yeruochen.jpg',wunian:'portrait_wunian.jpg',huoxunlie:'portrait_huoxunlie.jpg',muxuan:'portrait_muxuan.jpg'};
-const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨',chu:'楚流雲',lin:'林靜詩',qinxi:'秦夕',lvqiu:'閭丘清音',tususu:'屠素素',miaoqing:'苗青',yeruochen:'葉若塵',wunian:'無念',huoxunlie:'火尋烈',muxuan:'穆煊'};
+const PORTRAITS={nie:'portrait_nie.jpg',gu:'portrait_gu.jpg',wu:'portrait_wuxin.jpg',luo:'portrait_luo.jpg',feng:'portrait_fengxuan.png',li:'portrait_liyu.jpg',chu:'portrait_chu.jpg',lin:'portrait_lin.jpg',qinxi:'portrait_qinxi.jpg',lvqiu:'portrait_lvqiu.jpg',tususu:'portrait_tususu.jpg',miaoqing:'portrait_miaoqing.jpg',yeruochen:'portrait_yeruochen.jpg',wunian:'portrait_wunian.jpg',huoxunlie:'portrait_huoxunlie.jpg',muxuan:'portrait_muxuan.jpg',yi:'portrait_yi.jpg',mayuhuang:'portrait_mayuhuang.jpg',mengjin:'portrait_mengjin.jpg',lifei:'portrait_lifei.jpg'};
+const NAMES={nie:'聶寒',gu:'顧曉陽',wu:'無心',luo:'洛軒',feng:'封玄',li:'厲雨',chu:'楚流雲',lin:'林靜詩',qinxi:'秦夕',lvqiu:'閭丘清音',tususu:'屠素素',miaoqing:'苗青',yeruochen:'葉若塵',wunian:'無念',huoxunlie:'火尋烈',muxuan:'穆煊',yi:'仡驩',mayuhuang:'麻羽凰',mengjin:'孟津',lifei:'李霏'};
 const TYPES={'鏢局':{minutes:12,rate:60},'掃蕩':{minutes:30,rate:40},'蒐集':{minutes:20,rate:30}};
 // 六個委託（名稱、類型、起始等級、說明皆沿用 4.0 派遣模板）；kind＝掉落種類
 const TASKS=[
@@ -35,7 +35,9 @@ const TASKS=[
  {id:'souji-1',name:'藥材蒐集',type:'蒐集',level:3,kind:'herb',flavor:'入山採集藥材，途中野獸只是尋常阻礙。'},
  {id:'souji-2',name:'礦脈開採',type:'蒐集',level:27,kind:'ore',flavor:'深山礦脈富饒，野獸盤據阻擋開採。'}
 ];
-const LEVELS=MobData.pool().map(n=>MobData.MOBS[n].lv),LEVEL_MIN=Math.min(...LEVELS),LEVEL_MAX=Math.max(...LEVELS);
+// 12-16 jun：只用已放進地點、有定等級的 MOB（lv＝null 為未定，不參與委託）
+const placedPool=cat=>MobData.pool(cat).filter(n=>MobData.MOBS[n].lv!=null);
+const LEVELS=placedPool().map(n=>MobData.MOBS[n].lv),LEVEL_MIN=Math.min(...LEVELS),LEVEL_MAX=Math.max(...LEVELS);
 // 資料版本：舊版（委託尚未正式化）留下的派遣紀錄格式不同，第一次載入新版時一次清掉，避免隊伍卡在「委託中」
 try{if(localStorage.getItem('jfxyl6_commission_ver')!=='2'){[JOB_KEY,TASK_KEY,DONE_KEY].forEach(k=>localStorage.removeItem(k));localStorage.setItem('jfxyl6_commission_ver','2')}}catch(e){}
 function read(key,fb){try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==='object'?v:fb}catch(e){return fb}}
@@ -49,12 +51,12 @@ function refreshIfDue(){const s=taskState();if(Date.now()-s.last<REFRESH_MS)retu
 function nextRefreshMs(){return Math.max(0,taskState().last+REFRESH_MS-Date.now())}
 function levelOf(id){return taskState().levels[id]}
 // ===== 獎勵（出發時依任務等級算好，出發後不再變）=====
-function pool(cat,level){const names=MobData.pool(cat);let r=1,p=[];while(p.length<2&&r<=LEVEL_MAX){p=names.filter(n=>Math.abs(MobData.MOBS[n].lv-level)<=r);r++}return p}
+function pool(cat,level){const names=placedPool(cat);let r=1,p=[];while(p.length<2&&r<=100){p=names.filter(n=>Math.abs(MobData.MOBS[n].lv-level)<=r);r++}return p}
 function dropCount(def,level){return def.kind==='none'?0:(def.type==='蒐集'?level*2:level)}
 function rollDrops(def,level){const items={},n=dropCount(def,level);if(!n)return items;const put=(name)=>{items[name]=(items[name]||0)+1};
  if(def.kind==='herb'){for(let i=0;i<n;i++)put(Items.tierItem(Items.HERBS,level));return items}
  if(def.kind==='ore'){for(let i=0;i<n;i++)put(Items.tierItem(Items.ORES,level));return items}
- const p=pool(def.kind==='beast'?'animal':'humanoid',level);
+ const p=pool(def.kind==='beast'?'animal':'humanoid',level);if(!p.length)return items;
  for(let i=0;i<n;i++){const mob=MobData.MOBS[p[Math.floor(Math.random()*p.length)]],total=mob.loot.reduce((a,l)=>a+l[0],0);let r=Math.random()*total,pick=mob.loot[mob.loot.length-1][1];for(const [w,name] of mob.loot){if(r<w){pick=name;break}r-=w}put(pick)}
  return items}
 function plan(def,level){const t=TYPES[def.type];return {minutes:t.minutes,copper:level*t.rate,exp:level*t.minutes*5}}
