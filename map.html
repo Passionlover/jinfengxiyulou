@@ -678,7 +678,7 @@ body .shell::after{content:none;display:none}
             const state = JSON.parse(localStorage.getItem('jfxyl6_trials_v1') || '{}');
             cleared = Array.isArray(state?.[stage]?.cleared) ? state[stage].cleared : [];
           } catch (e) {}
-          const seg = [1, 2, 3].find(n => !cleared.includes(n)) || 1; // 12-16 jun：全破後重刷一律從第 1 段開始（原本從上次打的那段出發）
+          const seg = 1; // 12-17 jun 連戰：出發一律從第 1 段開始（第一次打也一樣），一路延續狀態打到第 3 段
           if (tutorialMap) {
             tutorialVisitActive = false;
             Guide.closeTip();
