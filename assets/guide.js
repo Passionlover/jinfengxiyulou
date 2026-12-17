@@ -113,10 +113,10 @@
 .guide-dialogue{position:fixed;z-index:2050;left:50%;transform:translateX(-50%);bottom:12px;width:min(370px,calc(100vw - 20px));min-height:142px;padding:12px 14px 24px;color:#302a20;background:linear-gradient(135deg,#e7ddc5,#d8c9a8);border:2px solid #8b6b46;box-shadow:inset 0 0 0 2px #f4ecd9,0 4px 14px #0009;cursor:pointer}
 .guide-dialogue[hidden]{display:none}
 .guide-dialogue .gd-line{display:flex;align-items:flex-start;gap:10px;padding-top:6px}
-.guide-dialogue .gd-line img{width:54px;height:54px;object-fit:contain;flex:none}
+.guide-dialogue .gd-line img{width:54px;height:54px;object-fit:contain;flex:none;align-self:center}
 .guide-dialogue .gd-name{display:inline-block;margin:0 0 7px;padding:2px 10px;border:1px solid #806b49;background:#b8aa8a;color:#302a20;font:700 14px "DFKai-SB",serif}
 .guide-dialogue .gd-text{margin:0;font:16px/1.65 "DFKai-SB","Microsoft JhengHei",serif;overflow-wrap:anywhere}
-.guide-dialogue .gd-narration{justify-content:center;text-align:center;padding-top:14px}
+.guide-dialogue .gd-narration{justify-content:center;align-items:center;text-align:center;padding-top:14px}
 .guide-dialogue .gd-narration .gd-text{font-size:14px;color:#716653;background:#d2c6aa;border-inline:1px solid #b7a989;padding:8px 10px}
 .guide-dialogue .gd-skip{position:absolute;right:7px;top:6px;min-height:28px;padding:2px 9px;border:1px solid #786342;background:#d2c29f;color:#302a20;font-size:12px;cursor:pointer}
 .guide-dialogue .gd-skip[hidden]{display:none}
@@ -226,7 +226,7 @@
       box.setAttribute('aria-live', 'polite');
       box.innerHTML = '<button class="gd-skip" type="button">略過</button><div class="gd-body"></div><span class="gd-more">點擊繼續</span>';
       const skip = box.querySelector('.gd-skip'); skip.hidden = !seenBefore;
-      let i = 0;
+      let i = 0, fixedH = 0; /* 12-18 jun：對話行數不同時頭像與人名會上下跳 → 同一段對話固定用最高那句的高度，頭像垂直置中當錨點 */
       function draw() {
         const l = lines[i], body = box.querySelector('.gd-body'); body.replaceChildren();
         const row = document.createElement('div'); row.className = 'gd-line' + (l.person === 'narration' ? ' gd-narration' : '');
@@ -234,12 +234,14 @@
         const copy = document.createElement('div');
         if (l.person !== 'narration') { const n = document.createElement('div'); n.className = 'gd-name'; n.textContent = l.person === 'hero' ? '樓主' : l.speaker; copy.appendChild(n); }
         const p = document.createElement('p'); p.className = 'gd-text'; p.textContent = l.text; copy.appendChild(p);
-        row.appendChild(copy); body.appendChild(row);
+        row.appendChild(copy); if (fixedH) row.style.minHeight = fixedH + 'px'; body.appendChild(row);
       }
       function done() { box.hidden = true; shade.hidden = true; box.removeEventListener('click', next); shade.removeEventListener('click', next); if (opts.id) Guide.markSeen(opts.id); resolve(); }
       function next(e) { if (e.target === skip) { e.stopPropagation(); done(); return; } if (i >= lines.length - 1) { done(); return; } i++; draw(); }
       box.addEventListener('click', next); shade.addEventListener('click', next);
-      draw(); box.hidden = false;
+      box.hidden = false;
+      for (i = 0; i < lines.length; i++) { draw(); fixedH = Math.max(fixedH, box.querySelector('.gd-body').firstChild.offsetHeight); }
+      i = 0; draw();
     });
   }
 })();
