@@ -1623,7 +1623,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "林姑娘一個人出門了？",
+      "text": "靜詩姐姐一個人出門了？",
       "right": false,
       "cont": true
      },
@@ -2188,7 +2188,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "林姑娘去了蘇州？",
+      "text": "姐姐去了蘇州？",
       "right": false,
       "cont": true
      },
@@ -2199,7 +2199,7 @@ window.StoryMain=[
       "right": false
      },
      {
-      "text": "楚流雲點點頭，深信不疑，還湊近看了看那綢子，說顏色好看，配林姑娘正好。"
+      "text": "楚流雲點點頭，深信不疑，還湊近看了看那綢子，說顏色好看，配靜詩姐姐正好。"
      },
      {
       "text": "林靜詩笑得眉眼彎彎："

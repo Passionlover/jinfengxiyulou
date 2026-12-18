@@ -383,7 +383,7 @@ body .shell::after{content:none;display:none}
           </header>
           <article class="prose" id="prose">
             <p class="reading-end" id="reading-end">本節完</p>
-            <div class="reading-reward" id="reading-reward" hidden><div><div class="rw-label">本節獎勵</div><div class="rw-amount">英雄帖 <b>+50</b></div><div class="rw-have"></div></div><button type="button" id="reward-claim">領取</button></div>
+            <div class="reading-reward" id="reading-reward" hidden><div><div class="rw-label">本節獎勵</div><div class="rw-amount"><span class="rw-item">英雄帖</span> <b>+50</b></div><div class="rw-have"></div></div><button type="button" id="reward-claim">領取</button></div>
           </article>
         </div>
       </div>
@@ -433,16 +433,13 @@ body .shell::after{content:none;display:none}
   </template>
 
   <script src="assets/guide.js?v=20261209z"></script><script src="assets/wallet.js?v=20261209z"></script>
-  <script src="assets/story_main.js?v=20261210b"></script>
+  <script src="assets/story_main.js?v=20261218a"></script>
+  <script src="assets/progress.js?v=20261209z"></script><script src="assets/shards.js?v=20261212mx2"></script>
+  <script src="assets/story_chars.js?v=20261218a"></script>
   <script>
     const chapters = {
       main: [],
-      side: [
-        { name: '顧曉陽 · 初陽', count: 3, state: 'done', person: 'gu', group: '人物故事' },
-        { name: '洛軒 · 青囊', count: 4, state: 'current', person: 'luo', section: 1, group: '人物故事' },
-        { name: '厲雨 · 紅羅', count: 3, state: 'unread', person: 'liyu', group: '人物故事' },
-        { name: '雨夜客棧（示意）', count: 2, state: 'unread', person: 'hero', group: '江湖故事' }
-      ]
+      side: []
     };
     const statusLabels = {
       done: { text: '已讀', icon: '#i-check' },
@@ -456,13 +453,21 @@ body .shell::after{content:none;display:none}
     const GUIDE_PROLOGUE = Guide.is('prologue');
     const STORY_KEY = 'jfxyl6_story_v1';
     const mainStory = window.StoryMain || [];
+    // 12-18 jun：人物故事接進支線（assets/story_chars.js 由 tools/build_char_story.py 自 story_text/char_*.md 產生）
+    // 規範＝設定集九之八：序章登場即開放、第 1～5 章依該角色等級 10／20／30／40／50 開放；每章讀完得該角色碎片 ×5
+    const sideStory = (window.StoryChars || []).flatMap(c => c.chapters.map(ch => ({ ...ch, hero: c.hero, heroName: c.heroName })));
+    const SIDE_DEMO = [{ name: '雨夜客棧（示意）', count: 2, state: 'unread', person: 'hero', group: '江湖故事' }];
+    function storyOf(track) { return track === 'side' ? sideStory : mainStory; }
     function loadProgress() { try { return JSON.parse(localStorage.getItem(STORY_KEY) || '{}') || {}; } catch (e) { return {}; } }
     function saveProgress(p) { try { localStorage.setItem(STORY_KEY, JSON.stringify(p)); } catch (e) {} }
     let storyProgress = loadProgress();
-    let reading = { chapter: 0, section: 0 };
+    let reading = { track: 'main', chapter: 0, section: 0 };
     function chapterProgress(ch) { return storyProgress[ch.id] || { section: 0, read: [] }; }
     // 12-10 jun：章節解鎖門檻（build_story.py 的 UNLOCK）；歷練地點三段全破才開放
+    function heroLevel(id) { return window.Progress ? Progress.get(id).level : 1; }
+    function lockLabel(ch) { return ch.unlock ? ch.unlock.label : ch.heroName + ' ' + ch.level + ' 級開啟'; }
     function chapterLocked(ch) {
+      if (ch.level !== undefined) return heroLevel(ch.hero) < ch.level;
       if (!ch.unlock) return false;
       let cleared = [];
       try { cleared = JSON.parse(localStorage.getItem('jfxyl6_trials_v1') || '{}')[ch.unlock.trial]?.cleared || []; } catch (e) {}
@@ -488,11 +493,17 @@ body .shell::after{content:none;display:none}
       const pct = Math.round(p.read.length / ch.sections.length * 100);
       document.querySelector('#resume-track').setAttribute('aria-valuenow', String(pct));
       document.querySelector('#resume-track i').style.width = pct + '%';
-      resumeTarget = { chapter: mainStory.indexOf(ch), section: done ? 0 : p.section };
+      resumeTarget = { track: 'main', chapter: mainStory.indexOf(ch), section: done ? 0 : p.section };
     }
-    let resumeTarget = { chapter: 0, section: 0 };
+    function refreshSide() {
+      chapters.side = [...sideStory.map((ch, index) => {
+        const p = chapterProgress(ch), state = chapterState(ch);
+        return { name: ch.name, count: ch.sections.length, state, person: ch.hero, section: state === 'current' ? p.section + 1 : 0, story: index, group: '人物故事・' + ch.heroName };
+      }), ...SIDE_DEMO];
+    }
+    let resumeTarget = { track: 'main', chapter: 0, section: 0 };
     function markRead(ci, si) {
-      const ch = mainStory[ci]; const p = { ...chapterProgress(ch) }; p.read = [...new Set([...(p.read || []), si])].sort((a, b) => a - b); p.section = si;
+      const ch = storyOf(reading.track)[ci]; const p = { ...chapterProgress(ch) }; p.read = [...new Set([...(p.read || []), si])].sort((a, b) => a - b); p.section = si;
       storyProgress = { ...storyProgress, [ch.id]: p }; saveProgress(storyProgress);
     }
 
@@ -560,12 +571,12 @@ body .shell::after{content:none;display:none}
           position.textContent = chapter.section + '／' + chapter.count;
         }
         if (chapter.state === 'locked') {
-          button.dataset.toast = mainStory[chapter.story].unlock.label;
+          button.dataset.toast = lockLabel(storyOf(track)[chapter.story]);
         } else if (chapter.story !== undefined) {
           button.addEventListener('click', () => {
             opener = button;
-            const ch = mainStory[chapter.story], p = chapterProgress(ch);
-            reading = { chapter: chapter.story, section: chapterState(ch) === 'done' ? 0 : p.section };
+            const ch = storyOf(track)[chapter.story], p = chapterProgress(ch);
+            reading = { track, chapter: chapter.story, section: chapterState(ch) === 'done' ? 0 : p.section };
             readingBuilt = false;
             location.hash = 'read';
           });
@@ -589,7 +600,7 @@ body .shell::after{content:none;display:none}
 
     function buildReading() {
       prose.querySelectorAll(':scope > :not(#reading-end):not(#reading-reward)').forEach(node => node.remove());
-      const ch = mainStory[reading.chapter]; if (!ch) return;
+      const ch = storyOf(reading.track)[reading.chapter]; if (!ch) return;
       const sec = ch.sections[reading.section];
       document.querySelector('#cover-chapter').textContent = ch.name;
       document.querySelector('#cover-title').textContent = sec.title;
@@ -627,7 +638,32 @@ body .shell::after{content:none;display:none}
     // 12-09 英雄帖領取鈕：放在「本節完」之後；沒按就往下一節也會自動領，不會漏
     const rewardBox = document.querySelector('#reading-reward'), rewardBtn = document.querySelector('#reward-claim');
     function rewardKey() { return 'main:' + reading.chapter + ':' + reading.section; }
+    // 12-18 人物故事：每章讀完得該角色碎片 ×5（只在最後一節顯示；沒按就讀完也會自動領）
+    function sideChapter() { return reading.track === 'side' ? sideStory[reading.chapter] : null; }
+    function sideClaimed(ch) { return Boolean(chapterProgress(ch).claimed); }
+    function claimSide(ch) {
+      if (!ch || sideClaimed(ch) || !window.Shards) return false;
+      Shards.add(ch.hero, ch.shards);
+      storyProgress = { ...storyProgress, [ch.id]: { ...chapterProgress(ch), claimed: true } }; saveProgress(storyProgress);
+      return true;
+    }
     function renderReward(just) {
+      const sch = sideChapter();
+      rewardBox.querySelector('.rw-label').textContent = sch ? '本章獎勵' : '本節獎勵';
+      if (sch) {
+        if (reading.section < sch.sections.length - 1 || !window.Shards) { rewardBox.hidden = true; return; }
+        const done = sideClaimed(sch);
+        rewardBox.hidden = false;
+        rewardBox.classList.toggle('claimed', done);
+        rewardBox.classList.toggle('just-claimed', Boolean(just));
+        rewardBox.querySelector('.rw-item').textContent = sch.heroName + '碎片';
+        rewardBox.querySelector('.rw-amount b').textContent = '+' + sch.shards;
+        rewardBox.querySelector('.rw-have').textContent = '持有 ' + Shards.get(sch.hero).shards + ' 片';
+        rewardBtn.textContent = done ? '已領取' : '領取';
+        rewardBtn.disabled = done;
+        return;
+      }
+      rewardBox.querySelector('.rw-item').textContent = '英雄帖';
       if (!window.HeroTie) { rewardBox.hidden = true; return; }
       const done = HeroTie.isClaimed(rewardKey()), amt = HeroTie.RATE.mainSection;
       rewardBox.hidden = false;
@@ -639,6 +675,8 @@ body .shell::after{content:none;display:none}
       rewardBtn.disabled = done;
     }
     rewardBtn.addEventListener('click', () => {
+      const sch = sideChapter();
+      if (sch) { if (claimSide(sch)) renderReward(true); return; }
       if (!window.HeroTie || HeroTie.isClaimed(rewardKey())) return;
       HeroTie.earnOnce(rewardKey(), HeroTie.RATE.mainSection);
       renderReward(true);
@@ -648,7 +686,7 @@ body .shell::after{content:none;display:none}
     // 12-09 jun：新手引導要教「捲到最下面、按領取」。序章第一節捲到領取卡時提示；沒領就按下一節，先帶回領取卡
     let rewardTipOpen = false;
     function showRewardTip() {
-      if (rewardTipOpen || !window.HeroTie || HeroTie.isClaimed(rewardKey())) return;
+      if (rewardTipOpen || reading.track !== 'main' || !window.HeroTie || HeroTie.isClaimed(rewardKey())) return;
       rewardTipOpen = true;
       Guide.tip('讀完一節，可以領取英雄帖。按「領取」收下。', { target: '#reward-claim', mode: 'operation', pos: 'top' });
     }
@@ -658,7 +696,14 @@ body .shell::after{content:none;display:none}
       }, { threshold: 0.9 }).observe(rewardBox);
     }
     function gotoSection(delta) {
-      const ch = mainStory[reading.chapter]; if (!ch) return;
+      const ch = storyOf(reading.track)[reading.chapter]; if (!ch) return;
+      if (reading.track === 'side') {
+        const next = reading.section + delta;
+        if (next < 0) return;
+        if (next >= ch.sections.length) { claimSide(ch); location.hash = '#side'; return; }
+        reading = { ...reading, section: next };
+        buildReading(); readingScroll.scrollTop = 0; updateProgress(); return;
+      }
       if (GUIDE_PROLOGUE && delta > 0 && reading.chapter === 0 && reading.section === 0 && window.HeroTie && !HeroTie.isClaimed(rewardKey())) {
         readingScroll.scrollTo({ top: readingScroll.scrollHeight, behavior: 'smooth' }); setTimeout(showRewardTip, 500); return;
       }
@@ -695,8 +740,9 @@ body .shell::after{content:none;display:none}
       readingMeter.hidden = !read;
       bottomNav.hidden = read;
       readerBar.hidden = !read;
-      screenTitle.textContent = read ? (mainStory[reading.chapter]?.name || '故事') : '故事';
-      back.setAttribute('href', read ? '#main' : 'story.html');back.style.visibility = read ? 'visible' : 'hidden';
+      const rch = storyOf(reading.track)[reading.chapter];
+      screenTitle.textContent = read ? (rch?.name || '故事') : '故事';
+      back.setAttribute('href', read ? '#' + reading.track : 'story.html');back.style.visibility = read ? 'visible' : 'hidden';
       back.setAttribute('aria-label', '返回故事列表');
       if (switched && read) {
         readingScroll.scrollTop = 0;
@@ -722,7 +768,7 @@ body .shell::after{content:none;display:none}
     resume.addEventListener('click', () => { opener = resume; reading = { ...resumeTarget }; readingBuilt = false; });
     nextSection.addEventListener('click', () => gotoSection(1));
     prevSection.addEventListener('click', () => gotoSection(-1));
-    window.addEventListener('hashchange', () => { if (location.hash === '#main' || location.hash === '#side') { refreshMain(); showChapters(location.hash.slice(1)); } renderScreen(true); });
+    window.addEventListener('hashchange', () => { if (location.hash === '#main' || location.hash === '#side') { refreshMain(); refreshSide(); showChapters(location.hash.slice(1)); } renderScreen(true); });
     readingScroll.addEventListener('scroll', updateProgress, { passive: true });
     const readingResize = new ResizeObserver(updateProgress);
     readingResize.observe(readingScroll);
@@ -742,10 +788,11 @@ body .shell::after{content:none;display:none}
     });
 
     refreshMain();
+    refreshSide();
     reading = { ...resumeTarget };
     // 12-09 新手流程第①步：直接打開序章閱讀，不能回列表、不能整段跳過（可逐節閱讀）
     if (GUIDE_PROLOGUE) {
-      reading = { chapter: 0, section: chapterProgress(mainStory[0]).section || 0 };
+      reading = { track: 'main', chapter: 0, section: chapterProgress(mainStory[0]).section || 0 };
       if (location.hash !== '#read') history.replaceState(null, '', location.pathname + location.search + '#read');
       Guide.lock(back, '讀完序章後開放');
     }
