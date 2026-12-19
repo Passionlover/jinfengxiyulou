@@ -1778,8 +1778,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "賺錢？我也去！",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "小嵐從林靜詩身後鑽了出來，一身男裝，腰帶鬆鬆垮垮地掛在胯上。"
@@ -1801,8 +1800,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "沒有。",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "小嵐理直氣壯，",
@@ -1813,7 +1811,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "所以才要去賺。",
         "right": false,
-        "noPortrait": true,
         "cont": true
        },
        {
@@ -1997,8 +1994,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "流雲哥，你這樣寫到天黑也賣不完。",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "小嵐舔了舔筆尖，一筆下去，橫平豎直，收鋒乾淨俐落。"
@@ -2199,7 +2195,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "你、你怎麼……",
         "right": false,
-        "noPortrait": true,
         "cont": true
        },
        {
@@ -2215,8 +2210,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "流雲哥，你怎麼知道我缺這個？",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "person": "chu",
@@ -2245,7 +2239,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "走！",
         "right": false,
-        "noPortrait": true,
         "cont": true
        }
       ]
@@ -2443,8 +2436,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "比武招親？",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "楚流雲張了張嘴。"
@@ -2453,8 +2445,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "流雲哥，你招了誰？",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "楚流雲的耳根，一下子紅透了。"
@@ -2503,8 +2494,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "他握刀是為了保護我們！",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "小嵐從楚流雲身後探出半個身子，下巴抬得高高的。"
@@ -2597,7 +2587,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "歸！",
         "right": false,
-        "noPortrait": true,
         "cont": true
        },
        {
@@ -2624,7 +2613,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "流雲哥，你真笨。",
         "right": false,
-        "noPortrait": true,
         "cont": true
        },
        {
@@ -2634,8 +2622,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "流雲哥，你以後想做什麼？",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "楚流雲答不上來。"
@@ -2648,7 +2635,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "我呀，想每年都來看燈。",
         "right": false,
-        "noPortrait": true,
         "cont": true
        },
        {
@@ -2849,8 +2835,7 @@ window.StoryChars=[
         "person": "xiaolan",
         "name": "小嵐",
         "text": "流雲哥，你嚇死我了！",
-        "right": false,
-        "noPortrait": true
+        "right": false
        },
        {
         "text": "回去的路上，燈街已經空了。"
@@ -2863,7 +2848,6 @@ window.StoryChars=[
         "name": "小嵐",
         "text": "……比武招親的事，還沒跟我說清楚。",
         "right": false,
-        "noPortrait": true,
         "cont": true
        },
        {
@@ -2877,6 +2861,1064 @@ window.StoryChars=[
        },
        {
         "text": "楚流雲背著小嵐，跟著那一點光，一步一步，往回走。"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "hero": "lin",
+  "heroName": "林靜詩",
+  "chapters": [
+   {
+    "id": "lin00",
+    "name": "序章・蔚雲天",
+    "end": "序章完",
+    "level": 0,
+    "shards": 5,
+    "sections": [
+     {
+      "title": "帶回來的人",
+      "blocks": [
+       {
+        "text": "那天夜裡，樓門再開的時候，已經過了二更。"
+       },
+       {
+        "text": "林靜詩正在燈下對一本怎麼也對不平的帳，聽見門房一聲招呼，擱下筆就迎了出去。"
+       },
+       {
+        "text": "你走在前頭，衣襬沾著泥。身後跟著一個少年，一身灰撲撲的舊衣裳，左肩的布被血浸成了黑色。他走得很慢，每一步都像踩在不知深淺的地方。"
+       },
+       {
+        "text": "林靜詩看了少年一眼，又看你。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "他叫楚流雲。",
+        "right": true
+       },
+       {
+        "text": "你說，",
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "交給妳了。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "就這一句，你往書房去了。"
+       },
+       {
+        "text": "林靜詩在原地站了一下，轉過身。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "大娘，灶上還有火吧？熬一鍋粥，米要爛。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "東廂第三間收拾出來。被褥先拿新的，明天再抱去曬。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "熱水兩桶，乾淨的布，越多越好。",
+        "right": false
+       },
+       {
+        "text": "門房正要溜，被她一把叫住："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "藥櫃左邊第二格，金創藥，整罐拿來。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "一連串吩咐下去，廊下的燈一盞一盞亮了起來。"
+       },
+       {
+        "text": "少年站在門檻邊，一動也不動，像是不知道該把自己往哪裡擱。"
+       },
+       {
+        "text": "林靜詩走到他面前，彎下腰，看了看他的肩膀。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "疼不疼？",
+        "right": false
+       },
+       {
+        "text": "少年沒有答。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "不說話也行。",
+        "right": false
+       },
+       {
+        "text": "她伸手去解那條血布，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "疼就點頭。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "指尖才碰到衣角，少年整個人往後一縮，背撞上了門框。"
+       },
+       {
+        "text": "林靜詩的手停在半空。"
+       },
+       {
+        "text": "她看了他一會兒，把手收了回來："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "好，我不碰。你自己解，解得開嗎？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "少年低著頭，過了很久，才抬起沒受傷的那隻手，一圈一圈，把布解了下來。"
+       },
+       {
+        "text": "布底下的傷口很深。"
+       },
+       {
+        "text": "林靜詩沒有出聲。她接過門房捧來的藥罐，挖了一大塊藥膏，擱在掌心焐了焐，才遞到他面前。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "焐熱了，不冰。",
+        "right": false
+       },
+       {
+        "text": "少年看看那塊藥膏，又看看她。"
+       },
+       {
+        "text": "點了一下頭。"
+       }
+      ]
+     },
+     {
+      "title": "蔚雲天",
+      "blocks": [
+       {
+        "text": "藥換好了，粥也端來了。林靜詩把碗擱在床邊，說了聲「趁熱吃」，出去交代了幾件事。再回來時，碗還是滿的，床上沒有人。"
+       },
+       {
+        "text": "窗開著。"
+       },
+       {
+        "text": "她把東廂找了一遍，又去了廚房、井邊、樓門。門房說沒見人出去。"
+       },
+       {
+        "text": "最後，她在蔚雲天找到了他。"
+       },
+       {
+        "text": "亭子裡沒有點燈。少年坐在亭邊的石階上，抱著膝蓋，望著湖。月色很淡，照得他肩上新纏的白布格外顯眼。"
+       },
+       {
+        "text": "林靜詩故意把腳步放重了些。"
+       },
+       {
+        "text": "少年猛地站起來，一手往腰間摸去——那裡什麼也沒有。他的臉白了，背緊緊抵著亭柱。"
+       },
+       {
+        "text": "林靜詩在三步外停下。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "流雲。",
+        "right": false
+       },
+       {
+        "text": "少年盯著她："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……妳怎麼知道我的名字？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主叫我來找你的。我叫林靜詩。",
+        "right": false
+       },
+       {
+        "text": "她在石階另一頭坐下，離他遠遠的，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "你好啊。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "少年沒有坐。他往四下看了看，像在找什麼人。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……樓主呢？",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主有事，分不開身。",
+        "right": false
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "他什麼時候……",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "這我就不知道了。",
+        "right": false
+       },
+       {
+        "text": "林靜詩托著下巴，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "他那個人的心思，我從來沒猜準過。不過他說過的話，一定會兌現。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "少年站著沒動。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "他說把你交給我。",
+        "right": false
+       },
+       {
+        "text": "林靜詩拍了拍身邊的石階，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那就是交給我了。坐吧，站著不累？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "少年猶豫了很久，在石階最遠的那一頭坐了下來。"
+       },
+       {
+        "text": "湖風吹過來。遠處的蘆葦裡，有隻夜鷺叫了一聲。"
+       },
+       {
+        "text": "林靜詩從袖子裡摸出一個油紙包，打開，是兩塊桂花糕，壓得有點扁了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "大娘的粥你不吃，這個總要吃吧？",
+        "right": false
+       },
+       {
+        "text": "她拿起一塊，自己先咬了一口，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我偷藏的，別告訴廚房。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "少年看著那塊桂花糕。"
+       },
+       {
+        "text": "林靜詩把剩下的一塊連油紙推過去，推到他手邊，就轉頭看湖，不再看他。"
+       },
+       {
+        "text": "過了好一會兒，身旁傳來很輕的咀嚼聲。"
+       },
+       {
+        "text": "林靜詩嘴角動了動，還是看著湖。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "吃完了跟姐姐回去。粥熱一熱，還有一碗。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "十句話",
+      "blocks": [
+       {
+        "text": "那一夜，少年把粥喝得乾乾淨淨，還添了一碗。"
+       },
+       {
+        "text": "林靜詩去書房時，你還沒睡。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "吃了兩碗。",
+        "right": false
+       },
+       {
+        "text": "她倚在門邊，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "話，一句。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "哪一句？",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "問我怎麼知道他名字。",
+        "right": false
+       },
+       {
+        "text": "她想了想，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "還問了樓主在哪。算兩句。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "你翻過一頁帖子："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "不急。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "第二天一早，林靜詩端著藥去了東廂。"
+       },
+       {
+        "text": "換藥的時候，她從湖上的霧說到廚房的醃菜，從樓裡那隻偷魚的花貓說到後院新開的海棠，一句接著一句，沒停過。少年坐在床沿，低著頭，任她纏布。"
+       },
+       {
+        "text": "她說了十句，他點了一次頭。"
+       },
+       {
+        "text": "晚上，她又倚在書房門邊。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "今天十句，點了一次頭。",
+        "right": false
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "哪一句點的頭？",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "問他吃不吃辣。",
+        "right": false
+       },
+       {
+        "text": "林靜詩撇了撇嘴，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "不吃。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "你的嘴角動了一下。"
+       },
+       {
+        "text": "第三天，點頭沒有多，粥倒是多喝了半碗。"
+       },
+       {
+        "text": "那晚，林靜詩回到自己屋裡，又把那本帳攤開。三更的梆子響過，帳還是不平。"
+       },
+       {
+        "text": "院子裡傳來一聲極輕的門響。"
+       },
+       {
+        "text": "她推開窗。"
+       },
+       {
+        "text": "少年披著衣裳，摸黑穿過院子，往演武場去了。走到牆角，他停下來，從晾衣架上抽了一根竹竿。"
+       },
+       {
+        "text": "林靜詩張了張嘴，正要喊。"
+       },
+       {
+        "text": "演武場邊的廊下沒有點燈。柱子旁倚著一個青衫的影子，指間捏著一片樹葉。"
+       },
+       {
+        "text": "林靜詩看了那影子一會兒，把嘴閉上了。"
+       },
+       {
+        "text": "她輕輕合上窗，回到桌前，拿起筆。"
+       },
+       {
+        "text": "帳上那一筆，她看出錯在哪兒了。"
+       },
+       {
+        "text": "明早，該換藥了。"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lin01",
+    "name": "第一章・收帳",
+    "end": "第一章完",
+    "level": 10,
+    "shards": 5,
+    "sections": [
+     {
+      "title": "一兩",
+      "blocks": [
+       {
+        "text": "帳房裡只有算盤聲。"
+       },
+       {
+        "text": "林靜詩端著一碟桂花糕進來，輕輕擱在案角。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "花姐姐，歇一歇。",
+        "right": false
+       },
+       {
+        "text": "花宛容沒有抬頭："
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "上個月收城南米行，出門兩手空空，回來多了三盒點心、一支銀簪。帳上，少了一兩。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩眨眨眼："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "點心是給大家吃的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "簪子呢？",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……簪子是我的。",
+        "right": false
+       },
+       {
+        "text": "花宛容停了算盤，看她一眼，從案頭抽出一本薄帳，推過去。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "蘇州城西的綢莊。掌櫃在樓裡十一年，帳上沒錯過一筆。",
+        "right": false
+       },
+       {
+        "text": "她撥回一顆算珠，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "今年開春起，三季都報虧。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩翻了兩頁："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "帳是平的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "平得很。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那姐姐要我收什麼？",
+        "right": false
+       },
+       {
+        "text": "花宛容拈起一塊桂花糕，咬了一口，才慢慢說："
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "照規矩，商舖有事，要報給樓主。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩把帳冊往懷裡一抱，人已經到了門口。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "這回再少一兩，從妳月錢裡扣。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "知道啦——",
+        "right": false
+       },
+       {
+        "text": "書房裡，你正翻著帖子，門外的腳步聲由遠而近。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主——",
+        "right": false
+       },
+       {
+        "text": "她把帳冊往案上一擱，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "花姐姐說，蘇州有家綢莊，得您親自去看看。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "你翻了翻那本帳，又看了看她。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "她這麼說的？",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "差不多是這個意思。",
+        "right": false
+       },
+       {
+        "text": "林靜詩眼睛亮亮的，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "蘇州這時節，綢莊都上了新綢。樓主您整天悶在書房，也該——",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "妳想要哪一匹？",
+        "right": true
+       },
+       {
+        "text": "林靜詩一怔，隨即笑開了："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "到了再挑。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "你合上帖子，站起身。"
+       },
+       {
+        "text": "她已經轉身去喊門房備車了，走到廊下，又回過頭來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主，到了那兒，我就是個跟著哥哥出門買布的小姑娘。",
+        "right": false
+       },
+       {
+        "text": "你看著她。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "……妳本來就是。",
+        "right": true
+       },
+       {
+        "text": "林靜詩吐了吐舌頭，跑遠了。"
+       }
+      ]
+     },
+     {
+      "title": "綢莊",
+      "blocks": [
+       {
+        "text": "綢莊開在蘇州城西的長街上，門面三開間，簷下掛著一排新染的綢子，風一吹，紅的綠的翻成一片。"
+       },
+       {
+        "text": "掌櫃是個圓臉的中年人，一聽是樓裡來的，笑著迎出來，親自捧出三季的帳本。"
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "開春一場大雨，庫房漏了，泡壞了整整二十匹杭綢。帳上都記著，請樓主過目。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "他笑得很周到，搓手的時候，右手拇指一直在左手指節上來回地按。"
+       },
+       {
+        "text": "你接過帳本，擱在一邊，端起了茶。"
+       },
+       {
+        "text": "林靜詩一進門就換了個人。這匹摸摸，那匹比比，拉著小夥計問東問西，挑一匹嫌太素，挑一匹嫌太艷，嘰嘰喳喳沒個停。"
+       },
+       {
+        "text": "掌櫃陪著她一匹一匹地翻，臉上的笑沒落下來過。"
+       },
+       {
+        "text": "帳房門邊站著一個瘦高的年輕夥計，眉眼跟掌櫃像是一個模子印出來的，只是瘦，眼底一圈青。他兩手攏在袖裡，從你們進門起就沒動過。"
+       },
+       {
+        "text": "林靜詩捧著一匹綢子經過他身邊，他側身讓路，袖子裡喀啦一響。"
+       },
+       {
+        "text": "很輕，像兩顆小骨頭碰在一起。"
+       },
+       {
+        "text": "掌櫃的笑停了一下："
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "還杵著做什麼？去後頭把新到的料子搬出來！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "夥計低頭往後走。掌櫃望著他的背影，嘴唇動了動，又轉回來，笑得比剛才更周到了。"
+       },
+       {
+        "text": "你喝著茶，沒有出聲。"
+       },
+       {
+        "text": "林靜詩一路摸到庫房門口："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "裡頭還有沒有？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "裡頭都是陳貨，怕髒了姑娘的手……",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "她已經鑽進去了。"
+       },
+       {
+        "text": "最裡頭的角落蓋著一塊舊油布。她一掀，底下是一疊綢子，捆得整整齊齊，綢頭蓋著杭州織坊的朱戳，又滑又亮，一點水痕也沒有。"
+       },
+       {
+        "text": "她伸出手指，一匹一匹點過去，數到最後，停住了。"
+       },
+       {
+        "text": "二十。"
+       },
+       {
+        "text": "她把油布原樣蓋了回去，拍拍手上的灰，抱著一匹最便宜的素綢走了出來。"
+       }
+      ]
+     },
+     {
+      "title": "地滑",
+      "blocks": [
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "掌櫃的，這匹我要了。",
+        "right": false
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "姑娘好眼光。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "林靜詩把素綢擱在櫃上，低頭摸著綢面，像是隨口一提："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "庫房裡蓋著油布那一疊，是杭綢吧？顏色真好。可惜帳上說泡壞了，不然我就要那個。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "她抬起頭，笑得天真。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "是不是哪本帳記錯了？",
+        "right": false
+       },
+       {
+        "text": "鋪子裡靜了一下。"
+       },
+       {
+        "text": "掌櫃張了張嘴。只要說一句「是小人記錯了」，這事就過去了。"
+       },
+       {
+        "text": "他還沒開口，後頭傳來一陣響動。瘦高夥計懷裡抱著一本藍皮帳冊，從帳房裡衝了出來，頭也不回地往後門跑。"
+       },
+       {
+        "text": "林靜詩正把素綢往光下一抖，綢面揚起來，遮住了她半邊身子。"
+       },
+       {
+        "text": "夥計跑到綢架旁，膝彎忽然一軟，整個人往前一撲，撞翻了半架綢子。藍皮帳冊從他懷裡滑出去，落在你腳邊。"
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "你……",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "掌櫃的聲音變了調。",
+        "cont": true
+       },
+       {
+        "text": "小夥計看看滿地的綢子，小聲說："
+       },
+       {
+        "person": "huoji",
+        "name": "小夥計",
+        "text": "地上鋪著綢子，滑……",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "你彎腰撿起那本帳冊。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "地滑。",
+        "right": true
+       },
+       {
+        "text": "你說。",
+        "cont": true
+       },
+       {
+        "text": "你回頭看了林靜詩一眼。她蹲在地上，正一匹一匹撿起散落的綢子，撣掉灰，疊得整整齊齊。"
+       },
+       {
+        "text": "掌櫃已經跪下了。"
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "是小人賭的！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "他的額頭抵著地，",
+        "cont": true
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "帳是小人做的，錢是小人挪的，跟這孩子沒有關係！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "夥計趴在綢子堆裡，抬起頭，臉白得像紙："
+       },
+       {
+        "person": "son",
+        "name": "瘦高夥計",
+        "text": "爹——",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "zhanggui",
+        "name": "掌櫃",
+        "text": "閉嘴！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "你翻開帳冊。一筆一筆，都是掌櫃的字跡：哪一天，從哪一筆貨款挪了多少，還到哪一家賭坊。後頭有一行小字，有的寫著「已還」，有的空著。"
+       },
+       {
+        "text": "你翻到最後一頁，合上。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "帳還清之前，你照舊當掌櫃。",
+        "right": true
+       },
+       {
+        "text": "掌櫃愣住了。"
+       },
+       {
+        "text": "你把帳冊遞給那個夥計。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "你爹的字，你認得。往後這本，你來記。",
+        "right": true
+       },
+       {
+        "text": "夥計捧著帳冊，捧了很久，手一直在抖。"
+       }
+      ]
+     },
+     {
+      "title": "收帳",
+      "blocks": [
+       {
+        "text": "回到樓裡，天已經黑了，帳房的燈還亮著。"
+       },
+       {
+        "text": "林靜詩把那匹素綢擱在案上："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主買的，現銀。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "花宛容沒看綢子。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "綢莊的帳呢？",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "收了。",
+        "right": false
+       },
+       {
+        "text": "林靜詩挨著案邊坐下，伸手去拿桂花糕，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "往後每個月，掌櫃的兒子會親自送來。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "花宛容撥算盤的手停了。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "兒子？",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "瘦高瘦高的，眉眼跟他爹一個樣。",
+        "right": false
+       },
+       {
+        "text": "林靜詩咬了一口桂花糕，含含糊糊地說，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我瞎猜的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "花宛容看著她，看了好一會兒。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "十一年沒錯過一筆的人，忽然三季都錯。",
+        "right": false
+       },
+       {
+        "text": "她慢慢說，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "不是帳錯，是人出了事。帳我查得出來，人，我問不出來。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "所以姐姐叫我去？",
+        "right": false
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "妳裝傻的時候，人家才肯說真話。",
+        "right": false
+       },
+       {
+        "text": "林靜詩拿著半塊桂花糕，沒有往嘴裡送。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……姐姐這話，是誇我，還是損我？",
+        "right": false
+       },
+       {
+        "text": "花宛容沒有答。她從那疊舊帳冊裡抽出一本，翻到夾著紙條的那一頁。「城南米行，少一兩。」"
+       },
+       {
+        "text": "她提起筆，在那一行上，輕輕勾了一筆。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "下回綢莊的帳，還是妳去收。",
+        "right": false
+       },
+       {
+        "text": "林靜詩眨了眨眼："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那掌櫃還得還好幾年呢。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "所以叫妳去。",
+        "right": false
+       },
+       {
+        "text": "算盤聲又響了起來。"
+       },
+       {
+        "text": "林靜詩把剩下半塊桂花糕塞進嘴裡，托著腮，看著花宛容撥算盤，看了很久，一句話也沒說。"
        }
       ]
      }
