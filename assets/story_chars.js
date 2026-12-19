@@ -4206,98 +4206,105 @@ window.StoryChars=[
         "text": "你坐在艙口，撣了撣袖子上的水，什麼也沒說。"
        },
        {
-        "text": "那天夜裡，船泊在一處小鎮的河灣。"
+        "text": "那天夜裡，船泊在河灣。"
        },
        {
-        "text": "楚流雲坐在船尾，刀擱在膝上，一直沒睡。"
-       },
-       {
-        "text": "林靜詩端著一碗熱湯過來，在他身邊坐下："
+        "text": "林靜詩出艙一看，船尾空了——楚流雲背著包袱，已經走到了碼頭盡頭。"
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "還在想白天的事？",
-        "right": false,
-        "cont": true
+        "text": "楚流雲！",
+        "right": false
        },
        {
-        "text": "楚流雲沒有答。過了很久，才開口："
-       },
-       {
-        "person": "chu",
-        "name": "楚流雲",
-        "text": "姐姐，詩會……是不是要會作詩，才能去？",
-        "right": false,
-        "cont": true
+        "text": "林靜詩追上去，一把扯住包袱："
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "誰說的？",
-        "right": false
-       },
-       {
-        "person": "chu",
-        "name": "楚流雲",
-        "text": "我不會。",
-        "right": false
-       },
-       {
-        "text": "他低著頭，",
+        "text": "你去哪裡？",
+        "right": false,
         "cont": true
        },
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "去了，只會給樓主丟臉。",
-        "right": false,
-        "cont": true
+        "text": "回樓裡。我不去了。",
+        "right": false
        },
        {
-        "text": "林靜詩把湯碗塞進他手裡。"
-       },
-       {
-        "text": "楚流雲捧著碗，聲音更低了："
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "就因為那個人一句話？",
+        "right": false
        },
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "到了杭州，我在客棧等你們。",
+        "text": "他說得沒錯！",
+        "right": false
+       },
+       {
+        "text": "楚流雲忽然吼了出來，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "我就是個舞刀的！詩一句也不會！去了，只會讓樓主跟姐姐丟臉！",
         "right": false,
         "cont": true
        },
        {
-        "person": "lin",
-        "name": "林靜詩",
-        "text": "不行。",
-        "right": false
-       },
-       {
-        "text": "楚流雲抬起頭。"
+        "text": "林靜詩搶過包袱，往地上一摔。"
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主說一起去，就是一起去。",
+        "text": "誰說你丟臉了？",
         "right": false
        },
        {
-        "text": "林靜詩看著河面，",
+        "text": "聲音比楚流雲還大，",
         "cont": true
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "你只管坐著喝茶。誰笑你，姐姐都記著。",
+        "text": "樓主說一起去，就是一起去！你只管坐著喝茶——誰敢笑你，姐姐一筆一筆都記著，記到他笑不出來！",
         "right": false,
         "cont": true
        },
        {
-        "text": "河灣另一頭，那艘畫舫也泊在這裡，滿船的燈還亮著。有人在高聲吟詩，跟著就是一陣叫好。"
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "可是姐姐說過，誰都不許出風頭……",
+        "right": false
        },
        {
-        "text": "林靜詩望著那片燈火，看了很久。"
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那是說你！",
+        "right": false
+       },
+       {
+        "text": "河灣另一頭，那艘畫舫燈火通明。有人扯著嗓子怪叫："
+       },
+       {
+        "person": "jiading",
+        "name": "家丁",
+        "text": "舞刀的！舞刀的！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "引來一陣哄笑。",
+        "cont": true
+       },
+       {
+        "text": "林靜詩盯著那片燈火，一字一句地說："
        },
        {
         "person": "lin",
@@ -4833,13 +4840,16 @@ window.StoryChars=[
         "text": "那天夜裡，船泊在河灣。"
        },
        {
-        "text": "林靜詩出艙透氣，看見船頭點著風燈。楚流雲盤腿坐在燈下，膝上攤著一張紙，手裡握著一支筆，握得像握刀。"
+        "text": "船頭的風燈下，楚流雲盤腿坐著，握筆像握刀。見林靜詩過來，他慌忙把紙往背後藏，臉上蹭了一道墨。"
        },
        {
-        "text": "紙上已經寫了好幾個字，墨團了一個又一個。"
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "藏什麼？拿來。",
+        "right": false
        },
        {
-        "text": "他聽見腳步聲，抬起頭，有些不好意思。"
+        "text": "林靜詩一把搶過。紙上歪歪扭扭，全是同一個字——月。"
        },
        {
         "person": "chu",
@@ -4848,61 +4858,61 @@ window.StoryChars=[
         "right": false
        },
        {
-        "text": "他把紙往前遞了遞，",
+        "text": "楚流雲紅著臉，",
         "cont": true
        },
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "飛花令……能不能教我？",
+        "text": "飛花令……能不能教我？我想自己接。",
         "right": false,
         "cont": true
        },
        {
-        "text": "林靜詩看著那張紙，看了一會兒，在他身邊坐下，接過筆，在墨團旁邊寫了一個字。"
-       },
-       {
-        "text": "月。"
+        "text": "林靜詩看看他臉上那道墨，笑倒在船板上："
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "先學這一句。",
+        "text": "這是月？我還以為是一把斷了的刀！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "笑夠了，才一筆一筆帶著他寫。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "月出驚山鳥。明年誰再問『月什麼』，你就這樣接！",
         "right": false
        },
        {
-        "text": "她把筆塞回他手裡，",
-        "cont": true
-       },
-       {
-        "person": "lin",
-        "name": "林靜詩",
-        "text": "月出驚山鳥。",
-        "right": false,
-        "cont": true
-       },
-       {
-        "text": "楚流雲一筆一筆地照著描。描完了，那個「月」字歪歪扭扭，像被風吹斜了。"
-       },
-       {
-        "text": "林靜詩托著腮，看了很久。"
-       },
-       {
-        "person": "lin",
-        "name": "林靜詩",
-        "text": "醜得好。",
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……要是又接不上呢？",
         "right": false
        },
        {
-        "text": "她說，",
-        "cont": true
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "姐姐再替你接一回。",
+        "right": false
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "那姐姐不就又出風頭了？",
+        "right": false
+       },
+       {
+        "text": "林靜詩抬手就要擰，楚流雲抱著紙溜進了艙。"
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "明年中秋，你自己去接。",
-        "right": false,
-        "cont": true
+        "text": "楚流雲——！明天一早，給我寫一百遍！",
+        "right": false
        }
       ]
      }
@@ -5900,7 +5910,7 @@ window.StoryChars=[
         "cont": true
        },
        {
-        "text": "林靜詩把胭脂收回袖子裡，托著腮，看著池面上的燈影，看了很久。"
+        "text": "林靜詩把胭脂往袖子裡一塞，塞得飛快，像是怕她反悔。"
        },
        {
         "person": "lin",
