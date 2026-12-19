@@ -3923,6 +3923,990 @@ window.StoryChars=[
       ]
      }
     ]
+   },
+   {
+    "id": "lin02",
+    "name": "第二章・醉星樓",
+    "end": "第二章完",
+    "level": 20,
+    "shards": 5,
+    "sections": [
+     {
+      "title": "請帖",
+      "blocks": [
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主！",
+        "right": false
+       },
+       {
+        "text": "書房的門被一把推開。林靜詩手裡揚著一封信，人還沒站穩，話先到了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "杭州的鋪子來信，醉星樓八月十五要辦詩會！",
+        "right": false
+       },
+       {
+        "text": "你沒有抬頭："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "花宛容的信？",
+        "right": true,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "花姐姐叫我轉給您的。",
+        "right": false
+       },
+       {
+        "text": "她把信往案上一拍，正好壓住你在看的那張帖子，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "江南的讀書人，這回差不多全要去了。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "你把信推開，把帖子抽了回來。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "醉星樓是酒樓。",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "才不是您想的那種酒樓。",
+        "right": false
+       },
+       {
+        "text": "林靜詩繞到案邊，掰著手指數，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "品辭、論曲、說詞、吟詩，只要是讀書人，都知道那個地方。今年中秋要行飛花令，奪魁的人，在樓裡的牆上題名。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "所以？",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "所以我們去看看嘛。",
+        "right": false
+       },
+       {
+        "text": "你翻過一頁："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "我也沒說好——",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "話沒說完，案邊那道目光就扎了過來。"
+       },
+       {
+        "text": "你抬起頭。林靜詩雙手撐著案沿，一動也不動地瞪著你。"
+       },
+       {
+        "text": "你又把頭低了下去。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "……好吧。一起去。",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "就知道樓主最好了！",
+        "right": false
+       },
+       {
+        "text": "她轉身就往外跑，跑到門口，又折了回來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "流雲也去。整天劈木樁，人都要劈傻了。",
+        "right": false
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "他要練刀。",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "刀帶著，船上也能練。",
+        "right": false
+       },
+       {
+        "text": "不等你答，人已經不見了。"
+       },
+       {
+        "text": "演武場上，楚流雲正一刀一刀劈著木樁。林靜詩一把按住他的手，把刀推回鞘裡。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "收拾行李，明早出門。",
+        "right": false
+       },
+       {
+        "text": "楚流雲愣愣地看著她："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "去哪裡？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "杭州，醉星樓，詩會。",
+        "right": false
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……我不會作詩。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "誰要你作了？",
+        "right": false
+       },
+       {
+        "text": "林靜詩把刀塞回他懷裡，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我們是去看熱鬧的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "她豎起一根手指，在他鼻尖前晃了晃，又轉過頭，朝書房的方向揚聲："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "先說好——到了那兒只看熱鬧，誰都不許出風頭！",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "畫舫",
+      "blocks": [
+       {
+        "text": "往東走了一天陸路，進了蘇州，你們在城外碼頭上了一條烏篷船。"
+       },
+       {
+        "text": "船家說，順著運河往南，三四天就到杭州。"
+       },
+       {
+        "text": "船還沒離岸，後頭就傳來一陣鑼響。"
+       },
+       {
+        "person": "jiading",
+        "name": "家丁",
+        "text": "讓一讓！讓一讓！我家公子趕著去醉星樓！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "一艘三層高的畫舫從兩條貨船中間硬擠過來，船頭撞上烏篷船的船尾，整條船猛地一晃。林靜詩腳下一個踉蹌，被楚流雲伸手扶住。"
+       },
+       {
+        "text": "畫舫的欄杆邊倚著一個錦衣公子，手裡搖著一把泥金摺扇。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "醉星樓？",
+        "right": false
+       },
+       {
+        "text": "林靜詩站穩了，抬頭往上看，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "巧了，我們也是去醉星樓的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "錦衣公子的目光從她身上掠過，落到楚流雲腰間的刀上。"
+       },
+       {
+        "person": "jinyi",
+        "name": "錦衣公子",
+        "text": "醉星樓什麼時候，也收舞刀弄槍的了？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "畫舫上一陣哄笑。"
+       },
+       {
+        "text": "楚流雲的手按上了刀柄。"
+       },
+       {
+        "text": "林靜詩的手先一步蓋了上去，蓋得很輕，按得很穩。"
+       },
+       {
+        "text": "她仰起臉，笑得比誰都甜："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "公子說得是。我們鄉下人，就是去開開眼界，不敢擋公子的道。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "錦衣公子搖了搖扇子，轉身進了艙。畫舫的槳一齊划起，水花濺了烏篷船滿船頭。"
+       },
+       {
+        "text": "你坐在艙口，撣了撣袖子上的水，什麼也沒說。"
+       },
+       {
+        "text": "那天夜裡，船泊在一處小鎮的河灣。"
+       },
+       {
+        "text": "楚流雲坐在船尾，刀擱在膝上，一直沒睡。"
+       },
+       {
+        "text": "林靜詩端著一碗熱湯過來，在他身邊坐下："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "還在想白天的事？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "楚流雲沒有答。過了很久，才開口："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐，詩會……是不是要會作詩，才能去？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "誰說的？",
+        "right": false
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "我不會。",
+        "right": false
+       },
+       {
+        "text": "他低著頭，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "去了，只會給樓主丟臉。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩把湯碗塞進他手裡。"
+       },
+       {
+        "text": "楚流雲捧著碗，聲音更低了："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "到了杭州，我在客棧等你們。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "不行。",
+        "right": false
+       },
+       {
+        "text": "楚流雲抬起頭。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主說一起去，就是一起去。",
+        "right": false
+       },
+       {
+        "text": "林靜詩看著河面，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "你只管坐著喝茶。誰笑你，姐姐都記著。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "河灣另一頭，那艘畫舫也泊在這裡，滿船的燈還亮著。有人在高聲吟詩，跟著就是一陣叫好。"
+       },
+       {
+        "text": "林靜詩望著那片燈火，看了很久。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "醉星樓見。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "飛花令",
+      "blocks": [
+       {
+        "text": "八月十五，醉星樓。"
+       },
+       {
+        "text": "樓上樓下坐滿了人。窗外就是西湖，月亮還沒升起來，湖上已經漂滿了燈。"
+       },
+       {
+        "text": "主持詩會的是醉星樓的女東家，一身月白衣裙，聽說是杭州城裡數一數二的才女。她一桌一桌招呼過來，走到你們桌前，腳步停了。"
+       },
+       {
+        "person": "cainv",
+        "name": "才女",
+        "text": "這位公子面生。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "她親手替你斟了一杯茶，",
+        "cont": true
+       },
+       {
+        "person": "cainv",
+        "name": "才女",
+        "text": "頭一回來醉星樓？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "陪舍妹來看熱鬧。",
+        "right": true
+       },
+       {
+        "person": "cainv",
+        "name": "才女",
+        "text": "那今晚的詩，還請公子替我評一評。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "林靜詩捧著茶杯，笑得很乖："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "姑娘別費心了。我哥哥評詩，只會說『嗯』。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "才女掩嘴一笑，又替你添了半杯茶，才轉身走了。"
+       },
+       {
+        "text": "林靜詩盯著那半杯茶看了一會兒，伸手端過去，一口喝乾。"
+       },
+       {
+        "text": "楚流雲小聲說："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐，那杯是……",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我渴。",
+        "right": false
+       },
+       {
+        "text": "月亮升上來的時候，才女回到堂中，敲了一下玉磬。"
+       },
+       {
+        "person": "cainv",
+        "name": "才女",
+        "text": "今夜中秋，飛花令，就以『月』字為令。一人一句，句中要有『月』字，說過的不許再說。接不上的，罰酒三杯。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "一桌接一桌，詩句此起彼落。「床前明月光」「海上生明月」，滿堂叫好。"
+       },
+       {
+        "text": "輪到畫舫上那位錦衣公子，他搖著扇子站起來，張口就是一句「月落烏啼霜滿天」，又是滿堂喝采。"
+       },
+       {
+        "text": "他沒有坐下。扇子一收，往你們這桌一指。"
+       },
+       {
+        "person": "jinyi",
+        "name": "錦衣公子",
+        "text": "船上那位帶刀的兄台，也來一句如何？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "整座樓的目光都轉了過來。"
+       },
+       {
+        "text": "楚流雲站起身。他張了張嘴："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "月……",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "後面的字，一個也出不來。"
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "月什麼？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "有人在後排喊，",
+        "cont": true
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "月餅嗎？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "滿堂哄笑。"
+       },
+       {
+        "text": "錦衣公子慢條斯理地斟滿三杯酒，推到桌邊："
+       },
+       {
+        "person": "jinyi",
+        "name": "錦衣公子",
+        "text": "接不上，罰酒三杯。舞刀的，酒量總該有吧？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "楚流雲的臉漲得通紅。他沒有分辯，伸手去端第一杯。"
+       },
+       {
+        "text": "林靜詩把那杯酒按了下去。"
+       },
+       {
+        "text": "她看了你一眼。"
+       },
+       {
+        "text": "你把茶杯擱下，沒有攔。"
+       },
+       {
+        "text": "林靜詩站了起來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "這一輪，我替他接。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "第七字",
+      "blocks": [
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "舉杯邀明月。",
+        "right": false
+       },
+       {
+        "text": "林靜詩說得又輕又快，說完就要坐下。"
+       },
+       {
+        "person": "jinyi",
+        "name": "錦衣公子",
+        "text": "慢著。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "錦衣公子的扇子一攔，",
+        "cont": true
+       },
+       {
+        "person": "jinyi",
+        "name": "錦衣公子",
+        "text": "背得出一兩句，不算本事。既然姑娘替他接，就換個接法。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "他環顧四座，聲音揚了起來。"
+       },
+       {
+        "person": "jinyi",
+        "name": "錦衣公子",
+        "text": "『月』字從第一個字起，一句往後挪一字，一直挪到第七字。中間斷了，你們那桌，一人三杯。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "堂上一陣騷動。有人低聲說："
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "這是存心要她出醜……",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "才女看了你一眼。你端著茶，沒有出聲。"
+       },
+       {
+        "text": "林靜詩把袖子往上挽了挽。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "月出驚山鳥。",
+        "right": false
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第一字！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "後排有人喊。",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "明月松間照。",
+        "right": false
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第二字！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "今夜月明人盡望。",
+        "right": false
+       },
+       {
+        "text": "這回喊的人多了："
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第三字！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "秦時明月漢時關。",
+        "right": false
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第四——",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "長安一片月。",
+        "right": false
+       },
+       {
+        "text": "她不等人喊完，一句趕著一句。整座樓的人跟著數，聲音一聲比一聲響。"
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第五字！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "二十四橋明月夜。",
+        "right": false
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第六字！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "林靜詩頓了一下，轉頭看向窗外。月亮正掛在西湖上。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "江畔何人初見月。",
+        "right": false
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "第七字——！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "滿堂叫好聲轟地炸開，桌子都被拍得直響。"
+       },
+       {
+        "text": "林靜詩等叫好聲落下去，才轉過身來，對著錦衣公子笑了笑。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "輪到公子了。第七字，說過的不算。",
+        "right": false
+       },
+       {
+        "text": "錦衣公子臉上的笑僵住了。"
+       },
+       {
+        "text": "他打開扇子，又合上。張開嘴，又閉上。身邊的同伴一個個低下頭，誰也不看他。"
+       },
+       {
+        "text": "後排那個聲音又響了起來："
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "月什麼？月餅嗎？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "這一回，笑聲比剛才更響。"
+       },
+       {
+        "text": "林靜詩把桌邊那三杯酒，一杯一杯推了過去。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "接不上，罰酒三杯。讀書的，酒量總該有吧？",
+        "right": false
+       },
+       {
+        "text": "才女走回堂中，敲響了玉磬。"
+       },
+       {
+        "person": "cainv",
+        "name": "才女",
+        "text": "今夜飛花令魁首——",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "她捧著一支飽蘸了墨的筆，走到林靜詩面前，",
+        "cont": true
+       },
+       {
+        "person": "cainv",
+        "name": "才女",
+        "text": "還請姑娘留下名字，題在醉星樓的壁上。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "林靜詩伸出去的手，在半空停住了。"
+       },
+       {
+        "text": "她回過頭，看向你。"
+       },
+       {
+        "text": "你放下茶杯，站了起來，從才女手中接過了筆。"
+       }
+      ]
+     },
+     {
+      "title": "題壁",
+      "blocks": [
+       {
+        "text": "醉星樓的東壁上，歷年的魁首一個挨一個，題滿了名字。"
+       },
+       {
+        "text": "你在最新的一行前站定，提筆寫下："
+       },
+       {
+        "text": "中秋飛花令魁首　楚流雲之姐"
+       },
+       {
+        "text": "滿堂先是一靜，接著嗡嗡地議論開了。"
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "楚流雲？楚流雲是誰？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "guest",
+        "name": "座上客",
+        "text": "就是方才那個……接不上的？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "一道道目光轉向角落那張桌子。楚流雲坐得筆直，耳根一路紅到了脖子。"
+       },
+       {
+        "text": "錦衣公子站在壁前，盯著那三個字看了很久，一甩袖子，下樓去了。"
+       },
+       {
+        "text": "林靜詩看著牆上的字，嘴唇抿了又抿，終於沒忍住，笑出了聲。"
+       },
+       {
+        "text": "第二天一早，運河碼頭上霧還沒散。"
+       },
+       {
+        "text": "船正要開，一個小丫鬟提著裙子一路跑來，捧上一張折好的花箋。"
+       },
+       {
+        "person": "maid",
+        "name": "小丫鬟",
+        "text": "我家姑娘說，要親手交給公子。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "你還沒伸手，花箋已經到了林靜詩手裡。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "多謝妳家姑娘。",
+        "right": false
+       },
+       {
+        "text": "她笑得很甜，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我哥哥不識字，我念給他聽。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "小丫鬟張著嘴，看看她，又看看你，紅著臉跑了。"
+       },
+       {
+        "text": "林靜詩把花箋往袖子裡一塞。"
+       },
+       {
+        "text": "楚流雲在船頭小聲說："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "靜詩姐姐吃醋了……",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "你說什麼？",
+        "right": false
+       },
+       {
+        "text": "林靜詩伸手在他胳膊上狠狠一擰。楚流雲疼得叫出聲來，船家在船尾笑得直不起腰。"
+       },
+       {
+        "text": "你看著她的袖子："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "上面寫什麼？",
+        "right": true,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "寫你茶錢沒付。",
+        "right": false
+       },
+       {
+        "text": "那天夜裡，船泊在河灣。"
+       },
+       {
+        "text": "林靜詩出艙透氣，看見船頭點著風燈。楚流雲盤腿坐在燈下，膝上攤著一張紙，手裡握著一支筆，握得像握刀。"
+       },
+       {
+        "text": "紙上已經寫了好幾個字，墨團了一個又一個。"
+       },
+       {
+        "text": "他聽見腳步聲，抬起頭，有些不好意思。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐，",
+        "right": false
+       },
+       {
+        "text": "他把紙往前遞了遞，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "飛花令……能不能教我？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩看著那張紙，看了一會兒，在他身邊坐下，接過筆，在墨團旁邊寫了一個字。"
+       },
+       {
+        "text": "月。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "先學這一句。",
+        "right": false
+       },
+       {
+        "text": "她把筆塞回他手裡，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "月出驚山鳥。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "楚流雲一筆一筆地照著描。描完了，那個「月」字歪歪扭扭，像被風吹斜了。"
+       },
+       {
+        "text": "林靜詩托著腮，看了很久。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "醜得好。",
+        "right": false
+       },
+       {
+        "text": "她說，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "明年中秋，你自己去接。",
+        "right": false,
+        "cont": true
+       }
+      ]
+     }
+    ]
    }
   ]
  }
