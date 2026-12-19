@@ -27,6 +27,25 @@ function tierItem(table,level){let n=table[0][1];table.forEach(([lo,name])=>{if(
 function typeFor(weapon){return ROSTER_WEAPON[weapon]||null}
 // 12-19 jun：裝備圖示（assets/equip/，由 tools/build_equip_icons.py 產生）。圖案只表現「是什麼、第幾階」；稀有度看邊框、階數看角落數字。新手兵器用第 1 階的圖。
 const ICON_KEY={'槍':'spear','劍':'sword','刀':'blade','棍':'staff','短刃':'dagger','暗器':'dart','弓':'bow','鞭':'whip','指套':'finger','拳套':'fist','笛':'flute','頭':'head','身體':'body','足':'feet'};
-function iconFor(name){const it=INDEX[name];if(!it)return '';const k=it.slot==='手'?ICON_KEY[it.type]:ICON_KEY[it.slot];if(!k)return '';const tier=Math.max(1,it.tier||0);return 'assets/equip/'+k+'_t'+String(tier).padStart(2,'0')+'.png'}
-window.Items={NOVICE,NOVICE_ATK,noviceFor,WEAPONS,WTYPE_ICON,ARMOR,MATERIALS,INDEX,MAT_SELL,HERBS,ORES,tierItem,listFor,statOf,typeFor,iconFor};
+// 12-19 jun：形狀與共用底圖不同的品名，用自己的專圖（仍調該階材質色，由 build_equip_icons.py 產生）
+const ICON_OVERRIDE={'狼牙棒':'staff_t04_langya','悍匪鐵棒':'staff_t06_hanfei','鬼頭刀':'blade_t07_guitou'};
+function iconFor(name){const it=INDEX[name];if(!it)return '';if(ICON_OVERRIDE[name])return 'assets/equip/'+ICON_OVERRIDE[name]+'.png';const k=it.slot==='手'?ICON_KEY[it.type]:ICON_KEY[it.slot];if(!k)return '';const tier=Math.max(1,it.tier||0);return 'assets/equip/'+k+'_t'+String(tier).padStart(2,'0')+'.png'}
+// 12-19 jun：稀有度沿用 4.0 五級；用格子邊框顏色表現，古樸礦物色。凡品無色框；良品以上左上角一字角標。
+// 物品沒有 rarity 欄位＝凡品（商店品、目前所有可取得的裝備都是凡品）。
+const RARITY={'凡品':{tag:'',color:''},'良品':{tag:'良',color:'#4f7a5a'},'上品':{tag:'上',color:'#3f5d82'},'極品':{tag:'極',color:'#6e4a72'},'傳說':{tag:'傳',color:'#a8582e'}};
+function rarityOf(name){const it=INDEX[name];return it&&RARITY[it.rarity]?it.rarity:'凡品'}
+function rarityTag(name){const d=RARITY[rarityOf(name)];return d.tag?'<span class="rar-tag" aria-hidden="true">'+d.tag+'</span>':''}
+function rarityStyle(name){const d=RARITY[rarityOf(name)];return d.color?'--rar:'+d.color:''}
+// 共用裝備圖示格（商店、換裝選單用）：圖＋右下階數（新手兵器＝「新手」）＋稀有度邊框與角標。沒有專圖的回傳空字串，由頁面用原本小圖案。
+function iconBox(name,cls){const src=iconFor(name);if(!src)return '';const it=INDEX[name]||{},r=rarityOf(name);const tier=it.novice?'<span class="eqi-tier eqi-novice">新手</span>':it.tier?'<span class="eqi-tier">'+it.tier+'</span>':'';return '<span class="eqi'+(r!=='凡品'?' rar':'')+(cls?' '+cls:'')+'" style="'+rarityStyle(name)+'" aria-hidden="true"><img src="'+src+'" alt="">'+tier+rarityTag(name)+'</span>'}
+(function css(){if(typeof document==='undefined'||document.getElementById('eqi-css'))return;const st=document.createElement('style');st.id='eqi-css';st.textContent=
+'.eqi{position:relative;display:inline-block;flex:none;width:44px;height:44px;border:1px solid #8b6b46;border-radius:3px;background:radial-gradient(circle at 40% 35%,#4a3424,#1d140e 75%);box-shadow:inset 0 0 0 2px #1d140e,inset 0 0 0 3px #e9dcc033;vertical-align:middle}'+
+'.eqi img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain;filter:drop-shadow(0 1px 1px #000c)}'+
+'.eqi-tier{position:absolute;z-index:2;right:1px;bottom:1px;min-width:13px;padding:0 3px;border:1px solid #8b6b46;border-radius:2px;background:#17110ce6;color:#e9dcc0;font:700 10px/12px "Noto Serif TC","Songti TC","PMingLiU",serif;text-align:center;font-variant-numeric:tabular-nums}'+
+'.eqi-novice{font-size:8px}'+
+'.rar{border-color:var(--rar)!important;box-shadow:inset 0 0 0 2px var(--rar),inset 0 0 0 3px #1d140e,inset 0 0 10px color-mix(in srgb,var(--rar) 45%,transparent)!important}'+
+'.rar::after{display:none!important}'+
+'.rar-tag{position:absolute;z-index:3;left:0;top:0;display:grid;place-items:center;width:15px;height:15px;border-radius:0 0 3px 0;background:var(--rar);color:#f3ecdc;font:700 10px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}';
+(document.head||document.documentElement).appendChild(st)})();
+window.Items={NOVICE,NOVICE_ATK,noviceFor,WEAPONS,WTYPE_ICON,ARMOR,MATERIALS,INDEX,MAT_SELL,HERBS,ORES,tierItem,listFor,statOf,typeFor,iconFor,RARITY,rarityOf,rarityTag,rarityStyle,iconBox};
 })();
