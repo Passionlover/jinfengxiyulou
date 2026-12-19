@@ -25,5 +25,8 @@ Object.keys(MAT_SELL).forEach(n=>{INDEX[n]=Object.assign(INDEX[n]||{slot:'素材
 const HERBS=[[1,'甘草'],[11,'當歸'],[21,'黃芪'],[31,'人參']],ORES=[[1,'銅礦'],[16,'鐵礦'],[31,'銀礦']];
 function tierItem(table,level){let n=table[0][1];table.forEach(([lo,name])=>{if(level>=lo)n=name});return n}
 function typeFor(weapon){return ROSTER_WEAPON[weapon]||null}
-window.Items={NOVICE,NOVICE_ATK,noviceFor,WEAPONS,WTYPE_ICON,ARMOR,MATERIALS,INDEX,MAT_SELL,HERBS,ORES,tierItem,listFor,statOf,typeFor};
+// 12-19 jun：裝備圖示（assets/equip/，由 tools/build_equip_icons.py 產生）。圖案只表現「是什麼、第幾階」；稀有度看邊框、階數看角落數字。新手兵器用第 1 階的圖。
+const ICON_KEY={'槍':'spear','劍':'sword','刀':'blade','棍':'staff','短刃':'dagger','暗器':'dart','弓':'bow','鞭':'whip','指套':'finger','拳套':'fist','笛':'flute','頭':'head','身體':'body','足':'feet'};
+function iconFor(name){const it=INDEX[name];if(!it)return '';const k=it.slot==='手'?ICON_KEY[it.type]:ICON_KEY[it.slot];if(!k)return '';const tier=Math.max(1,it.tier||0);return 'assets/equip/'+k+'_t'+String(tier).padStart(2,'0')+'.png'}
+window.Items={NOVICE,NOVICE_ATK,noviceFor,WEAPONS,WTYPE_ICON,ARMOR,MATERIALS,INDEX,MAT_SELL,HERBS,ORES,tierItem,listFor,statOf,typeFor,iconFor};
 })();
