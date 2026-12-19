@@ -6854,6 +6854,917 @@ window.StoryChars=[
       ]
      }
     ]
+   },
+   {
+    "id": "lin05",
+    "name": "第五章・不出手",
+    "end": "林靜詩篇完",
+    "level": 50,
+    "shards": 5,
+    "sections": [
+     {
+      "title": "一成",
+      "blocks": [
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "靜詩！",
+        "right": false
+       },
+       {
+        "text": "林靜詩正抱著一疊帖子往書房走，回頭一看，帖子差點撒了一地。"
+       },
+       {
+        "text": "花宛容提著裙子，從廊下一路跑了過來。樓裡的人都知道，花姐姐走路從來不快，帳算得再急，也是一步一步地走。"
+       },
+       {
+        "text": "今天她是跑的。"
+       },
+       {
+        "text": "駱玉婷跟在她後頭，臉白得像紙。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "出事了。",
+        "right": false
+       },
+       {
+        "text": "花宛容喘著氣，把一張紙塞進林靜詩手裡，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "蘇州碼頭，老船夫——",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩看了一眼，轉身就推開書房的門。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主！",
+        "right": false
+       },
+       {
+        "text": "你抬起頭。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "蘇州碼頭來了一夥船霸，",
+        "right": false
+       },
+       {
+        "text": "林靜詩把紙拍在案上，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "一條船一條船地收過路錢。老船夫不肯給，說他是替金風細雨樓跑船的——",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "他們就把他打了。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷接了下去，聲音在發抖，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "打斷了一條腿，船也鑿沉了。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "花宛容按住案沿："
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "還放了話。樓裡派個人去，跟他們的頭子打一場。打贏了，碼頭照舊；打輸了——",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "打輸了怎樣？",
+        "right": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "從今往後，樓裡每一條船過蘇州，抽一成。",
+        "right": false
+       },
+       {
+        "text": "書房裡靜了一下。"
+       },
+       {
+        "text": "林靜詩一把捋起袖子："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "抽一成？我先去抽他一頓！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "靜詩。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，妳別攔我！上回老船夫替我們堵船，二話不說，現在人家腿都斷了——",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我沒攔妳。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷看著你，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "樓主，我也要去。他是我的人。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "門口不知什麼時候多了一個人。楚流雲提著刀，額頭上全是汗，顯然是從演武場聽到動靜跑過來的。"
+       },
+       {
+        "text": "你放下筆。"
+       },
+       {
+        "text": "所有人都看著你。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "流雲去。",
+        "right": true
+       },
+       {
+        "text": "楚流雲愣住了。"
+       },
+       {
+        "text": "林靜詩的袖子還捋在半空，整個人僵在那裡。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……什麼？",
+        "right": false
+       },
+       {
+        "text": "她的聲音一下子拔高，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主，您讓流雲去？那夥人是在碼頭上搶飯吃的，打起架來不要命！他打不過！",
+        "right": false,
+        "cont": true
+       }
+      ]
+     },
+     {
+      "title": "碼頭",
+      "blocks": [
+       {
+        "text": "騎馬往東，趕了一天的路，進了蘇州。"
+       },
+       {
+        "text": "運河碼頭上，往日擠得滿滿的貨船，今天全縮在岸邊，沒有一條敢動。"
+       },
+       {
+        "text": "老船夫躺在棧橋邊的草蓆上，一條腿綁著木板，臉腫得眼睛都睜不開。駱玉婷一見，撲過去跪在他身邊。"
+       },
+       {
+        "person": "chuanfu",
+        "name": "老船夫",
+        "text": "駱姑娘……",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "老船夫想撐起來，",
+        "cont": true
+       },
+       {
+        "person": "chuanfu",
+        "name": "老船夫",
+        "text": "小老兒沒用，給樓裡丟臉了……",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "別說話。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷按住他，眼圈一下子紅了。",
+        "cont": true
+       },
+       {
+        "text": "小嵐躲在楚流雲身後，看著那條腿，緊緊揪住他的袖子。她是一路吵著跟來的，誰也勸不住。"
+       },
+       {
+        "text": "河心泊著一艘大船，船頭插著一面黑旗。一個滿臉橫肉的黑臉漢子蹲在船舷上，手裡掂著一把短刀，身後站著二三十個赤膊的手下。"
+       },
+       {
+        "person": "chuanba",
+        "name": "船霸",
+        "text": "喲，金風細雨樓的人到了？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "船霸往下一看，目光落在楚流雲身上，放聲大笑，",
+        "cont": true
+       },
+       {
+        "person": "chuanba",
+        "name": "船霸",
+        "text": "就派這麼個毛頭小子？是來打架，還是來送死的？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "手下們跟著哄笑。"
+       },
+       {
+        "text": "楚流雲的臉漲得通紅，握刀的手青筋都爆了出來。"
+       },
+       {
+        "text": "林靜詩已經衝了出去。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "你說誰送死——",
+        "right": false
+       },
+       {
+        "text": "一隻手從後面伸過來，扣住了她的手腕。"
+       },
+       {
+        "text": "扣得不重，她卻一步也邁不出去。"
+       },
+       {
+        "text": "林靜詩回過頭。你看著船上，沒有看她。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "樓裡出一個人，跟你打。",
+        "right": true
+       },
+       {
+        "text": "你說，",
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "明天正午，就在你這條船上。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "船霸一愣，隨即咧開嘴："
+       },
+       {
+        "person": "chuanba",
+        "name": "船霸",
+        "text": "好！爽快！明天正午，就在這甲板上。打死了，可別怪我！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "你鬆開林靜詩的手，轉向花宛容。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "城西那家綢莊，調二十匹新綢過來。明天掛在船邊，當彩頭。",
+        "right": true
+       },
+       {
+        "text": "花宛容看了你一眼，什麼也沒問："
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "好。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩揉著手腕，瞪著你："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "彩頭？人都要被打死了，還掛什麼彩頭？！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "明天妳就知道了。",
+        "right": true
+       },
+       {
+        "text": "船霸從船上跳下棧橋，晃到林靜詩面前，上上下下打量了她一遍，咧嘴一笑，滿口黃牙。"
+       },
+       {
+        "person": "chuanba",
+        "name": "船霸",
+        "text": "小姑娘，脾氣挺大。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "他湊近了，壓低聲音，",
+        "cont": true
+       },
+       {
+        "person": "chuanba",
+        "name": "船霸",
+        "text": "明天記得早點來——替他收屍。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       }
+      ]
+     },
+     {
+      "title": "不出手",
+      "blocks": [
+       {
+        "text": "客棧的廂房裡，只點了一盞燈。"
+       },
+       {
+        "text": "林靜詩一進門，就把門踢上了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主，您到底在想什麼？",
+        "right": false
+       },
+       {
+        "text": "你坐在桌邊，倒了一杯茶。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "流雲才練了多久的刀？二三十個人圍著，他會被活活打死的！",
+        "right": false
+       },
+       {
+        "text": "林靜詩壓低了聲音："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "讓我去。不用三招，我就能讓那個黑臉的躺在甲板上。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "不行。流雲要在江湖上站得住，這一仗就得他自己打。",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "又是不行！",
+        "right": false
+       },
+       {
+        "text": "她的聲音一下子炸開了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "收帳，我裝傻。醉星樓，我連自己的名字都不能留——『楚流雲之姐』，好，我認了！上回在碼頭，看著人家把孩子往船上賣，我站在那裡，一根手指都不能動——我也認了！",
+        "right": false
+       },
+       {
+        "text": "她一巴掌拍在桌上，茶杯跳了起來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "可這回是流雲！他要是被打死了，我也只能坐著看嗎？！",
+        "right": false
+       },
+       {
+        "text": "你放下茶杯，看著她。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "靜詩，明天妳就坐在我身邊。",
+        "right": true
+       },
+       {
+        "text": "你說，",
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "他打得再難看，妳也不許站起來。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "林靜詩眼眶一下子紅了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……您沒有心。",
+        "right": false
+       },
+       {
+        "text": "她拉開門，用力一甩，門板撞在牆上。"
+       },
+       {
+        "text": "她跑下樓梯，跑到客棧後頭的河岸邊，才蹲下來，把臉埋進膝蓋裡。"
+       },
+       {
+        "text": "身後傳來一串小小的腳步聲。小嵐追了上來，從後面一把抱住了她。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐……",
+        "right": false
+       },
+       {
+        "text": "小嵐把臉貼在她背上，",
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "上回，姐姐說誰敢攔我，姐姐替我擋。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩的肩膀抖了一下。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "這回換我替姐姐擋。",
+        "right": false
+       },
+       {
+        "text": "小嵐抱得更緊了，",
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "誰敢欺負姐姐，我……我咬他！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩噗哧一聲笑了，眼淚卻掉得更凶。她轉過身，把小嵐摟進懷裡，摟得緊緊的。"
+       },
+       {
+        "text": "兩人牽著手回到客棧，走過後院，林靜詩忽然停住了腳步。"
+       },
+       {
+        "text": "院子裡，楚流雲一個人在練刀。"
+       },
+       {
+        "text": "一刀，又一刀。衣裳濕透了，貼在背上，握刀的手磨破了皮，還是不停。"
+       },
+       {
+        "text": "聽見腳步聲，他收了刀，轉過身來。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐替我吵架，整間客棧都聽見了。",
+        "right": false
+       },
+       {
+        "text": "他喘著氣，聲音不大，卻很穩，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐，明天妳們誰都別上。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "他握緊了刀。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "這一仗，我自己打。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "一指",
+      "blocks": [
+       {
+        "text": "正午，日頭毒辣。"
+       },
+       {
+        "text": "黑旗大船的甲板上清出了一片空地。船舷邊一字掛著二十匹新綢，被風吹得直翻。"
+       },
+       {
+        "text": "你在綢子前頭坐下，指了指身邊的位子："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "靜詩，坐這裡。今天這一仗，妳就坐在這裡看。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "林靜詩繃著臉，坐了過去。"
+       },
+       {
+        "text": "船霸提著一柄鐵槳："
+       },
+       {
+        "person": "chuanba",
+        "name": "船霸",
+        "text": "小子，現在跪下磕三個頭，還來得及。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "鐵槳掄過來，呼呼生風。楚流雲沉肩運刀，一式「塵沙劈」扎扎實實地迎上去——噹的一聲，刀被震歪，鐵槳順勢砸在他肩上，整個人撞飛到船舷上。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "流雲哥！",
+        "right": false
+       },
+       {
+        "text": "小嵐尖叫。",
+        "cont": true
+       },
+       {
+        "text": "楚流雲爬起來，又衝上去，又被砸倒。第三次爬起來時，他一張口，吐出一口血。"
+       },
+       {
+        "text": "林靜詩霍地站了起來。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "坐下。",
+        "right": true
+       },
+       {
+        "text": "你沒有回頭，",
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "他還站得起來，這一仗就還是他的。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "林靜詩咬著嘴唇，坐了回去，兩手攥成了拳頭。"
+       },
+       {
+        "text": "鐵槳又一次掄了過來。"
+       },
+       {
+        "text": "這一回，楚流雲沒有擋。他人跟著河風往前一走，刀卻往回一收，衣袂帶起一陣輕塵，一式「風塵歸刀」已成，一道乾淨俐落的弧線，從鐵槳底下掠了過去。"
+       },
+       {
+        "text": "刀背重重拍在船霸胸口。船霸一屁股坐倒在甲板上。"
+       },
+       {
+        "text": "叫好聲轟地炸開。楚流雲收了刀，轉過身，朝小嵐咧嘴一笑。"
+       },
+       {
+        "text": "船霸從靴筒裡拔出一把短刀，一躍而起，朝楚流雲的後背撲了過去！"
+       },
+       {
+        "text": "林靜詩猛地看向你。"
+       },
+       {
+        "text": "你對上她的眼睛："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "他已經贏了。這一刀不是比武，是偷襲——去吧。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "一陣河風吹過，二十匹綢子同時揚起，把林靜詩遮得嚴嚴實實。"
+       },
+       {
+        "text": "綢子後頭，她右手一抬，食指輕輕一彈。"
+       },
+       {
+        "text": "一縷指風穿過綢縫，誰也沒看見，正正點在船霸的膝彎上。"
+       },
+       {
+        "text": "船霸撲到半路，腿一軟，往前摔了個狗吃屎。短刀脫手，撲通一聲掉進了運河。"
+       },
+       {
+        "text": "楚流雲回過頭，只看見船霸趴在地上："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……他怎麼了？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "你站起身："
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "船板是濕的，他自己滑倒了。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "綢子慢慢落了下來。"
+       },
+       {
+        "text": "林靜詩看著那二十匹綢子，眼淚一下子湧了上來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "原來……這些綢子，是替我掛的。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "風大",
+      "blocks": [
+       {
+        "text": "船霸還沒爬起來，駱玉婷已經走到船頭，朝河面上吆喝了一聲。"
+       },
+       {
+        "text": "四面八方的貨船一齊橫了過來，把黑旗大船圍得水洩不通。碼頭上的船家們敲著船舷，叫好聲一浪高過一浪。"
+       },
+       {
+        "text": "花宛容走到老船夫身邊，蹲下來，把一張銀票塞進他手裡。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "新船，樓裡出錢。",
+        "right": false
+       },
+       {
+        "text": "她說，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "這回，挑條大一點的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "回程的船上，天已經黑了。"
+       },
+       {
+        "text": "林靜詩在船尾找到了你。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主。",
+        "right": false
+       },
+       {
+        "text": "她紅著眼睛，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那些綢子，是您一開始就安排好的？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "綢莊那一回，我說地滑；今天，我說船板濕。",
+        "right": true
+       },
+       {
+        "text": "你看著河面，",
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "妳出手的時候，總得有人替妳把話圓上。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "林靜詩張著嘴，眼淚又掉了下來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那您昨天晚上為什麼不早說！",
+        "right": false
+       },
+       {
+        "text": "她一拳捶在你胳膊上，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "害我罵您沒有心！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "早說了，妳今天就坐不住了。",
+        "right": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "您——！",
+        "right": false
+       },
+       {
+        "text": "她又捶了一拳，捶著捶著，自己先笑了出來。"
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "這一仗，是流雲的。",
+        "right": true
+       },
+       {
+        "text": "你說，",
+        "cont": true
+       },
+       {
+        "person": "hero",
+        "name": "樓主",
+        "text": "那一指，是妳的。",
+        "right": true,
+        "cont": true
+       },
+       {
+        "text": "艙簾一掀，楚流雲探出頭來。他半邊肩膀纏著繃帶，臉上還青一塊紫一塊，卻笑得眼睛都瞇了。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐，那人撲過來的時候，自己就滑倒了。",
+        "right": false
+       },
+       {
+        "text": "他撓撓頭，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "我運氣真好。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩看著他，笑著笑著，眼淚又湧了出來。"
+       },
+       {
+        "text": "楚流雲嚇了一跳："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐，妳怎麼哭了？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "風大！",
+        "right": false
+       },
+       {
+        "text": "林靜詩用袖子胡亂抹了一把臉，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "河上風大，不行嗎！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "小嵐從艙裡擠出來，一把抱住她的胳膊："
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐不哭，吃飯了！今天有魚！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "艙裡，駱玉婷正往桌上添菜，花宛容撥著算盤，頭也不抬。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "二十匹新綢，",
+        "right": false
+       },
+       {
+        "text": "她說，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "這筆帳，記在誰的月錢上？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "一船的人，全都轉過頭來，看著你。"
+       },
+       {
+        "text": "林靜詩第一個笑出了聲。"
+       }
+      ]
+     }
+    ]
    }
   ]
  }
