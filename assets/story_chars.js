@@ -5924,6 +5924,926 @@ window.StoryChars=[
       ]
      }
     ]
+   },
+   {
+    "id": "lin04",
+    "name": "第四章・姐姐",
+    "end": "第四章完",
+    "level": 40,
+    "shards": 5,
+    "sections": [
+     {
+      "title": "衣裳",
+      "blocks": [
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "小嵐——！",
+        "right": false
+       },
+       {
+        "text": "林靜詩抱著一個包袱，一路從廊下跑過來，跑得髮簪都歪了。"
+       },
+       {
+        "text": "演武場邊，楚流雲正在練刀。小嵐蹲在石階上，替他數著劈了幾刀。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "九十七、九十八……姐姐？",
+        "right": false
+       },
+       {
+        "text": "林靜詩把包袱往石階上一擱，解開。"
+       },
+       {
+        "text": "裡頭是一件藕荷色的衫裙，袖口繡著一圈細細的纏枝蓮，裙擺一抖開，像一朵剛開的花。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "好不好看？",
+        "right": false
+       },
+       {
+        "text": "林靜詩把衣裳往小嵐身上比了比，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "蘇州最好的繡坊，我挑了一個上午。七夕快到了，姐姐帶妳去乞巧！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "楚流雲的刀停在半空。"
+       },
+       {
+        "text": "小嵐沒有說話。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "袖子長了點，回頭讓婷婷改一改。",
+        "right": false
+       },
+       {
+        "text": "林靜詩自顧自地說，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "頭髮也要梳起來，梳個雙丫髻，插兩朵絹花……",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "我不穿。",
+        "right": false
+       },
+       {
+        "text": "林靜詩一愣，隨即笑了："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "害羞什麼？穿上給姐姐看看嘛。流雲，你說是不是很好看？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "楚流雲看看衣裳，又看看小嵐，張了張嘴，把刀收回鞘裡，往後退了一步。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "就試一下。",
+        "right": false
+       },
+       {
+        "text": "林靜詩拉起小嵐的手，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "一下就好，姐姐保證不笑妳——",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "我說了，不穿。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "乞巧節的姑娘，個個都穿得漂漂亮亮的。妳一個人穿得跟小書童似的，多可惜……",
+        "right": false
+       },
+       {
+        "text": "小嵐把手抽了回來。"
+       },
+       {
+        "text": "她低頭看著那件衣裳，看了很久，看得林靜詩臉上的笑慢慢收了起來。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "小嵐？",
+        "right": false
+       },
+       {
+        "text": "小嵐抬起頭，眼眶紅了。"
+       },
+       {
+        "text": "她一把將衣裳推回林靜詩懷裡，轉身就跑。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "我說了不穿！",
+        "right": false
+       },
+       {
+        "text": "腳步聲穿過演武場，越跑越遠，一直到聽不見了。"
+       },
+       {
+        "text": "林靜詩抱著那件衣裳，站在原地。衫裙的一角垂下來，在風裡輕輕地晃。"
+       },
+       {
+        "text": "楚流雲看看她，又看看小嵐跑走的方向，小聲說："
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "姐姐……她從來沒這樣過。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "不問",
+      "blocks": [
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "她到底為什麼不穿？！",
+        "right": false
+       },
+       {
+        "text": "林靜詩一把揪住楚流雲的袖子。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "我、我不知道……",
+        "right": false
+       },
+       {
+        "text": "楚流雲急得臉都紅了，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "她剛來的時候我問過一次，樓主說，她不說，就別問！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主樓主，什麼都是樓主！",
+        "right": false
+       },
+       {
+        "text": "林靜詩把衣裳往地上一摔，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我是她姐姐！我連問都不能問？！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "話一出口，她自己先愣住了。"
+       },
+       {
+        "text": "地上那件衫裙沾了灰。林靜詩看著它，咬著嘴唇，蹲下去撿起來，拍了又拍。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……我去跟她道歉。",
+        "right": false
+       },
+       {
+        "text": "她衝到小嵐門前，用力拍門："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "小嵐！開門！是姐姐不好，姐姐跟妳道歉！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "門裡沒有聲音。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "小嵐？",
+        "right": false
+       },
+       {
+        "text": "她一把推開門。屋裡空空的，床上的被子沒動過，牆上掛的小包袱——不見了。"
+       },
+       {
+        "text": "林靜詩的臉一下子白了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "流雲——！小嵐跑了！",
+        "right": false
+       },
+       {
+        "text": "天邊一聲悶雷，大雨嘩地落了下來。"
+       },
+       {
+        "text": "兩人提著燈籠，把整座樓翻了一遍：廚房、柴房、湜雨廳、後門。駱玉婷聽到動靜，把僕役全叫了起來，滿院子都是喊「小嵐」的聲音。"
+       },
+       {
+        "text": "最後，林靜詩在蔚雲天找到了她。"
+       },
+       {
+        "text": "小嵐縮在亭子的柱子後面，背著小包袱，渾身濕透，抱著膝蓋發抖。"
+       },
+       {
+        "text": "林靜詩衝過去，一把將她抱進懷裡。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "妳嚇死姐姐了！妳要去哪裡？啊？妳要去哪裡！",
+        "right": false
+       },
+       {
+        "text": "小嵐在她懷裡放聲大哭。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐，我不是討厭那件衣裳……我是不能穿！妳別問我為什麼，求求妳，別問！",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "好！不問！",
+        "right": false
+       },
+       {
+        "text": "林靜詩抱得更緊了，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "姐姐不問！一輩子都不問！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "可是我也想穿……",
+        "right": false
+       },
+       {
+        "text": "小嵐哭得上氣不接下氣，",
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "我也想跟別的姑娘一樣，梳頭、戴花、去乞巧……我也想啊……",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩的眼淚也掉了下來。"
+       },
+       {
+        "text": "她捧起小嵐的臉，用袖子胡亂替她擦眼淚，一字一句地說："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那我們就去。",
+        "right": false
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "可是我……",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "穿男裝去！",
+        "right": false
+       },
+       {
+        "text": "林靜詩的聲音蓋過了雨聲，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "七夕那天，姐姐帶妳去乞巧會！誰敢攔妳，姐姐替妳擋！",
+        "right": false,
+        "cont": true
+       }
+      ]
+     },
+     {
+      "title": "男孩子",
+      "blocks": [
+       {
+        "text": "七月初七，蘇州城。"
+       },
+       {
+        "text": "天還沒黑，運河邊已經擠滿了人。岸上搭起一座彩棚，棚下擺著一張長桌，桌上一字排開十幾根七孔針，旁邊擱著一束一束的五色線。"
+       },
+       {
+        "text": "一群姑娘圍在桌邊，個個穿紅著綠，頭上插著新摘的鳳仙花，嘰嘰喳喳地笑。"
+       },
+       {
+        "text": "小嵐一身男裝，站在人群外頭，踮著腳往裡看，眼睛亮得像兩顆星星。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐，那就是七孔針？",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "月亮一出來，誰先把五色線穿過七個針孔，誰就是今晚的巧手。",
+        "right": false
+       },
+       {
+        "text": "林靜詩牽著她往前擠，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "走，報名去。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "楚流雲跟在後頭，兩手護著小嵐的肩膀，生怕她被人擠倒。"
+       },
+       {
+        "text": "彩棚下，一個穿著醬色褂子的婆婆坐在桌邊，手裡拿著一本名冊，正一個一個登記姑娘的名字。"
+       },
+       {
+        "text": "小嵐擠到桌前，深吸一口氣："
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "婆婆，我也要比！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "婆婆抬起頭，上上下下打量了她一遍，噗哧一聲笑了。"
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "你？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "她用筆桿點了點小嵐的帽子，",
+        "cont": true
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "小哥兒，乞巧是姑娘家的事。男孩子湊什麼熱鬧？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "旁邊的姑娘們一聽，全笑開了。"
+       },
+       {
+        "person": "girls",
+        "name": "姑娘們",
+        "text": "哎喲，這小書童想乞巧呢！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "girls",
+        "name": "姑娘們",
+        "text": "怕是想討個巧媳婦吧？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "girls",
+        "name": "姑娘們",
+        "text": "瞧他那臉紅的——",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "笑聲一陣高過一陣。小嵐的臉漲得通紅，張了張嘴，想說什麼，又硬生生嚥了回去。"
+       },
+       {
+        "text": "她不能說。"
+       },
+       {
+        "text": "她低下頭，一步一步往後退，退到了林靜詩身後。"
+       },
+       {
+        "text": "林靜詩感覺到身後那隻小手，緊緊揪住了她的衣角，揪得發抖。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐……算了。",
+        "right": false
+       },
+       {
+        "text": "小嵐的聲音小得快聽不見，",
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "我們看看就好。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩沒有回頭。"
+       },
+       {
+        "text": "她看著那個婆婆，看著那群還在笑的姑娘，又看了看那十幾根七孔針。"
+       },
+       {
+        "text": "然後，她轉過身，一把抓住楚流雲的胳膊。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "流雲。",
+        "right": false
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……啊？",
+        "right": false
+       },
+       {
+        "text": "林靜詩用力把他往前一推，推得他一個踉蹌，撞到了桌邊。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "他也要比！",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "穿針",
+      "blocks": [
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "他也要比？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "婆婆瞪大了眼睛，",
+        "cont": true
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "又來一個男孩子？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "對。",
+        "right": false
+       },
+       {
+        "text": "林靜詩一手叉腰，一手把小嵐從身後拉了出來，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "他們兩個，都要比。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "胡鬧！乞巧是姑娘家——",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婆婆！",
+        "right": false
+       },
+       {
+        "text": "林靜詩的聲音一下子拔高，半條河岸的人都轉過頭來，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "乞巧，乞的是什麼？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "婆婆一愣："
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "乞……乞織女娘娘賜一雙巧手。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那我問您，",
+        "right": false
+       },
+       {
+        "text": "林靜詩一字一句，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "哪條規矩寫著，男孩子就不能手巧？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "婆婆張著嘴，答不上來。"
+       },
+       {
+        "text": "人群裡有人大笑："
+       },
+       {
+        "person": "onlooker",
+        "name": "圍觀的人",
+        "text": "說得好！讓他們比！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "onlooker",
+        "name": "圍觀的人",
+        "text": "讓他們比！讓他們比！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "起鬨聲一浪接一浪。婆婆看看四周，終於一拍桌子："
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "好！比就比！輸了可別哭鼻子！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "月亮升上來了。"
+       },
+       {
+        "text": "婆婆一聲令下，十幾個姑娘一齊捻起五色線，對著月光穿針。"
+       },
+       {
+        "text": "最快的是剛才笑得最大聲的綠衣姑娘，手指翻飛，一孔、兩孔、三孔……穿到第五孔，四周已經喝起采來。"
+       },
+       {
+        "text": "楚流雲站在桌尾，兩根手指捏著那根細細的針，捏得像握著刀柄。他把線頭往針孔裡一送——"
+       },
+       {
+        "text": "線頭戳在了他自己的大拇指上。"
+       },
+       {
+        "text": "他再送一次，針從指縫裡滑了出去，掉進了桌底。"
+       },
+       {
+        "text": "楚流雲趴到地上找針。滿河岸的人笑得東倒西歪，連婆婆都笑得拍桌子。"
+       },
+       {
+        "text": "小嵐也笑了，笑得眼淚都出來了，笑得一點都不怕了。"
+       },
+       {
+        "text": "她擦了擦眼睛，捻起一根線，對著月亮，深吸一口氣。"
+       },
+       {
+        "text": "一孔。"
+       },
+       {
+        "text": "兩孔、三孔、四孔。"
+       },
+       {
+        "text": "線像是長了眼睛，一下也沒停。"
+       },
+       {
+        "text": "五孔、六孔——"
+       },
+       {
+        "text": "第七孔。"
+       },
+       {
+        "text": "五色線從最後一個針孔裡穿了出來，在月光下輕輕地晃。"
+       },
+       {
+        "text": "整條河岸安靜了一瞬。"
+       },
+       {
+        "text": "綠衣姑娘的針，還停在第六孔。"
+       },
+       {
+        "text": "然後，叫好聲轟地炸開。"
+       },
+       {
+        "person": "onlooker",
+        "name": "圍觀的人",
+        "text": "穿過去了！七孔全穿過去了！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "onlooker",
+        "name": "圍觀的人",
+        "text": "這小哥兒好巧的手！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "婆婆盯著那根針看了半天，笑了。她從桌上捧起一朵粉紅的絹花，走到小嵐面前。"
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "今晚的巧手——",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "她把絹花放進小嵐手心，壓低了聲音，",
+        "cont": true
+       },
+       {
+        "person": "popo",
+        "name": "婆婆",
+        "text": "是你。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "小嵐低頭看著手裡的絹花，緊緊地握住了。"
+       }
+      ]
+     },
+     {
+      "title": "姐姐",
+      "blocks": [
+       {
+        "text": "乞巧會散了，河岸上的人還沒走，一盞一盞河燈順著運河漂下去。"
+       },
+       {
+        "text": "楚流雲蹲在水邊，一手捧著河燈，一手捏著自己那根被戳腫的大拇指。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "靜詩姐姐，",
+        "right": false
+       },
+       {
+        "text": "他小聲問，",
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "那根針……真的有七個孔嗎？我怎麼一個都沒看到？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "你連針都沒找到。",
+        "right": false
+       },
+       {
+        "text": "林靜詩笑得直不起腰，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "還想看到孔？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "小嵐在旁邊笑出了聲。"
+       },
+       {
+        "text": "她手裡一直握著那朵絹花，握了一路，握得花瓣都有點皺了。"
+       },
+       {
+        "text": "走到人少的地方，她忽然停下腳步，拉了拉林靜詩的袖子。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "嗯？",
+        "right": false
+       },
+       {
+        "text": "小嵐把絹花遞過來，低著頭，聲音小小的。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "幫我戴一下。就一下。",
+        "right": false
+       },
+       {
+        "text": "林靜詩看了她一眼，什麼也沒問。她接過絹花，掀起小嵐的帽沿，把那朵粉紅的花，輕輕插在她的鬢邊。"
+       },
+       {
+        "text": "小嵐蹲到水邊，看著河面上的倒影。"
+       },
+       {
+        "text": "燈影晃啊晃，晃出一張戴著花的小臉。"
+       },
+       {
+        "text": "她看了很久，看著看著，嘴角就翹了起來。"
+       },
+       {
+        "text": "楚流雲捧著河燈，回頭一看，整個人愣住了。"
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "……好看。",
+        "right": false
+       },
+       {
+        "text": "話一出口，他的臉刷地紅到了耳根，趕緊把頭轉回去，假裝在看燈。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "唷！",
+        "right": false
+       },
+       {
+        "text": "林靜詩瞪大了眼睛，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我們流雲也會誇人了？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "chu",
+        "name": "楚流雲",
+        "text": "我、我是說燈！燈好看！",
+        "right": false
+       },
+       {
+        "text": "小嵐噗哧一聲笑了。她伸手把絹花摘了下來，小心地撫平花瓣，收進了袖子裡。"
+       },
+       {
+        "text": "然後，她站起身，看著林靜詩。"
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐，那件衣裳，先放在妳那裡。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "好。",
+        "right": false
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "等我能穿的那一天，",
+        "right": false
+       },
+       {
+        "text": "小嵐認真地說，",
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "姐姐要第一個幫我梳頭。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩的鼻子一酸，一把將她摟了過來，摟得緊緊的。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "放多久都行！",
+        "right": false
+       },
+       {
+        "text": "她揉亂了小嵐的頭髮，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "姐姐等妳！說好了，誰都不許搶！",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "xiaolan",
+        "name": "小嵐",
+        "text": "說好了！",
+        "right": false
+       },
+       {
+        "text": "楚流雲把河燈放進水裡。那盞燈晃了晃，穩穩地漂了出去，跟著滿河的燈火，一路往前漂遠了。"
+       }
+      ]
+     }
+    ]
    }
   ]
  }
