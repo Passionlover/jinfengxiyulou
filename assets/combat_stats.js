@@ -24,6 +24,8 @@ function maxHp(id,level,stats,martialLv){return Math.round((60+stats.con*6+level
 function attack(id,level,stats,weaponAtk){const [a,b,m]=BASE_SKILLS[SKILL[id]];return (7+level+(weaponAtk||0)/2)*(1+level/100)*m*(1+(stats[a]+stats[b])/100)}
 function defense(level,stats,armorDef){return ((armorDef||0)+level)*(1+2*stats.con/100)*(1+level/100)}
 // 角色頁用：回傳 [氣血, 攻擊, 防禦, 移動, 普攻射程]（攻擊防禦四捨五入顯示）
-function summary(id,stats,weapon){const lv=Progress.get(id).level,eq=equipNumbers(id,weapon),mr=MOVE_RANGE[id]||[1,1];return [maxHp(id,lv,stats),Math.round(attack(id,lv,stats,eq.atk)),Math.round(defense(lv,stats,eq.def)),mr[0],mr[1]]}
+// 12-19：氣血加成讀存檔裡的真實武學等級（火尋烈／穆煊＝輔，其餘＝心）
+function hpMartialLv(id){if(!Progress.martialGet)return 1;return Progress.martialGet(id,id==='huoxunlie'||id==='muxuan'?'def':'aux').level}
+function summary(id,stats,weapon){const lv=Progress.get(id).level,eq=equipNumbers(id,weapon),mr=MOVE_RANGE[id]||[1,1];return [maxHp(id,lv,stats,hpMartialLv(id)),Math.round(attack(id,lv,stats,eq.atk)),Math.round(defense(lv,stats,eq.def)),mr[0],mr[1]]}
 window.CombatStats={BASE_SKILLS,SKILL,WEAPON,equipBase,equipLabels,equipNumbers,hpBonus,maxHp,attack,defense,summary};
 })();

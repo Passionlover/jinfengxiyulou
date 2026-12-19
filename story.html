@@ -320,6 +320,16 @@
     .chapters.hero-view .chapter-card { grid-template-columns:minmax(0,1fr) 35px; padding-left:16px; }
     .chapters.hero-view .chapter-card .portrait { display:none; }
     .segments[hidden] { display:none; }
+    /* 12-19 jun：篩選子分頁（委託、支線共用同一規格）：比上方分頁小一號，選中＝亮字＋金線，有待處理亮紅點 */
+    .subtabs{display:flex;margin:0 12px 12px;border-bottom:1px solid #8b6b4688}
+    .subtabs[hidden]{display:none}
+    .subtabs button{position:relative;flex:1;min-width:0;min-height:36px;padding:0 6px;border:0;background:none;color:var(--muted,#b7a58d);font:700 14px var(--serif);letter-spacing:.14em;cursor:pointer}
+    .subtabs button[aria-selected="true"]{color:var(--paper,#e9dcc0)}
+    .subtabs button[aria-selected="true"]::after{content:"";position:absolute;left:24%;right:24%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#e9dcc0 18%,#e9dcc0 82%,transparent)}
+    .subtabs button[aria-selected="true"]::before{content:"";position:absolute;left:50%;bottom:-4px;width:6px;height:6px;margin-left:-3px;background:#e9dcc0;transform:rotate(45deg)}
+    .subtabs .dot{display:inline-block;width:7px;height:7px;margin:0 0 0 5px;border-radius:50%;background:var(--red,#a63f2c);box-shadow:0 0 0 2px #24180f;vertical-align:4px}
+    .subtabs button:active{transform:scale(.97)}
+    .side-empty small{display:block;margin-top:6px;font:12px/1.6 var(--sans,sans-serif);color:var(--muted)}
     .side-empty { padding:18px 8px; color:var(--muted); font:13px var(--serif); text-align:center; }
   /* U44：主頁相關頁面不顯示左下角紅色印章（jun 12-06） */
 body .shell::after{content:none;display:none}
@@ -378,6 +388,7 @@ body .shell::after{content:none;display:none}
         <a href="map.html">歷練</a>
         <a href="commission.html">委託</a>
       </div>
+      <div class="subtabs" id="side-tabs" role="tablist" aria-label="支線類別" hidden><button type="button" role="tab" data-tab="char" aria-selected="true">人物故事</button><button type="button" role="tab" data-tab="adv" aria-selected="false">奇遇故事</button></div>
       <div class="scroller list-scroll" id="list-scroll" tabindex="0" aria-label="故事卷軸">
         <section class="resume-card frame">
           <div class="resume-copy">
@@ -453,7 +464,7 @@ body .shell::after{content:none;display:none}
 
   <script src="assets/guide.js?v=20261209z"></script><script src="assets/wallet.js?v=20261209z"></script>
   <script src="assets/story_main.js?v=20261218a"></script>
-  <script src="assets/progress.js?v=20261209z"></script><script src="assets/shards.js?v=20261212mx2"></script>
+  <script src="assets/progress.js?v=20261219sw"></script><script src="assets/shards.js?v=20261212mx2"></script>
   <script src="assets/story_chars.js?v=20261218a"></script>
   <script>
     const chapters = {
@@ -475,7 +486,9 @@ body .shell::after{content:none;display:none}
     // 12-18 jun：人物故事接進支線（assets/story_chars.js 由 tools/build_char_story.py 自 story_text/char_*.md 產生）
     // 規範＝設定集九之八：序章登場即開放、第 1～5 章依該角色等級 10／20／30／40／50 開放；每章讀完得該角色碎片 ×5
     const sideStory = (window.StoryChars || []).flatMap(c => c.chapters.map(ch => ({ ...ch, hero: c.hero, heroName: c.heroName })));
-    const SIDE_DEMO = [{ name: '雨夜客棧（示意）', count: 2, state: 'unread', person: 'hero', group: '江湖故事' }];
+    // 12-19 jun：支線分「人物故事／奇遇故事」兩個子分頁（奇遇故事取代原本的「江湖故事」示意卡；奇遇在歷練觸發，故事收進這裡重溫）
+    const SIDE_TAB_KEY = 'jfxyl6_side_tab';
+    let sideTab = (() => { try { return localStorage.getItem(SIDE_TAB_KEY) === 'adv' ? 'adv' : 'char'; } catch (e) { return 'char'; } })();
     // 12-19 jun：人物故事兩層——#side＝人物格子（只列已擁有的角色）；#side:角色id＝該角色章節
     let sideHero = null;
     function heroFromHash() { const m = /^#side:([\w-]+)$/.exec(location.hash); return m ? m[1] : null; }
@@ -530,7 +543,7 @@ body .shell::after{content:none;display:none}
           const p = chapterProgress(ch), state = chapterState(ch);
           return { name: ch.name, count: ch.sections.length, state, person: ch.hero, section: state === 'current' ? p.section + 1 : 0, story: index };
         }).filter(Boolean);
-      } else chapters.side = [...SIDE_DEMO];
+      } else chapters.side = [];
     }
     let resumeTarget = { track: 'main', chapter: 0, section: 0 };
     function markRead(ci, si) {
@@ -541,6 +554,8 @@ body .shell::after{content:none;display:none}
     const chapterList = document.querySelector('#chapters');
     const segments = document.querySelector('#segments');
     const tracks = [...segments.querySelectorAll('button')];
+    const sideTabs = document.querySelector('#side-tabs'), sideTabButtons = [...sideTabs.querySelectorAll('button')];
+    sideTabButtons.forEach(b => b.addEventListener('click', () => { sideTab = b.dataset.tab; try { localStorage.setItem(SIDE_TAB_KEY, sideTab); } catch (e) {} showChapters('side'); }));
     const list = document.querySelector('#story-list');
     const listScroll = document.querySelector('#list-scroll');
     const reader = document.querySelector('#reader');
@@ -627,12 +642,18 @@ body .shell::after{content:none;display:none}
       });
       const heroView = track === 'side' && sideHero;
       segments.hidden = Boolean(heroView);
+      sideTabs.hidden = track !== 'side' || Boolean(heroView);
       chapterList.classList.toggle('hero-view', Boolean(heroView));
       let lead = [];
       if (track === 'side' && !sideHero) {
+        const heroesAll = sideHeroList();
+        sideTabButtons.forEach(b => { const on = b.dataset.tab === sideTab; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.querySelector('.dot')?.remove(); if (b.dataset.tab === 'char' && heroesAll.some(h => h.fresh)) { const d = document.createElement('i'); d.className = 'dot'; d.setAttribute('aria-label', '有未讀章節'); b.append(d); } });
+        if (sideTab === 'adv') {
+          const empty = document.createElement('li'); empty.className = 'side-empty';
+          empty.innerHTML = '尚無奇遇故事<small>在歷練中遇到奇遇後，故事會收錄在這裡，可以隨時重溫。</small>';
+          chapterList.replaceChildren(empty); listScroll.scrollTop = 0; return;
+        }
         // 第一層：人物格子（有新章節未讀的排前面、加紅點）
-        const heading = document.createElement('li');
-        heading.className = 'story-group'; heading.textContent = '人物故事';
         const grid = document.createElement('li'); grid.className = 'hero-grid';
         const heroes = sideHeroList();
         heroes.forEach(h => {
@@ -647,8 +668,8 @@ body .shell::after{content:none;display:none}
           cell.addEventListener('click', () => { opener = cell; location.hash = 'side:' + h.hero; });
           grid.append(cell);
         });
-        if (!heroes.length) { const empty = document.createElement('li'); empty.className = 'side-empty'; empty.textContent = '尚未擁有有人物故事的角色'; lead = [heading, empty]; }
-        else lead = [heading, grid];
+        if (!heroes.length) { const empty = document.createElement('li'); empty.className = 'side-empty'; empty.textContent = '尚未擁有有人物故事的角色'; lead = [empty]; }
+        else lead = [grid];
         chapterList.replaceChildren(...lead, ...cards);
         listScroll.scrollTop = 0;
         return;

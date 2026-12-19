@@ -140,6 +140,24 @@ body .shell::after{content:none;display:none}
 .intro .refresh-pill{margin-left:auto}
 .party strong,.party>span{white-space:nowrap}
 .avatars img{width:26px;height:26px}
+/* 12-19 掃蕩任務（只給經驗）、中斷確認、等級上限提示 */
+.task.sweep .type{background:#3b2518;border-color:var(--gold);color:var(--gold-hi);transform:none}
+.cap-warn{margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--red);background:#a63f2c1f;color:var(--paper);font-size:12px;line-height:1.6}
+.cap-warn:empty{display:none}
+.cap-warn b{color:#e7a08e;font-weight:700}
+/* 12-19 jun：篩選子分頁（委託、支線共用同一規格）：比上方分頁小一號，選中＝亮字＋金線，有待處理亮紅點 */
+.subtabs{display:flex;margin:0 12px 2px;border-bottom:1px solid #8b6b4688}
+.subtabs[hidden],.intro[hidden]{display:none}
+.intro-note{margin:0;color:var(--muted);font-size:12px}
+#done:empty{display:none}
+.intro[hidden]+#done+.cards,.intro[hidden]+#done:empty+.cards{padding-top:2px}
+.subtabs button{position:relative;flex:1;min-width:0;min-height:36px;padding:0 6px;border:0;background:none;color:var(--muted,#b7a58d);font:700 14px var(--serif);letter-spacing:.14em;cursor:pointer}
+.subtabs button[aria-selected="true"]{color:var(--paper,#e9dcc0)}
+.subtabs button[aria-selected="true"]::after{content:"";position:absolute;left:24%;right:24%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#e9dcc0 18%,#e9dcc0 82%,transparent)}
+.subtabs button[aria-selected="true"]::before{content:"";position:absolute;left:50%;bottom:-4px;width:6px;height:6px;margin-left:-3px;background:#e9dcc0;transform:rotate(45deg)}
+.subtabs .dot{display:inline-block;width:7px;height:7px;margin:0 0 0 5px;border-radius:50%;background:var(--red,#a63f2c);box-shadow:0 0 0 2px #24180f;vertical-align:4px}
+.subtabs button:active{transform:scale(.97)}
+.dialog-actions .danger{background:var(--red);border-color:#d29684;color:#f8ecda;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px #f8ecda55}
 </style>
   <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/guide.js?v=20261209z"></script><script>/* 12-09 新手流程中：導到目前步驟的頁面 */if(Guide.active())location.replace(Guide.pageFor());</script>
@@ -159,19 +177,22 @@ body .shell::after{content:none;display:none}
   <main class="shell">
     <header class="topbar"><div class="topline"><div class="banner"><h1 class="screen-title">故事</h1></div></div>
       <div class="section-tabs" role="navigation" aria-label="故事類別"><a href="story.html#main">主線</a><a href="story.html#side">支線</a><a href="map.html">歷練</a><a aria-current="page" href="commission.html">委託</a></div>
+      <div class="subtabs" role="tablist" aria-label="委託類別"><button type="button" role="tab" data-tab="sweep" aria-selected="true">掃蕩任務</button><button type="button" role="tab" data-tab="dispatch" aria-selected="false">派遣任務</button></div>
     </header>
-    <div class="content"><div class="intro"><h2>任務清單</h2><span class="refresh-pill"><svg aria-hidden="true"><use href="#i-clock"/></svg>下次刷新 --:--</span></div><div class="cards" id="done"></div><div class="cards" id="cards"></div></div>
+    <div class="content"><div class="intro"><p class="intro-note">任務等級每小時重抽，進行中的不受影響。</p><span class="refresh-pill"><svg aria-hidden="true"><use href="#i-clock"/></svg>下次刷新 --:--</span></div><div class="cards" id="done"></div><div class="cards" id="cards"></div></div>
     <nav class="bottom-bar bottom-nav" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-7h6v7"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg><use href="#i-people"/></svg><span>角色</span></a><a class="nav-btn" href="tavern.html"><svg><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg><use href="#i-gear"/></svg><span>設置</span></a></nav>
     <div class="toast" role="status" aria-live="polite"></div>
-    <div class="modal" id="modal" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">選擇派遣隊伍</h2><p id="chosen-task"></p><div class="choices" id="choices"></div><div class="dialog-actions"><button type="button" id="cancel">取消</button><button type="button" class="confirm" id="confirm">確定派遣</button></div></div></div>
+    <div class="modal" id="modal" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">選擇派遣隊伍</h2><p id="chosen-task"></p><div class="choices" id="choices"></div><p class="cap-warn" id="cap-warn"></p><div class="dialog-actions"><button type="button" id="cancel">取消</button><button type="button" class="confirm" id="confirm">確定派遣</button></div></div></div>
   <div class="modal" id="result" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="result-title"><h2 id="result-title"></h2><div id="result-body" class="result-body"></div><div class="dialog-actions"><button type="button" class="confirm" id="result-ok">知道了</button></div></div></div>
+  <div class="modal" id="ask" hidden><div class="dialog frame" role="dialog" aria-modal="true" aria-labelledby="ask-title"><h2 id="ask-title">中斷掃蕩</h2><p id="ask-body"></p><div class="dialog-actions"><button type="button" id="ask-no">繼續掃蕩</button><button type="button" class="confirm danger" id="ask-yes">確定中斷</button></div></div></div>
   </main>
   <script src="assets/items.js?v=20261209z"></script>
   <script src="assets/mob_data.js?v=20261216fl2"></script>
-  <script src="assets/progress.js?v=20261209z"></script>
+  <script src="assets/shards.js?v=20261212mx2"></script>
+<script src="assets/progress.js?v=20261219sw"></script>
   <script src="assets/wallet.js?v=20261209z"></script>
   <script src="assets/inventory.js?v=20261209z"></script>
-  <script src="assets/dispatch.js?v=20261216fl2"></script>
+  <script src="assets/dispatch.js?v=20261219sw"></script>
   <script>
     const cards = document.querySelector('#cards'), toastEl = document.querySelector('.toast'), pill = document.querySelector('.refresh-pill');
     function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 2600); }
@@ -179,37 +200,61 @@ body .shell::after{content:none;display:none}
     const money = c => Wallet.fmt(c);
     const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
     const avatars = ids => ids.map(id => '<img src="assets/' + Dispatch.PORTRAITS[id] + '" alt="' + Dispatch.NAMES[id] + '">').join('');
+    const dur = m => m >= 60 ? (m / 60) + ' 小時' : m + ' 分';
+    const isSweep = id => !!(Dispatch.TASKS.find(x => x.id === id) || {}).sweep;
+    // 12-19 jun：篩選子分頁（掃蕩任務／派遣任務），記住上次選的
+    const TAB_KEY = 'jfxyl6_commission_tab', subtabs = [...document.querySelectorAll('.subtabs button')];
+    let tab = (() => { try { return localStorage.getItem(TAB_KEY) === 'dispatch' ? 'dispatch' : 'sweep'; } catch (e) { return 'sweep'; } })();
+    const inTab = id => isSweep(id) === (tab === 'sweep');
+    function renderTabs() {
+      const done = Dispatch.pending();
+      subtabs.forEach(b => {
+        const on = b.dataset.tab === tab, has = done.some(r => isSweep(r.taskId) === (b.dataset.tab === 'sweep'));
+        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        b.querySelector('.dot')?.remove();
+        if (has) { const d = el('i', 'dot'); d.setAttribute('aria-label', '有待領取的收穫'); b.append(d); }
+      });
+      document.querySelector('.intro').hidden = tab === 'sweep';
+    }
+    subtabs.forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; try { localStorage.setItem(TAB_KEY, tab); } catch (e) {} renderAll(); document.querySelector('.content').scrollTop = 0; }));
     function itemsText(items) { const k = Object.keys(items); return k.length ? k.map(n => n + ' ×' + items[n]).join('、') : '無'; }
     function renderDone() {
       const list = Dispatch.pending(), box = document.querySelector('#done'); box.replaceChildren();
       list.forEach((r, i) => {
+        if (!inTab(r.taskId)) return;
         const a = el('article', 'task frame done-task');
-        a.innerHTML = '<div class="task-top"><h2></h2><span class="type">已完成</span></div><div class="facts"><span>第 ' + (r.team + 1) + ' 隊</span><span>任務 Lv' + r.level + '</span></div>'
-          + '<div class="rewards"><strong>委託收穫</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-coin"/></svg>錢 ' + money(r.rewards.copper) + '</span><span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>每人經驗 +' + r.rewards.exp.toLocaleString() + '</span></div><span class="skill-reward"><svg aria-hidden="true"><use href="#i-hide"/></svg>素材：' + itemsText(r.rewards.items) + '</span></div>'
+        const sw = isSweep(r.taskId), expItem = '<span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>每人經驗 +' + r.rewards.exp.toLocaleString() + '</span>';
+        a.innerHTML = '<div class="task-top"><h2></h2><span class="type">已完成</span></div><div class="facts"><span>第 ' + (r.team + 1) + ' 隊</span>' + (r.level != null ? '<span>任務 Lv' + r.level + '</span>' : '') + '</div>'
+          + (sw ? '<div class="rewards"><strong>掃蕩收穫</strong><div class="reward-list">' + expItem + '</div></div>'
+                : '<div class="rewards"><strong>委託收穫</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-coin"/></svg>錢 ' + money(r.rewards.copper) + '</span>' + expItem + '</div><span class="skill-reward"><svg aria-hidden="true"><use href="#i-hide"/></svg>素材：' + itemsText(r.rewards.items) + '</span></div>')
           + '<div class="party"><div class="avatars" style="margin-left:0">' + avatars(r.ids) + '</div></div><div class="task-foot"><button type="button" class="dispatch">領取收穫</button></div>';
-        a.querySelector('h2').textContent = r.name;
-        a.querySelector('.dispatch').addEventListener('click', () => { const res = Dispatch.claim(i); if (!res) return; showResult(res); renderAll(); });
+        a.querySelector('h2').textContent = sw ? r.name + '・' + dur(Math.round((r.rewards.exp / Dispatch.SWEEP_EXP_PER_HOUR) * 60)) : r.name;
+        a.querySelector('.dispatch').addEventListener('click', () => { const res = Dispatch.claim(i); if (!res) return; res.sweep = sw; showResult(res); renderAll(); });
         box.append(a);
       });
     }
     function showResult(res) {
       const lines = res.members.map(m => m.name + '　經驗 +' + m.gained.toLocaleString() + (m.ups ? '，升到 Lv' + m.level : '') + (m.capped ? '（已達等級上限，需突破）' : ''));
-      document.querySelector('#result-title').textContent = res.name + '・委託完成';
+      document.querySelector('#result-title').textContent = res.sweep ? '掃蕩完成' : res.name + '・委託完成';
+      if (res.sweep) { document.querySelector('#result-body').innerHTML = '<ul>' + lines.map(t => '<li>' + t + '</li>').join('') + '</ul>'; document.querySelector('#result').hidden = false; return; }
       document.querySelector('#result-body').innerHTML = '<p>獲得 ' + money(res.copper) + (res.tie ? '　英雄帖 ' + res.tie : '') + '　素材：' + itemsText(res.items) + '</p><ul>' + lines.map(t => '<li>' + t + '</li>').join('') + '</ul>';
       document.querySelector('#result').hidden = false;
     }
     function renderCards() {
       cards.replaceChildren();
-      Dispatch.view().forEach(t => {
-        const a = el('article', 'task frame' + (t.job ? ' active-task' : ''));
+      Dispatch.view().filter(t => inTab(t.id)).forEach(t => {
+        const a = el('article', 'task frame' + (t.job ? ' active-task' : '') + (t.sweep ? ' sweep' : ''));
         a.dataset.id = t.id;
-        a.innerHTML = '<div class="task-top"><h2></h2><span class="type"></span></div><div class="facts"><span>需 Lv' + t.level + '</span><span>耗時 ' + t.minutes + ' 分</span></div><p class="condition"></p>'
+        if (t.sweep) a.innerHTML = '<div class="task-top"><h2></h2><span class="type">只給經驗</span></div><div class="facts"><span>不限等級</span><span>耗時 ' + dur(t.minutes) + '</span></div><p class="condition"></p>'
+          + '<div class="rewards"><strong>預計收穫</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>每人經驗 +' + t.exp.toLocaleString() + '</span></div></div>';
+        else a.innerHTML = '<div class="task-top"><h2></h2><span class="type"></span></div><div class="facts"><span>需 Lv' + t.level + '</span><span>耗時 ' + t.minutes + ' 分</span></div><p class="condition"></p>'
           + '<div class="rewards"><strong>預計收穫</strong><div class="reward-list"><span class="reward-item"><svg aria-hidden="true"><use href="#i-coin"/></svg>錢 ' + money(t.copper) + '</span>' + (window.HeroTie && HeroTie.RATE.commission[t.minutes] ? '<span class="reward-item">英雄帖 ' + HeroTie.RATE.commission[t.minutes] + '</span>' : '') + '<span class="reward-item"><svg aria-hidden="true"><use href="#i-scroll"/></svg>每人經驗 +' + t.exp.toLocaleString() + '</span></div><span class="skill-reward"><svg aria-hidden="true"><use href="#i-hide"/></svg>素材：' + t.drop + '</span></div>';
-        a.querySelector('h2').textContent = t.name; a.querySelector('.type').textContent = t.type; a.querySelector('.condition').textContent = t.flavor;
+        a.querySelector('h2').textContent = t.sweep ? t.name + '・' + dur(t.minutes) : t.name; if (!t.sweep) a.querySelector('.type').textContent = t.type; a.querySelector('.condition').textContent = t.flavor;
         if (t.job) {
           const n = t.team;
-          a.insertAdjacentHTML('beforeend', '<div class="party"><strong>第 ' + (n + 1) + ' 隊</strong><span>委託中</span><div class="avatars">' + avatars(t.job.ids) + '</div></div><div class="progress"><i></i></div><div class="status"><span>' + t.minutes + ' 分鐘</span><span class="left">剩餘 --:--</span></div><div class="task-foot"><button type="button" class="dispatch recall">中斷（無收穫）</button></div>');
-          a.querySelector('.recall').addEventListener('click', () => { Dispatch.cancel(n); renderAll(); toast('第 ' + (n + 1) + ' 隊已中斷委託，沒有任何收穫'); });
+          a.insertAdjacentHTML('beforeend', '<div class="party"><strong>第 ' + (n + 1) + ' 隊</strong><span>委託中</span><div class="avatars">' + avatars(t.job.ids) + '</div></div><div class="progress"><i></i></div><div class="status"><span>' + dur(t.minutes) + '</span><span class="left">剩餘 --:--</span></div><div class="task-foot"><button type="button" class="dispatch recall">' + (t.sweep ? '中斷（無經驗）' : '中斷（無收穫）') + '</button></div>');
+          if (t.sweep) a.querySelector('.recall').addEventListener('click', () => askCancel(n));
+          else a.querySelector('.recall').addEventListener('click', () => { Dispatch.cancel(n); renderAll(); toast('第 ' + (n + 1) + ' 隊已中斷委託，沒有任何收穫'); });
         } else {
           const foot = el('div', 'task-foot'), b = el('button', 'dispatch', '派遣'); b.type = 'button';
           b.addEventListener('click', () => openDispatch(t.id)); foot.append(b); a.append(foot);
@@ -218,20 +263,21 @@ body .shell::after{content:none;display:none}
       });
       tick();
     }
-    function renderAll() { renderDone(); renderCards(); }
+    let shownPending = -1;
+    function renderAll() { shownPending = Dispatch.pending().length; renderTabs(); renderDone(); renderCards(); }
     function tick() {
       const jobs = Dispatch.all();
-      if (Dispatch.pending().length !== document.querySelectorAll('#done .done-task').length) { renderAll(); return; }
+      if (Dispatch.pending().length !== shownPending) { renderAll(); return; }
       cards.querySelectorAll('.active-task').forEach(a => { const j = Object.values(jobs).find(x => x.taskId === a.dataset.id); if (!j) return; a.querySelector('.progress i').style.width = Math.min(100, (Date.now() - j.start) / (j.end - j.start) * 100) + '%'; a.querySelector('.left').textContent = '剩餘 ' + mmss(j.end - Date.now()); });
       pill.lastChild.textContent = '下次刷新 ' + mmss(Dispatch.nextRefreshMs());
-      if (cards.querySelectorAll('.active-task').length !== Object.keys(jobs).length) renderAll();
+      if (cards.querySelectorAll('.active-task').length !== Object.values(jobs).filter(j => inTab(j.taskId)).length) renderAll();
     }
     const modal = document.querySelector('#modal');
     let opener = null, chosenTask = null;
     function openDispatch(id) {
       opener = document.activeElement; chosenTask = id;
       const t = Dispatch.view().find(x => x.id === id);
-      document.querySelector('#chosen-task').textContent = t.name + '（需 Lv' + t.level + '，耗時 ' + t.minutes + ' 分）。隊員每人都要達到 Lv' + t.level + '。';
+      document.querySelector('#chosen-task').textContent = t.sweep ? t.name + '・' + dur(t.minutes) + '（不限等級）。每人經驗 +' + t.exp.toLocaleString() + '，中途中斷不會獲得經驗。' : t.name + '（需 Lv' + t.level + '，耗時 ' + t.minutes + ' 分）。隊員每人都要達到 Lv' + t.level + '。';
       const box = document.querySelector('#choices'); box.replaceChildren(); let first = true;
       for (let i = 0; i < Dispatch.TEAM_COUNT; i++) {
         const ids = Dispatch.members(i), why = Dispatch.blocker(i, id);
@@ -241,14 +287,31 @@ body .shell::after{content:none;display:none}
         label.append(input, txt); box.append(label);
       }
       document.querySelector('#confirm').disabled = first;
+      box.querySelectorAll('input').forEach(x => x.addEventListener('change', updateCapWarn)); updateCapWarn();
       modal.hidden = false; (modal.querySelector('input:not(:disabled)') || document.querySelector('#cancel')).focus();
     }
+    // 派遣前提示：已到等級上限、或這趟會超過上限的隊員
+    function updateCapWarn() {
+      const box = document.querySelector('#cap-warn'), pick = modal.querySelector('input[name=party]:checked'); box.replaceChildren();
+      if (!pick || !chosenTask) return;
+      const w = Dispatch.capWarn(Number(pick.value), chosenTask), word = isSweep(chosenTask) ? '掃蕩' : '委託';
+      const full = w.filter(x => x.full), over = w.filter(x => !x.full);
+      const lines = [];
+      if (full.length) lines.push('<b>' + full.map(x => x.name).join('、') + '</b> 已達等級上限，' + word + '不會再獲得經驗。');
+      if (over.length) lines.push('<b>' + over.map(x => x.name).join('、') + '</b> 這趟會超過等級上限，多出的經驗不保留。');
+      if (lines.length) box.innerHTML = lines.join('<br>') + '<br>突破可提高等級上限。';
+    }
+    const ask = document.querySelector('#ask'); let askTeam = null;
+    function askCancel(n) { askTeam = n; document.querySelector('#ask-body').textContent = '第 ' + (n + 1) + ' 隊正在掃蕩。中斷將不會獲得任何經驗，確定要中斷嗎？'; ask.hidden = false; document.querySelector('#ask-no').focus(); }
+    document.querySelector('#ask-no').addEventListener('click', () => { ask.hidden = true; });
+    document.querySelector('#ask-yes').addEventListener('click', () => { ask.hidden = true; if (askTeam == null) return; Dispatch.cancel(askTeam); renderAll(); toast('第 ' + (askTeam + 1) + ' 隊已中斷掃蕩，沒有獲得經驗'); askTeam = null; });
+    ask.addEventListener('click', event => { if (event.target === ask) ask.hidden = true; });
     function closeDispatch() { modal.hidden = true; if (opener) opener.focus(); }
     document.querySelector('#cancel').addEventListener('click', closeDispatch);
     document.querySelector('#confirm').addEventListener('click', () => { const pick = modal.querySelector('input[name=party]:checked'); if (!pick) return; const n = Number(pick.value), r = Dispatch.start(n, chosenTask); closeDispatch(); if (!r.ok) { toast(r.reason); return; } renderAll(); toast('第 ' + (n + 1) + ' 隊已出發'); });
     modal.addEventListener('click', event => { if (event.target === modal) closeDispatch(); });
     document.querySelector('#result-ok').addEventListener('click', () => { document.querySelector('#result').hidden = true; });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeDispatch(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeDispatch(); if (event.key === 'Escape' && !ask.hidden) ask.hidden = true; });
     renderAll(); setInterval(tick, 1000);
   </script>
 </body>

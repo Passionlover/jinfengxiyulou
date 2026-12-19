@@ -113,9 +113,10 @@
 
 </main>
 <script src="assets/items.js?v=20261209z"></script>
-<script src="assets/progress.js?v=20261209z"></script>
+<script src="assets/shards.js?v=20261212mx2"></script>
+<script src="assets/progress.js?v=20261219sw"></script>
 <script src="assets/hero_stats.js?v=20261212mx2"></script>
-<script src="assets/combat_stats.js?v=20261212fx"></script>
+<script src="assets/combat_stats.js?v=20261219sw"></script>
 <script src="assets/mob_data.js?v=20261216fl2"></script>
 <script>
 const ICON={auto:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6.5A5.2 5.2 0 0 0 3.6 4.6M3 9.5a5.2 5.2 0 0 0 9.4 1.9"/><path d="M13.2 2.6v3.9H9.3M2.8 13.4V9.5h3.9"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>',play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8c0 .6.6.9 1.1.6l8.3-5.4a.7.7 0 0 0 0-1.2L5.6 2c-.5-.3-1.1 0-1.1.6z"/></svg>',fast:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.2v9.6c0 .5.6.8 1 .5L8 9V12.8c0 .5.6.8 1 .5l6-4.8a.6.6 0 0 0 0-1L9 2.7c-.4-.3-1 0-1 .5V7L2.5 2.7c-.4-.3-1 0-1 .5z"/></svg>'};
@@ -126,6 +127,8 @@ const RULES = Object.freeze({rageAct:8,rageHurt:15,rageAllyDown:10,size:7,cols:5
 const LEVEL_ALLY=10, MIN_DAMAGE_PCT=.09;
 const MARTIAL = Object.freeze({range:2,rageMax:100,hpBonus:1.1,hurtRage:1.2,parryBonus:.2,castMs:800});
  const MARTIAL_LV=Object.fromEntries(['nie','gu','wu','luo','feng','li','chu','lin','qinxi','lvqiu','tususu','miaoqing','yeruochen','wunian','huoxunlie','muxuan','yi','mayuhuang','mengjin','lifei'].map(id=>[id,{atk:1,def:1,aux:1}]));
+// 12-19 jun 定：戰鬥讀存檔裡的真實武學等級（progress.js 的 jfxyl6_martial；閉關結束時才入帳）；敵人維持 4.0 資料的 mlv 不變。網址 ?mlv=30／50 仍可強制指定（測試用）
+if(typeof window!=='undefined'&&window.Progress&&Progress.martialGet)for(const id of Object.keys(MARTIAL_LV))for(const kind of ['atk','def','aux'])MARTIAL_LV[id][kind]=Progress.martialGet(id,kind).level||1;
 const queryMartialLv=typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('mlv');
  if(queryMartialLv==='30'||queryMartialLv==='50')for(const id of ['nie','gu','wu','chu','lin','qinxi','lvqiu','tususu','luo','feng','li','miaoqing','yeruochen','wunian','huoxunlie','muxuan','yi','mayuhuang','mengjin','lifei'])MARTIAL_LV[id].atk=MARTIAL_LV[id].def=MARTIAL_LV[id].aux=Number(queryMartialLv);
 function martialLevel(id,kind){return MARTIAL_LV[id]?.[kind]||1;}
