@@ -4907,6 +4907,1023 @@ window.StoryChars=[
       ]
      }
     ]
+   },
+   {
+    "id": "lin03",
+    "name": "第三章・婷婷",
+    "end": "第三章完",
+    "level": 30,
+    "shards": 5,
+    "sections": [
+     {
+      "title": "看家",
+      "blocks": [
+       {
+        "text": "樓主出門的第一天早上，湜雨廳裡就吵起來了。"
+       },
+       {
+        "text": "準確地說，是林靜詩一個人在吵。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主臨走前說的是『家裡交給妳』。",
+        "right": false
+       },
+       {
+        "text": "她一手叉腰，一手比劃，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "交給我。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷坐在池心亭裡，面前攤著一本厚厚的名冊，頭也不抬："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "樓主說的是『家裡交給妳們兩個』。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "後面那幾個字，他說得很小聲。",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我站得近，聽得很清楚。",
+        "right": false
+       },
+       {
+        "text": "林靜詩繞到她身後，探頭去看名冊："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，那妳說，誰當家？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷翻過一頁："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "廚房、洗衣房、花匠、門房，歸我。帳房，歸花姐姐。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那我呢？",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "妳管樓主交代下來的事。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓主交代什麼了？",
+        "right": false
+       },
+       {
+        "text": "駱玉婷終於抬起頭，對她溫溫柔柔地一笑。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "交代妳，別給我添亂。",
+        "right": false
+       },
+       {
+        "text": "林靜詩張著嘴，半天說不出話。"
+       },
+       {
+        "text": "亭外的小徑上，一個管事嬤嬤捧著一疊單子候著。駱玉婷招了招手，嬤嬤上前，還沒開口，她已經先問了："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "東廂王嬸的腰好些了？讓她這個月別挑水。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷接過單子，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "洗衣房新來的那個小丫頭，夜裡還哭嗎？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "momo",
+        "name": "管事嬤嬤",
+        "text": "回廳主，前兩天還哭，這兩天好了。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "她家裡還有個弟弟，八歲。",
+        "right": false
+       },
+       {
+        "text": "她在單子上添了一筆，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "年節的賞錢，給她多算一份。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "嬤嬤應聲去了。"
+       },
+       {
+        "text": "林靜詩盯著那本名冊，看了很久。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "樓裡五百個人，妳全記得？",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "五百一十二個。上個月新來了十二個。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷合上名冊，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "還有，妳上回拿走的那盒胭脂，還沒還我。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那是妳送我的！",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "是借。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷端起茶，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "哪一天借的，我也記得。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩哼了一聲，抓起桌上一塊糕點，轉身就走。"
+       },
+       {
+        "text": "那天夜裡，三更的梆子剛響過，駱玉婷的房門被人拍得震天響。"
+       },
+       {
+        "person": "shen",
+        "name": "洗衣房嬸子",
+        "text": "廳主！廳主！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "門外是洗衣房的嬸子，提著燈籠，臉色發白。"
+       },
+       {
+        "person": "shen",
+        "name": "洗衣房嬸子",
+        "text": "那個新來的小丫頭……床上沒人了！",
+        "right": false,
+        "noPortrait": true
+       }
+      ]
+     },
+     {
+      "title": "我的人",
+      "blocks": [
+       {
+        "text": "洗衣房的廂房裡點滿了燈。十幾個丫頭擠在門口，誰也不敢出聲。"
+       },
+       {
+        "text": "那張床鋪得整整齊齊，被子疊成了方塊，枕頭底下壓著這個月的月錢，一文沒少。"
+       },
+       {
+        "text": "林靜詩到得比駱玉婷還快。她看了一眼那張床，轉身就往外走，正撞上剛進門的駱玉婷。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "去哪兒？",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "找人啊！天這麼黑，一個小丫頭能走多遠——",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "站住。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷的聲音不大，滿屋子的人卻一下子都安靜了。"
+       },
+       {
+        "text": "林靜詩回過頭。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "這是我的人。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷說，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我來找。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，現在是爭這個的時候嗎？",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "妳連她叫什麼都不知道，要往哪裡找？",
+        "right": false
+       },
+       {
+        "text": "林靜詩張了張嘴，答不上來。門口的丫頭們低下頭，有人偷偷抿嘴。"
+       },
+       {
+        "text": "駱玉婷沒再看她，轉向跟小丫頭同屋的丫頭："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "昨天，她家裡是不是來了信？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "那丫頭一愣，點點頭："
+       },
+       {
+        "person": "roommate",
+        "name": "同屋丫頭",
+        "text": "她不識字，是我念給她聽的……說她爹又欠了錢。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷轉向門房："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "酉時前後，西邊角門有沒有人出去？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "menfang",
+        "name": "門房",
+        "text": "有個小身影背著包袱……小的以為是去倒水的。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "駱玉婷最後轉向趕採買車的老漢："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "你跟她是同鄉。她爹欠了誰的錢？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "老漢搓著手，支支吾吾了半天："
+       },
+       {
+        "person": "laohan",
+        "name": "趕車老漢",
+        "text": "欠了城裡的賭坊，還不上……前天，牙婆把她弟弟領走了。說是後天天一亮，從蘇州碼頭上船，賣到北邊去。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "屋裡一片吸氣聲。"
+       },
+       {
+        "text": "林靜詩已經轉過身，往門外去："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "那我去。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "妳去了，誰看家？",
+        "right": false
+       },
+       {
+        "text": "林靜詩站住了。"
+       },
+       {
+        "text": "駱玉婷把名冊交到管事嬤嬤手裡："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "明早的活，照單子派。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "她一邊說，一邊解下腰間那串鑰匙，一併交了出去。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "備馬。",
+        "right": false
+       },
+       {
+        "text": "林靜詩愣愣地看著她："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……妳要去？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷已經走到門口，回過頭來，還是那副溫溫柔柔的樣子。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我的人，我去接回來。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "碼頭",
+      "blocks": [
+       {
+        "text": "馬廄前，兩匹馬已經備好了。"
+       },
+       {
+        "text": "其中一匹上面，坐著林靜詩。"
+       },
+       {
+        "text": "駱玉婷站在馬前，看了她一會兒。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我說過，妳看家。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "家裡五百一十二個人，",
+        "right": false
+       },
+       {
+        "text": "林靜詩把韁繩繞在手上，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "少我一個，看得住。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷沒有再說什麼。她翻身上馬，轉頭對門房吩咐："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "花姐姐要是問起，就說我和靜詩姑娘進城挑綢子去了。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "menfang",
+        "name": "門房",
+        "text": "挑……挑一整夜的綢子？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "挑得仔細。",
+        "right": false
+       },
+       {
+        "text": "兩匹馬出了角門，往東去了。"
+       },
+       {
+        "text": "連夜趕路，又走了大半天，到蘇州城外的運河碼頭時，太陽已經偏西。"
+       },
+       {
+        "text": "碼頭上泊滿了船，裝貨的、卸貨的、吆喝的，擠成一片。最外頭泊著一條烏篷大船，船頭站著一個胖婦人，手裡搖著一張紙，身後杵著兩個膀大腰圓的漢子。"
+       },
+       {
+        "text": "船艙口，七八個孩子擠成一團，最小的那個，眼睛哭得通紅。"
+       },
+       {
+        "text": "胖婦人腳邊跪著一個小丫頭，正一個勁地磕頭。"
+       },
+       {
+        "person": "xiaoyatou",
+        "name": "小丫頭",
+        "text": "大娘，求求您……我弟弟才八歲……",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "yapo",
+        "name": "牙婆",
+        "text": "白紙黑字，妳爹按的手印。",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "牙婆把那張紙往她眼前一抖，",
+        "cont": true
+       },
+       {
+        "person": "yapo",
+        "name": "牙婆",
+        "text": "要人？拿二十兩來。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "小丫頭只是磕頭，額頭磕得一片紅。"
+       },
+       {
+        "text": "林靜詩的手已經握成了拳頭，腳下往前一邁。"
+       },
+       {
+        "text": "駱玉婷一把拉住她的袖子。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "別。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，妳看看那孩子——",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "搶了人，明天全蘇州都會知道。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷的聲音壓得很低，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "是誰家的姑娘，在碼頭上搶人。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩咬著嘴唇，沒有動。"
+       },
+       {
+        "text": "駱玉婷看看那條船，又看看碼頭上來來往往的船家，眼睛停在船尾一個正在抽旱煙的老船夫身上。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我要一點時間。",
+        "right": false
+       },
+       {
+        "text": "她說，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "讓他們誰都別盯著船尾。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩一怔，隨即明白過來，眼睛亮了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "妳辦事，我鬧？",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "妳最會鬧。",
+        "right": false
+       },
+       {
+        "text": "林靜詩把頭上的簪子拔下來，又插上去，插得歪歪的。她把袖子一甩，大搖大擺走上棧橋，聲音響得半個碼頭都聽得見——"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "這船上的人，本姑娘全包了！",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "一句話",
+      "blocks": [
+       {
+        "text": "牙婆愣住了："
+       },
+       {
+        "person": "yapo",
+        "name": "牙婆",
+        "text": "姑娘說什麼？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "全包了。",
+        "right": false
+       },
+       {
+        "text": "林靜詩一屁股坐在船頭的貨箱上，翹起腳，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "我們家在金陵開了七間綢莊，正缺使喚的人。這幾個，模樣還湊合。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "她伸手往孩子堆裡一指，又縮回來，掏出帕子捂住鼻子："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "就是太髒了。先給我洗乾淨，洗三遍。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "yapo",
+        "name": "牙婆",
+        "text": "洗……洗三遍？",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "哎呀，你踩到我的鞋了！",
+        "right": false
+       },
+       {
+        "text": "林靜詩衝著一個打手大叫，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "這鞋是蘇繡的，你賠得起嗎？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "打手低頭看看自己的腳，離她還有三步遠。"
+       },
+       {
+        "text": "碼頭上看熱鬧的人越圍越多，有人笑，有人起鬨。牙婆和兩個打手被她纏得團團轉，誰也顧不上船尾。"
+       },
+       {
+        "text": "船尾，駱玉婷走到抽旱煙的老船夫身邊，福了一福。"
+       },
+       {
+        "text": "老船夫抬起頭，看清了她的臉，旱煙桿都差點掉了："
+       },
+       {
+        "person": "chuanfu",
+        "name": "老船夫",
+        "text": "駱、駱姑娘？您怎麼親自來了？",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "樓裡十幾年的採買船，都是包給他的。"
+       },
+       {
+        "text": "駱玉婷只說了一句話："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "那條船，今晚別讓它走。",
+        "right": false
+       },
+       {
+        "text": "老船夫把旱煙桿往船舷上一磕，站起身，朝河面上吆喝了一聲。"
+       },
+       {
+        "text": "一條船橫了過來，接著是第二條、第三條。不到一盞茶的工夫，烏篷大船前後左右，全被貨船堵得死死的。"
+       },
+       {
+        "text": "牙婆回頭一看，臉色變了："
+       },
+       {
+        "person": "yapo",
+        "name": "牙婆",
+        "text": "你們做什麼？！",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷這才走上船頭，在林靜詩身邊站定。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "大娘，",
+        "right": false
+       },
+       {
+        "text": "她的聲音還是溫溫柔柔的，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "這孩子的爹，欠賭坊多少？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "yapo",
+        "name": "牙婆",
+        "text": "二、二十兩！",
+        "right": false,
+        "noPortrait": true
+       },
+       {
+        "text": "老船夫在後頭咳了一聲："
+       },
+       {
+        "person": "chuanfu",
+        "name": "老船夫",
+        "text": "賭坊的劉三，昨晚在我船上喝酒，說是六兩。",
+        "right": false,
+        "noPortrait": true,
+        "cont": true
+       },
+       {
+        "text": "人群裡一陣哄笑。"
+       },
+       {
+        "text": "駱玉婷從袖子裡取出一個小布包，數出六兩銀子，擱在貨箱上。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "六兩。人，我帶走。",
+        "right": false
+       },
+       {
+        "text": "牙婆看看那六兩銀子，又看看四面堵死的船，咬著牙，把那張賣身契拍在了貨箱上。"
+       },
+       {
+        "text": "駱玉婷拿起來，當著眾人，一撕兩半。"
+       },
+       {
+        "text": "小丫頭撲過去，一把抱住了弟弟。"
+       },
+       {
+        "text": "林靜詩盯著那個小布包，眼睛都直了。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，妳哪來這麼多錢？",
+        "right": false
+       },
+       {
+        "text": "駱玉婷把布包收回袖子裡，看了她一眼。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "我不買點心，也不買銀簪。",
+        "right": false
+       }
+      ]
+     },
+     {
+      "title": "誰看家",
+      "blocks": [
+       {
+        "text": "又是一夜趕路。回到樓裡時，天剛濛濛亮。"
+       },
+       {
+        "text": "角門一推開，門裡站著一個人。"
+       },
+       {
+        "text": "花宛容披著外衣，手裡捧著一盞茶，像是已經站了很久。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "回來了？",
+        "right": false
+       },
+       {
+        "text": "她吹了吹茶，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "去哪兒了？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷說："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "挑綢子。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩同時說："
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "看日出。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "兩人對看了一眼。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "……挑綢子，順便看日出。",
+        "right": false
+       },
+       {
+        "text": "林靜詩補了一句。",
+        "cont": true
+       },
+       {
+        "text": "花宛容沒有說話，目光越過她們，落在後面。小丫頭牽著一個瘦瘦小小的男孩，兩個人身上都是泥，男孩怯怯地往姐姐身後躲。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "這一位，",
+        "right": false
+       },
+       {
+        "text": "花宛容慢慢地說，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "也是挑回來的綢子？",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "駱玉婷往前站了一步："
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "是我私自出門，還動了採買的船。花姐姐要罰，罰我。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "是我拉她去的！",
+        "right": false
+       },
+       {
+        "text": "林靜詩搶著擋到她前頭，",
+        "cont": true
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "她本來要我看家，是我不聽。要罰罰我。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "靜詩，妳別攪和。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，妳才別攪和！",
+        "right": false
+       },
+       {
+        "text": "花宛容看著兩人你一句我一句，喝了一口茶。"
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "誰也不罰。",
+        "right": false
+       },
+       {
+        "text": "她轉身往帳房走，",
+        "cont": true
+       },
+       {
+        "person": "hua",
+        "name": "花宛容",
+        "text": "把孩子的名字寫進名冊。月錢，從下個月算起。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "兩人愣在原地，看著她的背影，好一會兒說不出話。"
+       },
+       {
+        "text": "那天夜裡，湜雨廳裡點著一盞燈。"
+       },
+       {
+        "text": "駱玉婷攤開名冊，翻到最後一頁，提筆寫下一個名字，又在旁邊添了一個數字。"
+       },
+       {
+        "text": "五百一十三。"
+       },
+       {
+        "text": "林靜詩趴在桌邊看著，忽然從袖子裡摸出一個小盒子，推到她面前。"
+       },
+       {
+        "text": "那盒胭脂。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "還妳。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷看了看那盒胭脂，又推了回去。"
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "送妳的。",
+        "right": false
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "妳那天還說是借的。",
+        "right": false
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "那天是借的。",
+        "right": false
+       },
+       {
+        "text": "駱玉婷低頭吹乾墨跡，",
+        "cont": true
+       },
+       {
+        "person": "luoyuting",
+        "name": "駱玉婷",
+        "text": "現在是送的。",
+        "right": false,
+        "cont": true
+       },
+       {
+        "text": "林靜詩把胭脂收回袖子裡，托著腮，看著池面上的燈影，看了很久。"
+       },
+       {
+        "person": "lin",
+        "name": "林靜詩",
+        "text": "婷婷，樓主回來問起，怎麼說？",
+        "right": false
+       },
+       {
+        "text": "駱玉婷合上名冊，抬起頭。"
+       },
+       {
+        "text": "兩人對看了一眼，異口同聲："
+       },
+       {
+        "person": "linluo",
+        "name": "林靜詩、駱玉婷",
+        "text": "家裡什麼事也沒有。",
+        "right": false,
+        "noPortrait": true
+       }
+      ]
+     }
+    ]
    }
   ]
  }
