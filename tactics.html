@@ -117,7 +117,7 @@
 <script src="assets/progress.js?v=20261219sw"></script>
 <script src="assets/hero_stats.js?v=20261212mx2"></script>
 <script src="assets/combat_stats.js?v=20261219sw"></script>
-<script src="assets/mob_data.js?v=20261216fl2"></script>
+<script src="assets/mob_data.js?v=20261220th"></script>
 <script>
 const ICON={auto:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6.5A5.2 5.2 0 0 0 3.6 4.6M3 9.5a5.2 5.2 0 0 0 9.4 1.9"/><path d="M13.2 2.6v3.9H9.3M2.8 13.4V9.5h3.9"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>',play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8c0 .6.6.9 1.1.6l8.3-5.4a.7.7 0 0 0 0-1.2L5.6 2c-.5-.3-1.1 0-1.1.6z"/></svg>',fast:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.2v9.6c0 .5.6.8 1 .5L8 9V12.8c0 .5.6.8 1 .5l6-4.8a.6.6 0 0 0 0-1L9 2.7c-.4-.3-1 0-1 .5V7L2.5 2.7c-.4-.3-1 0-1 .5z"/></svg>'};
 
@@ -177,9 +177,10 @@ const STAGES={xihu:{1:{title:'湖畔漁村',map:'assets/maps/map_07_xihu_village
  // 12-16 jun 定：楓林港（第八個歷練地點，錢塘江口漕運港）三段，戰場沿用明州海堤／泉州市集／泉州碼頭；MOB 全人形 15～17 級
  fenglin:{1:{title:'江口長堤',map:'assets/maps/map_25_mingzhou_seawall.png',enemies:[['matou','碼頭打手',1,0],['matou','碼頭打手',3,0],['matou','碼頭打手',2,1],['caobang','漕幫水手',1,1],['caobang','漕幫水手',3,1]]},2:{title:'商行街',map:'assets/maps/map_16_quanzhou_market.png',enemies:[['jiangfei','江匪',2,0],['matou','碼頭打手',1,1],['matou','碼頭打手',3,1],['caobang','漕幫水手',1,0],['caobang','漕幫水手',3,0]]},3:{title:'碼頭區',map:'assets/maps/map_17_quanzhou_dock.png',enemies:[['jiangfei','江匪',1,1],['jiangfei','江匪',2,1],['jiangfei','江匪',3,1],['caobang','漕幫水手',1,0],['caobang','漕幫水手',3,0]]}},
  // 12-16 jun 定：京杭官道（第九個歷練地點，應天府與杭州城之間的官道）三段，戰場沿用虎丘山道／南郊荒村／萬松嶺
- jinghang:{1:{title:'城南官道',map:'assets/maps/map_11_huqiu_path.png',enemies:[['jianjing','剪徑賊',1,1],['jianjing','剪徑賊',2,1],['jianjing','剪徑賊',3,1],['lanlu','攔路賊',1,0],['lanlu','攔路賊',3,0]]},2:{title:'官道茶棚',map:'assets/maps/map_24_hangzhou_village.png',enemies:[['jianjing','剪徑賊',1,1],['lanlu','攔路賊',2,1],['jianjing','剪徑賊',3,1],['lanlu','攔路賊',1,0],['xiangma','響馬',3,0]]},3:{title:'林間夾道',map:'assets/maps/map_22_hangzhou_wansongling.png',enemies:[['lanlu','攔路賊',1,1],['lanlu','攔路賊',3,1],['xiangma','響馬',1,0],['xiangma','響馬',2,0],['xiangma','響馬',3,0]]}}
+ jinghang:{1:{title:'城南官道',map:'assets/maps/map_11_huqiu_path.png',enemies:[['jianjing','剪徑賊',1,1],['jianjing','剪徑賊',2,1],['jianjing','剪徑賊',3,1],['lanlu','攔路賊',1,0],['lanlu','攔路賊',3,0]]},2:{title:'官道茶棚',map:'assets/maps/map_24_hangzhou_village.png',enemies:[['jianjing','剪徑賊',1,1],['lanlu','攔路賊',2,1],['jianjing','剪徑賊',3,1],['lanlu','攔路賊',1,0],['xiangma','響馬',3,0]]},3:{title:'林間夾道',map:'assets/maps/map_22_hangzhou_wansongling.png',enemies:[['lanlu','攔路賊',1,1],['lanlu','攔路賊',3,1],['xiangma','響馬',1,0],['xiangma','響馬',2,0],['xiangma','響馬',3,0]]}},
+ taihu:{1:{title:'湖岸蘆蕩',map:'assets/maps/map_08_xihu_reeds.png',enemies:[['shuigui','蘆蕩水鬼',1,1],['hufei','湖匪嘍囉',2,1],['shuigui','蘆蕩水鬼',3,1],['hufei','湖匪嘍囉',1,0],['hufei','湖匪嘍囉',3,0]]},2:{title:'南岸漁村',map:'assets/maps/map_07_xihu_village.png',enemies:[['hufei','湖匪嘍囉',1,1],['shuigui','蘆蕩水鬼',2,1],['hufei','湖匪嘍囉',3,1],['shuigui','蘆蕩水鬼',1,0],['gaoshou','水寨篙手',3,0]]},3:{title:'湖匪水寨',map:'assets/maps/map_28_taihu_fortress.png',enemies:[['shuigui','蘆蕩水鬼',1,1],['shuigui','蘆蕩水鬼',3,1],['gaoshou','水寨篙手',1,0],['gaoshou','水寨篙手',2,0],['gaoshou','水寨篙手',3,0]]}}
 };
-const STAGE_LABEL={xihu:'西湖',huqiu:'虎丘',meilin:'梅林',quanzhou:'泉州',lanting:'蘭亭',hangzhou:'杭州南郊',mingzhou:'明州',fenglin:'楓林港',jinghang:'京杭官道'};
+const STAGE_LABEL={xihu:'西湖',huqiu:'虎丘',meilin:'梅林',quanzhou:'泉州',lanting:'蘭亭',hangzhou:'杭州南郊',mingzhou:'明州',fenglin:'楓林港',jinghang:'京杭官道',taihu:'太湖南岸'};
 const STAGE_NAME=URL_PARAMS.get('stage'),IS_STAGE=!!STAGES[STAGE_NAME];
 function readTrials(){try{const x=JSON.parse(localStorage.getItem(TRIAL_KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}}
 if(IS_STAGE&&Guide.route(['xihu']))throw new Error('guide-redirect');
@@ -230,6 +231,10 @@ const SKILL_DEFS=Object.freeze({
  jianjing:{cooldown:3,art:'家傳刀法',moves:['家傳刀法'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:{name:'斜劈',shape:'single',range:[1,1],hits:[2]}},
  lanlu:{cooldown:3,art:'家傳棍法',moves:['家傳棍法'],kind:'damage',shape:'single',range:[1,2],hits:[1.5],ult:{name:'橫掃棍',shape:'single',range:[1,2],hits:[2]}},
  xiangma:{cooldown:3,art:'家傳弓術',moves:['家傳弓術'],kind:'damage',shape:'single',range:[2,4],hits:[1.5],ult:{name:'穿心箭',shape:'single',range:[2,4],hits:[2]}},
+ // 12-20 jun 定：太湖南岸三人（湖匪嘍囉 20／蘆蕩水鬼 21／水寨篙手 22；沒門派的小嘍囉一律家傳系列、不加附加效果，照 10～19 級骨架；絕學名取 4.0 家傳招式）
+ hufei:{cooldown:3,art:'家傳槍法',moves:['家傳槍法'],kind:'damage',shape:'single',range:[1,2],hits:[1.5],ult:{name:'直捅槍',shape:'single',range:[1,2],hits:[2]}},
+ shuigui:{cooldown:3,art:'家傳刺術',moves:['家傳刺術'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:{name:'貼身刺',shape:'single',range:[1,1],hits:[2]}},
+ gaoshou:{cooldown:3,art:'家傳棍法',moves:['家傳棍法'],kind:'damage',shape:'single',range:[1,2],hits:[1.5],ult:{name:'劈頭棍',shape:'single',range:[1,2],hits:[2]}},
  haikou:{cooldown:3,art:'家傳刀法',moves:['家傳刀法'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:{name:'反手刀',shape:'single',range:[1,1],hits:[2]}},
  ...Object.fromEntries(Object.keys(BEASTS).map(k=>[k,{cooldown:3,art:beastArt(k),moves:[beastArt(k)],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:null}])),
   boss:{cooldown:4,art:'怒牛破嶽刀',moves:['怒牛破嶽刀'],kind:'damage',shape:'single',range:[1,1],hits:[2],ult:{name:'怒牛歸嶽斬',shape:'single',range:[1,1],hits:[2.8]}},
@@ -237,7 +242,7 @@ const SKILL_DEFS=Object.freeze({
   lin:{cooldown:2,art:'拈花指',moves:['拈花指'],kind:'damage',shape:'single',range:[1,1],hits:[1],ult:{name:'落英點',shape:'single',range:[1,3],hits:[1.5]}}
 });
 // 人形 MOB 輔（閃躲）／心（內功）：10～19 級固定 閃避 +8%、最大氣血 +10%
-const MOB_KIT=Object.freeze({hunhun:{dodge:.08,hp:.1},maozei:{dodge:.08,hp:.1},siyan:{dodge:.08,hp:.1},haikou:{dodge:.08,hp:.1},matou:{dodge:.08,hp:.1},caobang:{dodge:.08,hp:.1},jiangfei:{dodge:.08,hp:.1},jianjing:{dodge:.08,hp:.1},lanlu:{dodge:.08,hp:.1},xiangma:{dodge:.08,hp:.1}});
+const MOB_KIT=Object.freeze({hunhun:{dodge:.08,hp:.1},maozei:{dodge:.08,hp:.1},siyan:{dodge:.08,hp:.1},haikou:{dodge:.08,hp:.1},matou:{dodge:.08,hp:.1},caobang:{dodge:.08,hp:.1},jiangfei:{dodge:.08,hp:.1},jianjing:{dodge:.08,hp:.1},lanlu:{dodge:.08,hp:.1},xiangma:{dodge:.08,hp:.1},hufei:{dodge:.08,hp:.1},shuigui:{dodge:.08,hp:.1},gaoshou:{dodge:.08,hp:.1}});
 const BASE_SKILLS=Object.freeze({daofa:['str','cou',1.5],jianfa:['str','agi',1.5],anqi:['agi','will',1],gunfa:['str','will',1.5],cishu:['agi','cou',1.2],dianxue:['agi','wis',1],qiangfa:['str','cou',1.5],gongshu:['agi','will',1.2],boji:['str','con',1.5],xianshu:['wis','spr',1.5],bianfa:['agi','spr',1.3],yinlu:['spr','wis',1],dushu:['wis','spr',.6],shufa:['spr','will',.6]});
 // 12-16 jun：邙山派毒術 悟性＋靈性，倍率照 4.0「正常武學的 60%」＝0.9；補強不動倍率（jun：普攻不強的角色改用條件式 Lv1 被動補）
 // 12-09 jun：封玄武學（攻）正一古書本篇屬仙術，武學與絕學傷害改用 悟性＋靈性（倍率比照劍法 1.5）；12-12 jun 更正：「封玄持劍是為了用仙術，實際上不是用劍法」，普攻也改仙術、射程比照仙術 1～4。
@@ -282,7 +287,7 @@ function chaizhaoReduction(v,u,arrayBonusPct,rng){const dl=v.side==='enemy'?0:ma
 function cooldownActions(u){return u.skillCd;}
 const DIRECTIONS = Object.freeze([{id:'up',dx:0,dy:-1,label:'↑'},{id:'down',dx:0,dy:1,label:'↓'},{id:'left',dx:-1,dy:0,label:'←'},{id:'right',dx:1,dy:0,label:'→'}]);
 // 角色專屬圖：檔名 assets/chibi/{key}4_{dir}_{pose}.png；尚未產好的角色暫用聶寒圖＋色調
-const HEALERS=['luo','miaoqing'];const SPRITE_READY=['nie','gu','wu','luo','feng','li','chu','lin','qinxi','lvqiu','tususu','miaoqing','yeruochen','wunian','huoxunlie','muxuan','yi','mayuhuang','mengjin','lifei','blade','bow','boss','dipi','etong','hunhun','maozei','siyan','haikou','matou','caobang','jiangfei','jianjing','lanlu','xiangma',...Object.keys(BEASTS).filter(k=>!BEAST_ART_PENDING.includes(k))];const SPRITE_NO_BACK=['blade','bow','boss'];
+const HEALERS=['luo','miaoqing'];const SPRITE_READY=['nie','gu','wu','luo','feng','li','chu','lin','qinxi','lvqiu','tususu','miaoqing','yeruochen','wunian','huoxunlie','muxuan','yi','mayuhuang','mengjin','lifei','blade','bow','boss','dipi','etong','hunhun','maozei','siyan','haikou','matou','caobang','jiangfei','jianjing','lanlu','xiangma','hufei','shuigui','gaoshou',...Object.keys(BEASTS).filter(k=>!BEAST_ART_PENDING.includes(k))];const SPRITE_NO_BACK=['blade','bow','boss'];
 // 暫缺的方向改用其他方向的圖（弓手側面尚未產出，2026-12-05 Codex 額度用完）
 const SPRITE_DIR_FALLBACK={};const STANCE_READY=['nie','gu','wu','luo','feng','li','blade','bow','boss'];// 戰鬥架勢待機（S8）已切好的角色
 function spriteKey(u){return u.id.replace(/\d+$/,'');}

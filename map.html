@@ -298,7 +298,7 @@ body .shell::after{content:none;display:none}
   </defs></svg>
   <script src="assets/guide.js?v=20261209z"></script>
   <script src="assets/items.js?v=20261219rar"></script>
-  <script src="assets/mob_data.js?v=20261216fl2"></script>
+  <script src="assets/mob_data.js?v=20261220th"></script>
   <script src="assets/progress.js?v=20261219sw"></script>
   <script src="assets/wallet.js?v=20261209z"></script>
   <script src="assets/inventory.js?v=20261209z"></script>
@@ -326,6 +326,7 @@ body .shell::after{content:none;display:none}
       { name: '明州', px: 91, py: 67, stars: 0, locked: true },  // 12-16 jun：明州由地標改為歷練地點（臨海縣城，戰鬥在城北沿海），位置沿用原地標
       { name: '楓林港', px: 89.2, py: 63.2, stars: 0, locked: true },  // 12-16 jun：楓林港由地標改為歷練地點（錢塘江口漕運港，戰鬥在港區周邊），位置沿用 12-09 碼頭位置
       { name: '京杭官道', px: 77.4, py: 57.1, stars: 0, locked: true },  // 12-16 jun：應天府與杭州城之間的官道上新增歷練地點（內容未設計）
+      { name: '太湖南岸', px: 83.5, py: 59.2, stars: 0, locked: true },  // 12-20 jun：原湖中央「太湖」地標與鏡月島重疊、西岸已是京杭官道，改設南岸歷練地點（內容未設計；主線第三章解鎖條件）
       { name: '黑風嶺', px: 54, py: 35, stars: 0, locked: true },
       { name: '伏牛山', px: 54, py: 44, stars: 0, locked: true },
       { name: '野豬林', px: 71.5, py: 19.5, stars: 0, locked: true },
@@ -346,7 +347,7 @@ body .shell::after{content:none;display:none}
       // 門派據點（jun 12-06 定：無相寺＝嵩山少林、破軍府在長安城內、藥王居在西湖北面山區、血羅聖教在伏牛山脈以西山區；其餘依 4.0）
       { name: '無相寺', px: 65, py: 44 }, { name: '藥王居', px: 71, py: 59.5 }, { name: '血羅聖教', px: 50, py: 49.5 },
       { name: '邙山派', px: 64.5, py: 29 }, { name: '清虛觀', px: 18, py: 51 }, { name: '煌火宮', px: 34, py: 28.3 }, { name: '九黎教', px: 21, py: 75.5 },
-      { name: '太湖', px: 82.6, py: 56.5 },  // 12-16 jun：往東移到湖面中央，讓出官道給京杭官道
+      { name: '雪蒼派', px: 13, py: 76.5 }, { name: '瀧山派', px: 66.5, py: 57.5 },  // 12-20 jun：雪蒼派在蒼山（大理西側雪山）、瀧山派在廬山（大河以南、鄱陽湖以北）
       { name: '鏡月島', px: 83, py: 52 },  // 12-08 jun：太湖中的島是鏡月島，不是金風細雨樓
       { name: '崑崙山', px: 5, py: 41, type: 'far' }, { name: '西域', px: 4, py: 19.5, type: 'far' }, { name: '北域', px: 78, py: 5, type: 'far' },
     ];
@@ -380,6 +381,9 @@ body .shell::after{content:none;display:none}
     // 12-16 jun：京杭官道＝第九個歷練地點（城南官道／官道茶棚／林間夾道），楓林港三段全破即解鎖
     let jinghangCleared=[];try{jinghangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').jinghang?.cleared||[];}catch(e){}
     const jinghang=places.find(p=>p.name==='京杭官道');jinghang.locked=![1,2,3].every(n=>fenglinCleared.includes(n));jinghang.stars=jinghangCleared.length;jinghang.level='17～19 級';jinghang.traits=['剪徑賊','攔路賊','響馬'];jinghang.rewards=[0,0,0];jinghang.stage='jinghang';
+    // 12-20 jun：太湖南岸＝第十個歷練地點（湖岸蘆蕩／南岸漁村／湖匪水寨），京杭官道三段全破即解鎖；也是主線第三章解鎖條件
+    let taihuCleared=[];try{taihuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').taihu?.cleared||[];}catch(e){}
+    const taihu=places.find(p=>p.name==='太湖南岸');taihu.locked=![1,2,3].every(n=>jinghangCleared.includes(n));taihu.stars=taihuCleared.length;taihu.level='20～22 級';taihu.traits=['湖匪嘍囉','蘆蕩水鬼','水寨篙手'];taihu.rewards=[0,0,0];taihu.stage='taihu';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -451,8 +455,8 @@ body .shell::after{content:none;display:none}
       if (width === view.width && height === view.height) return;
       stopCamera();
       // 12-09 jun：從歷練點離開回到地圖時，鏡頭停在該歷練點（網址 ?at=xihu）；其餘照舊以本樓置中
-      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道' })[new URLSearchParams(location.search).get('at')];
-      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道']; // 歷練地點開放順序（與 places 陣列順序不同）
+      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道', taihu: '太湖南岸' })[new URLSearchParams(location.search).get('at')];
+      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道', '太湖南岸']; // 歷練地點開放順序（與 places 陣列順序不同）
       const latest = UNLOCK_ORDER.map(n => places.find(p => p.name === n)).reverse().find(p => p && !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
       const start = (focus && [...places, ...landmarks].find(p => p.name === focus)) || latest || tower;
       const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - start.x;

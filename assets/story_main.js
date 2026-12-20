@@ -2252,7 +2252,7 @@ window.StoryMain=[
   ],
   "unlock": {
    "trial": "taihu",
-   "label": "歷練「太湖」三段全破後開啟"
+   "label": "歷練「太湖南岸」三段全破後開啟"
   }
  }
 ];
