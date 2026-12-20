@@ -218,7 +218,7 @@ const SKILL_DEFS=Object.freeze({
  wunian:{cooldown:2,art:'無相拳',moves:['無相拳'],kind:'damage',shape:'single',range:[1,1],hits:[.7,.7],ult:{name:'見性擒心',shape:'single',range:[1,1],hits:[.5,.5,.5,.5]}},
  blade:{cooldown:3,art:'家傳刀法',moves:['家傳刀法'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:null},
  bow:{cooldown:3,art:'家傳弓術',moves:['家傳弓術'],kind:'damage',shape:'single',range:[3,5],hits:[.7,.7],ult:null},
- // 12-16 jun 定：人形 MOB 技能——10 級以下只有武學（攻）＝基礎 X 法（照 4.0「未學出師用基礎武學」）；10～19 級＝家傳 X 法＋閃躲＋內功＋絕學（取家傳招式名），20 級前一律不帶附加狀態。動物不設絕學（攻＝4.0 天生攻擊、輔心＝類別本能）
+ // 12-16 jun 定：人形 MOB 技能——10 級以下只有武學（攻）＝基礎 X 法（照 4.0「未學出師用基礎武學」）；10～19 級＝家傳 X 法＋家傳身法＋家傳內功＋絕學（取家傳招式名），20 級前一律不帶附加狀態。動物不設絕學（攻＝4.0 天生攻擊、輔心＝類別本能）
  dipi:{cooldown:3,art:'基礎刀法',moves:['基礎刀法'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:null},
  etong:{cooldown:3,art:'基礎拳法',moves:['基礎拳法'],kind:'damage',shape:'single',range:[1,1],hits:[1.5],ult:null},
  hunhun:{cooldown:3,art:'家傳棍法',moves:['家傳棍法'],kind:'damage',shape:'single',range:[1,2],hits:[1.5],ult:{name:'劈頭棍',shape:'single',range:[1,2],hits:[2]}},
@@ -241,7 +241,7 @@ const SKILL_DEFS=Object.freeze({
   chu:{cooldown:2,art:'風沙刀法（攻）',moves:['風沙刀法（攻）'],kind:'damage',shape:'row3',range:[1,1],hits:[.9],ult:{name:'風塵歸刀',shape:'single',range:[1,1],hits:[2]}},
   lin:{cooldown:2,art:'拈花指',moves:['拈花指'],kind:'damage',shape:'single',range:[1,1],hits:[1],ult:{name:'落英點',shape:'single',range:[1,3],hits:[1.5]}}
 });
-// 人形 MOB 輔（閃躲）／心（內功）：10～19 級固定 閃避 +8%、最大氣血 +10%
+// 人形 MOB 輔（家傳身法）／心（家傳內功，12-20 jun 定名）：10～19 級固定 閃避 +8%、最大氣血 +10%
 const MOB_KIT=Object.freeze({hunhun:{dodge:.08,hp:.1},maozei:{dodge:.08,hp:.1},siyan:{dodge:.08,hp:.1},haikou:{dodge:.08,hp:.1},matou:{dodge:.08,hp:.1},caobang:{dodge:.08,hp:.1},jiangfei:{dodge:.08,hp:.1},jianjing:{dodge:.08,hp:.1},lanlu:{dodge:.08,hp:.1},xiangma:{dodge:.08,hp:.1},hufei:{dodge:.08,hp:.1},shuigui:{dodge:.08,hp:.1},gaoshou:{dodge:.08,hp:.1}});
 const BASE_SKILLS=Object.freeze({daofa:['str','cou',1.5],jianfa:['str','agi',1.5],anqi:['agi','will',1],gunfa:['str','will',1.5],cishu:['agi','cou',1.2],dianxue:['agi','wis',1],qiangfa:['str','cou',1.5],gongshu:['agi','will',1.2],boji:['str','con',1.5],xianshu:['wis','spr',1.5],bianfa:['agi','spr',1.3],yinlu:['spr','wis',1],dushu:['wis','spr',.6],shufa:['spr','will',.6]});
 // 12-16 jun：邙山派毒術 悟性＋靈性，倍率照 4.0「正常武學的 60%」＝0.9；補強不動倍率（jun：普攻不強的角色改用條件式 Lv1 被動補）

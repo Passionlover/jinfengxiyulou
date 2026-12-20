@@ -222,7 +222,7 @@ body .shell::after{content:none;display:none}
     <div class="map-viewport" role="region" aria-label="江湖地圖，可拖曳或用方向鍵移動" tabindex="0">
       <div class="world">
         <div class="landscapes" aria-hidden="true">
-          <img src="assets/world_map_v3.png" alt="" draggable="false">
+          <img src="assets/world_map_v4c_try2.png" alt="" draggable="false">
         </div>
       </div>
       <div class="map-shade"></div>
@@ -308,6 +308,8 @@ body .shell::after{content:none;display:none}
     'use strict';
     if (Guide.route(['map', 'xihu'])) return;
 
+    // 2026-12-20 jun：底圖改為 assets/world_map_v4c_try2.png（依真實經緯度＋分區放大重畫，工具 tools/worldmap_v4_projection.py），
+    // 全部地點座標依新底圖重排（_logs/worldmap_v4/marker_positions_proposal_1220.json；邙山派與北邙峯同一地點）。各行舊註解保留作為地點由來。
     // 2026-12-03 H5：世界底圖改為 assets/world_map_v3.png（1536×1024 的江湖古地圖）。
     // 座標一律用圖上百分比 (px,py)，載入時換算成世界像素。位置依 Codex H4 報告的目視估計，驗收後再微調。
     const MAP_ZOOM = 1.1;
@@ -317,42 +319,46 @@ body .shell::after{content:none;display:none}
     const VELOCITY_WINDOW = 90;
     // 歷練地點：10 個，等級區間沿用 4.0（西湖1~5…懸棺谷46~50），推薦等級取區間上限；星數／難度／敵人屬性／獎勵為示意
     const places = [
-      { name: '西湖', px: 72, py: 68.5, stars: 0, locked: false },
-      { name: '梅林', px: 75.7, py: 68.6, stars: 0, locked: true },  // 12-16 jun：往左下移，讓出杭州城正南給杭州南郊（原 78.5,69.8）
-      { name: '虎丘', px: 74.5, py: 76, stars: 0, locked: true },  // 12-08 jun：搬到杭州南側丘陵
-      { name: '蘭亭', px: 85, py: 70, stars: 0, locked: true },  // 12-09 jun：明州與梅林之間新增（內陸，會稽山陰）
-      { name: '泉州', px: 79.8, py: 76.8, stars: 0, locked: true },  // 12-09 jun：梅林下方城鎮新增
-      { name: '杭州南郊', px: 80.2, py: 68.4, stars: 0, locked: true },  // 12-16 jun：歷練地點改名杭州南郊並往南移；杭州城本身另設地標
-      { name: '明州', px: 91, py: 67, stars: 0, locked: true },  // 12-16 jun：明州由地標改為歷練地點（臨海縣城，戰鬥在城北沿海），位置沿用原地標
-      { name: '楓林港', px: 89.2, py: 63.2, stars: 0, locked: true },  // 12-16 jun：楓林港由地標改為歷練地點（錢塘江口漕運港，戰鬥在港區周邊），位置沿用 12-09 碼頭位置
-      { name: '京杭官道', px: 77.4, py: 57.1, stars: 0, locked: true },  // 12-16 jun：應天府與杭州城之間的官道上新增歷練地點（內容未設計）
-      { name: '太湖南岸', px: 83.5, py: 59.2, stars: 0, locked: true },  // 12-20 jun：原湖中央「太湖」地標與鏡月島重疊、西岸已是京杭官道，改設南岸歷練地點（內容未設計；主線第三章解鎖條件）
-      { name: '黑風嶺', px: 54, py: 35, stars: 0, locked: true },
-      { name: '伏牛山', px: 54, py: 44, stars: 0, locked: true },
-      { name: '野豬林', px: 71.5, py: 19.5, stars: 0, locked: true },
-      { name: '北邙峯', px: 58, py: 32, stars: 0, locked: true },
-      { name: '賀蘭山', px: 45.5, py: 22, stars: 0, locked: true },
-      { name: '劍門關', px: 39.7, py: 51, stars: 0, locked: true },
-      { name: '懸棺谷', px: 23, py: 80.5, stars: 0, locked: true },
+      { name: '西湖', px: 77.1, py: 62.9, stars: 0, locked: false },
+      { name: '梅林', px: 72.9, py: 64.3, stars: 0, locked: true },  // 12-16 jun：往左下移，讓出杭州城正南給杭州南郊（原 78.5,69.8）
+      { name: '虎丘', px: 76.7, py: 71.7, stars: 0, locked: true },  // 12-08 jun：搬到杭州南側丘陵
+      { name: '蘭亭', px: 86.7, py: 67.6, stars: 0, locked: true },  // 12-09 jun：明州與梅林之間新增（內陸，會稽山陰）
+      { name: '泉州', px: 85, py: 75, stars: 0, locked: true },  // 12-09 jun：梅林下方城鎮新增
+      { name: '杭州南郊', px: 81.7, py: 67.6, stars: 0, locked: true },  // 12-16 jun：歷練地點改名杭州南郊並往南移；杭州城本身另設地標
+      { name: '明州', px: 91.3, py: 64.5, stars: 0, locked: true },  // 12-16 jun：明州由地標改為歷練地點（臨海縣城，戰鬥在城北沿海），位置沿用原地標
+      { name: '楓林港', px: 86.7, py: 59.6, stars: 0, locked: true },  // 12-16 jun：楓林港由地標改為歷練地點（錢塘江口漕運港，戰鬥在港區周邊），位置沿用 12-09 碼頭位置
+      { name: '京杭官道', px: 74, py: 52.2, stars: 0, locked: true },  // 12-16 jun：應天府與杭州城之間的官道上新增歷練地點（內容未設計）
+      { name: '太湖南岸', px: 81.7, py: 56.8, stars: 0, locked: true },  // 12-20 jun：原湖中央「太湖」地標與鏡月島重疊、西岸已是京杭官道，改設南岸歷練地點（內容未設計；主線第三章解鎖條件）
+      // 12-20 jun：鄱陽湖三個歷練地點（長江中游篇起點，23～29 級提案中；內容未設計，先上地圖）
+      { name: '湖口', px: 61.9, py: 64.4, stars: 0, locked: true },  // 長江接鄱陽湖北口
+      { name: '鄱陽碼頭', px: 65.5, py: 72.7, stars: 0, locked: true },  // 鄱陽湖東岸，鄱陽船幫總碼頭一帶
+      { name: '昌江瓷路', px: 67.9, py: 65.4, stars: 0, locked: true },  // 鄱陽湖東北，昌江上游景德鎮瓷運路
+      { name: '黑風嶺', px: 42.6, py: 32.5, stars: 0, locked: true },
+      { name: '伏牛山', px: 46.1, py: 40.7, stars: 0, locked: true },
+      { name: '野豬林', px: 64.3, py: 20.6, stars: 0, locked: true },
+      { name: '北邙峯', px: 47.2, py: 28.9, stars: 0, locked: true },
+      { name: '賀蘭山', px: 31, py: 18.5, stars: 0, locked: true },
+      { name: '劍門關', px: 30.1, py: 45.1, stars: 0, locked: true },
+      { name: '懸棺谷', px: 20.8, py: 83.9, stars: 0, locked: true },
     ];
     // 地標（城市／據點）：只顯示名牌，不可點選。type: capital＝京城；far＝極遠據點
     const landmarks = [
-      { name: '應天府', px: 73.6, py: 50.8, type: 'capital' },  // 12-16 jun：南京（京城）改名應天府
-      { name: '蘇州', px: 90.5, py: 52.7 },
-      { name: '杭州', px: 80, py: 64 },  // 12-16 jun：杭州城地標（歷練地點已改名杭州南郊）
-      { name: '洛陽', px: 60.5, py: 37.5 }, { name: '開封', px: 72, py: 36 }, { name: '襄陽', px: 56, py: 53 },
-      { name: '長安（破軍府）', px: 46, py: 39 }, { name: '終南山', px: 45.6, py: 46 }, { name: '成都', px: 30.6, py: 58.6 },
-      { name: '長沙', px: 57.5, py: 74 }, { name: '大理', px: 17, py: 81 }, { name: '昆明', px: 28.5, py: 86 },
-      { name: '平南城', px: 28.5, py: 93 },
+      { name: '應天府', px: 70.7, py: 45.3, type: 'capital' },  // 12-16 jun：南京（京城）改名應天府
+      { name: '蘇州', px: 88.3, py: 53.9 },
+      { name: '杭州', px: 81.6, py: 63.6 },  // 12-16 jun：杭州城地標（歷練地點已改名杭州南郊）
+      { name: '洛陽', px: 48.6, py: 35.6 }, { name: '開封', px: 55, py: 33.8 }, { name: '襄陽', px: 47.1, py: 47.5 },
+      { name: '長安（破軍府）', px: 36.9, py: 35.5 }, { name: '終南山', px: 37.6, py: 40 }, { name: '成都', px: 26.4, py: 58.5 },
+      { name: '長沙', px: 50, py: 76 }, { name: '大理', px: 16.6, py: 86.5 }, { name: '昆明', px: 25, py: 87 },
+      { name: '平南城', px: 25, py: 93.5 },
       // 門派據點（jun 12-06 定：無相寺＝嵩山少林、破軍府在長安城內、藥王居在西湖北面山區、血羅聖教在伏牛山脈以西山區；其餘依 4.0）
-      { name: '無相寺', px: 65, py: 44 }, { name: '藥王居', px: 71, py: 59.5 }, { name: '血羅聖教', px: 50, py: 49.5 },
-      { name: '邙山派', px: 64.5, py: 29 }, { name: '清虛觀', px: 18, py: 51 }, { name: '煌火宮', px: 34, py: 28.3 }, { name: '九黎教', px: 21, py: 75.5 },
-      { name: '雪蒼派', px: 13, py: 76.5 }, { name: '瀧山派', px: 66.5, py: 57.5 },  // 12-20 jun：雪蒼派在蒼山（大理西側雪山）、瀧山派在廬山（大河以南、鄱陽湖以北）
-      { name: '鏡月島', px: 83, py: 52 },  // 12-08 jun：太湖中的島是鏡月島，不是金風細雨樓
-      { name: '崑崙山', px: 5, py: 41, type: 'far' }, { name: '西域', px: 4, py: 19.5, type: 'far' }, { name: '北域', px: 78, py: 5, type: 'far' },
+      { name: '無相寺', px: 51.5, py: 39 }, { name: '藥王居', px: 76.8, py: 59 }, { name: '血羅聖教', px: 41.6, py: 41 },
+      { name: '邙山派', px: 47.2, py: 24.9 }, { name: '清虛觀', px: 23.5, py: 53.5 }, { name: '煌火宮', px: 27.5, py: 26.5 }, { name: '九黎教', px: 19.5, py: 90.6 },
+      { name: '雪蒼派', px: 13, py: 82 }, { name: '瀧山派', px: 57.7, py: 67.5 },  // 12-20 jun：雪蒼派在蒼山（大理西側雪山）、瀧山派在廬山（大河以南、鄱陽湖以北）
+      { name: '鏡月島', px: 81, py: 52.8 },  // 12-08 jun：太湖中的島是鏡月島，不是金風細雨樓
+      { name: '崑崙山', px: 4.1, py: 27.4, type: 'far' }, { name: '西域', px: 2.5, py: 15, type: 'far' }, { name: '北域', px: 68.2, py: 3, type: 'far' },
     ];
     // 本樓（金風細雨樓，12-08 jun 定：太湖東岸、原虎丘位置）：回到本樓鈕的目標，也是開啟時的置中點
-    const tower = { name: '金風細雨樓', px: 88.5, py: 48, type: 'capital' };
+    const tower = { name: '金風細雨樓', px: 84.2, py: 49.3, type: 'capital' };
     landmarks.push(tower);
     for (const p of [...places, ...landmarks]) { p.x = Math.round(p.px / 100 * WORLD.width); p.y = Math.round(p.py / 100 * WORLD.height); }
     let xihuCleared=[];try{xihuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').xihu?.cleared||[];}catch(e){}
