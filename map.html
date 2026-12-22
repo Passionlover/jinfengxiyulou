@@ -390,6 +390,9 @@ body .shell::after{content:none;display:none}
     // 12-20 jun：太湖南岸＝第十個歷練地點（湖岸蘆蕩／南岸漁村／湖匪水寨），京杭官道三段全破即解鎖；也是主線第三章解鎖條件
     let taihuCleared=[];try{taihuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').taihu?.cleared||[];}catch(e){}
     const taihu=places.find(p=>p.name==='太湖南岸');taihu.locked=![1,2,3].every(n=>jinghangCleared.includes(n));taihu.stars=taihuCleared.length;taihu.level='20～22 級';taihu.traits=['湖匪嘍囉','蘆蕩水鬼','水寨篙手'];taihu.rewards=[0,0,0];taihu.stage='taihu';
+    // 12-21 jun：湖口＝第十一個歷練地點（湖口渡頭／石鐘山下／江灘漁村），太湖南岸三段全破即解鎖
+    let hukouCleared=[];try{hukouCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').hukou?.cleared||[];}catch(e){}
+    const hukou=places.find(p=>p.name==='湖口');hukou.locked=![1,2,3].every(n=>taihuCleared.includes(n));hukou.stars=hukouCleared.length;hukou.level='23～25 級';hukou.traits=['船幫腳夫','跑船水手','湖口漁霸'];hukou.rewards=[0,0,0];hukou.stage='hukou';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -461,8 +464,8 @@ body .shell::after{content:none;display:none}
       if (width === view.width && height === view.height) return;
       stopCamera();
       // 12-09 jun：從歷練點離開回到地圖時，鏡頭停在該歷練點（網址 ?at=xihu）；其餘照舊以本樓置中
-      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道', taihu: '太湖南岸' })[new URLSearchParams(location.search).get('at')];
-      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道', '太湖南岸']; // 歷練地點開放順序（與 places 陣列順序不同）
+      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道', taihu: '太湖南岸', hukou: '湖口' })[new URLSearchParams(location.search).get('at')];
+      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道', '太湖南岸', '湖口']; // 歷練地點開放順序（與 places 陣列順序不同）
       const latest = UNLOCK_ORDER.map(n => places.find(p => p.name === n)).reverse().find(p => p && !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
       const start = (focus && [...places, ...landmarks].find(p => p.name === focus)) || latest || tower;
       const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - start.x;
