@@ -179,6 +179,7 @@
     .detail-row, .reward { display: flex; align-items: center; gap: 5px; font-size: 12px; }
     .detail-row { flex-wrap: wrap; }
     .row-label { color: var(--muted); }
+    .drops { flex: 1; min-width: 0; line-height: 1.45; }
     .reward svg { width: 15px; height: 15px; flex: 0 0 15px; color: var(--gold-hi); }
     .reward { gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .depart { width: clamp(64px, 22vw, 86px); }
@@ -248,10 +249,7 @@ body .shell::after{content:none;display:none}
           <div class="detail-row"><span class="row-label">敵人屬性</span><span class="trait"></span><span class="trait"></span><span class="trait"></span></div>
           <div class="detail-row"><span class="row-label">推薦</span><span class="reward"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="recommendation"></span></span></div>
           <div class="detail-row">
-            <span class="row-label">獎勵</span>
-            <span class="reward" role="img" title="銀兩"><svg aria-hidden="true"><use href="#i-coin"/></svg><span data-reward="銀兩"></span></span>
-            <span class="reward" role="img" title="威望"><svg aria-hidden="true"><use href="#i-star"/></svg><span data-reward="威望"></span></span>
-            <span class="reward" role="img" title="素材"><svg aria-hidden="true"><use href="#i-chest"/></svg><span data-reward="素材"></span></span>
+            <span class="row-label">掉落</span><span class="drops"></span>
           </div>
         </div>
         <button type="button" class="continue depart" data-toast="樣品：此處將進入出發編隊">出發</button>
@@ -297,11 +295,12 @@ body .shell::after{content:none;display:none}
     </symbol>
   </defs></svg>
   <script src="assets/guide.js?v=20261223wp"></script>
-  <script src="assets/items.js?v=20261223wp"></script>
-  <script src="assets/mob_data.js?v=20261223cj"></script>
+  <script src="assets/items.js?v=20261224lt"></script>
+  <script src="assets/mob_data.js?v=20261224lt"></script>
   <script src="assets/progress.js?v=20261219sw"></script>
   <script src="assets/wallet.js?v=20261209z"></script>
-  <script src="assets/inventory.js?v=20261209z"></script>
+  <script src="assets/inventory.js?v=20261224lt"></script>
+  <script src="assets/loot.js?v=20261224lt2"></script>
   <script src="assets/dispatch.js?v=20261223wp"></script>
   <script>
     (() => {
@@ -362,43 +361,43 @@ body .shell::after{content:none;display:none}
     landmarks.push(tower);
     for (const p of [...places, ...landmarks]) { p.x = Math.round(p.px / 100 * WORLD.width); p.y = Math.round(p.py / 100 * WORLD.height); }
     let xihuCleared=[];try{xihuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').xihu?.cleared||[];}catch(e){}
-    const xihu=places.find(p=>p.name==='西湖');xihu.stars=xihuCleared.length;xihu.level='1～2 級';xihu.traits=['水獺','白鷺','老獺'];xihu.rewards=[0,0,0];xihu.stage='xihu';
+    const xihu=places.find(p=>p.name==='西湖');xihu.stars=xihuCleared.length;xihu.level='1～2 級';xihu.traits=['水獺','白鷺','老獺'];xihu.stage='xihu';
     // 12-09 jun：虎丘＝第二個歷練地點，西湖三段全破即解鎖；練到 Lv5
     let huqiuCleared=[];try{huqiuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').huqiu?.cleared||[];}catch(e){}
-    const huqiu=places.find(p=>p.name==='虎丘');huqiu.locked=![1,2,3].every(n=>xihuCleared.includes(n));huqiu.stars=huqiuCleared.length;huqiu.level='3～5 級';huqiu.traits=['野兔','山羊','野狐'];huqiu.rewards=[0,0,0];huqiu.stage='huqiu';
+    const huqiu=places.find(p=>p.name==='虎丘');huqiu.locked=![1,2,3].every(n=>xihuCleared.includes(n));huqiu.stars=huqiuCleared.length;huqiu.level='3～5 級';huqiu.traits=['野兔','山羊','野狐'];huqiu.stage='huqiu';
     // 12-09 jun：梅林＝第三個歷練地點，虎丘三段全破即解鎖；練到 Lv7
     let meilinCleared=[];try{meilinCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').meilin?.cleared||[];}catch(e){}
-    const meilin=places.find(p=>p.name==='梅林');meilin.locked=![1,2,3].every(n=>huqiuCleared.includes(n));meilin.stars=meilinCleared.length;meilin.level='5～7 級';meilin.traits=['野狐','青竹絲','石猴'];meilin.rewards=[0,0,0];meilin.stage='meilin';
+    const meilin=places.find(p=>p.name==='梅林');meilin.locked=![1,2,3].every(n=>huqiuCleared.includes(n));meilin.stars=meilinCleared.length;meilin.level='5～7 級';meilin.traits=['野狐','青竹絲','石猴'];meilin.stage='meilin';
     // 12-16 jun：泉州＝第四個歷練地點（第一個城市、人形敵人），梅林三段全破即解鎖；練到 Lv8
     let quanzhouCleared=[];try{quanzhouCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').quanzhou?.cleared||[];}catch(e){}
-    const quanzhou=places.find(p=>p.name==='泉州');quanzhou.locked=![1,2,3].every(n=>meilinCleared.includes(n));quanzhou.stars=quanzhouCleared.length;quanzhou.level='6～8 級';quanzhou.traits=['惡童','地痞小弟','野貓'];quanzhou.rewards=[0,0,0];quanzhou.stage='quanzhou';
+    const quanzhou=places.find(p=>p.name==='泉州');quanzhou.locked=![1,2,3].every(n=>meilinCleared.includes(n));quanzhou.stars=quanzhouCleared.length;quanzhou.level='6～8 級';quanzhou.traits=['惡童','地痞小弟','野貓'];quanzhou.stage='quanzhou';
     // 12-16 jun：蘭亭＝第五個歷練地點（山林，鹿與狼），泉州三段全破即解鎖；練到 Lv9
     let lantingCleared=[];try{lantingCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').lanting?.cleared||[];}catch(e){}
-    const lanting=places.find(p=>p.name==='蘭亭');lanting.locked=![1,2,3].every(n=>quanzhouCleared.includes(n));lanting.stars=lantingCleared.length;lanting.level='8～10 級';lanting.traits=['野貓','角鹿','幼狼'];lanting.rewards=[0,0,0];lanting.stage='lanting';
+    const lanting=places.find(p=>p.name==='蘭亭');lanting.locked=![1,2,3].every(n=>quanzhouCleared.includes(n));lanting.stars=lantingCleared.length;lanting.level='8～10 級';lanting.traits=['野貓','角鹿','幼狼'];lanting.stage='lanting';
     // 12-16 jun：杭州＝第六個歷練地點（戰鬥在杭州南郊：萬松嶺／鳳凰山茶園／南郊荒村），蘭亭三段全破即解鎖；練到 Lv10
     let hangzhouCleared=[];try{hangzhouCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').hangzhou?.cleared||[];}catch(e){}
-    const hangzhou=places.find(p=>p.name==='杭州南郊');hangzhou.locked=![1,2,3].every(n=>lantingCleared.includes(n));hangzhou.stars=hangzhouCleared.length;hangzhou.level='10～12 級';hangzhou.traits=['小混混','野狗','毛賊'];hangzhou.rewards=[0,0,0];hangzhou.stage='hangzhou';
+    const hangzhou=places.find(p=>p.name==='杭州南郊');hangzhou.locked=![1,2,3].every(n=>lantingCleared.includes(n));hangzhou.stars=hangzhouCleared.length;hangzhou.level='10～12 級';hangzhou.traits=['小混混','野狗','毛賊'];hangzhou.stage='hangzhou';
     // 12-16 jun：明州＝第七個歷練地點（城北海堤／鹽田／漁村灘頭），杭州三段全破即解鎖
     let mingzhouCleared=[];try{mingzhouCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').mingzhou?.cleared||[];}catch(e){}
-    const mingzhou=places.find(p=>p.name==='明州');mingzhou.locked=![1,2,3].every(n=>hangzhouCleared.includes(n));mingzhou.stars=mingzhouCleared.length;mingzhou.level='12～14 級';mingzhou.traits=['灘塗巨蟹','私鹽販','海寇嘍囉'];mingzhou.rewards=[0,0,0];mingzhou.stage='mingzhou';
+    const mingzhou=places.find(p=>p.name==='明州');mingzhou.locked=![1,2,3].every(n=>hangzhouCleared.includes(n));mingzhou.stars=mingzhouCleared.length;mingzhou.level='12～14 級';mingzhou.traits=['灘塗巨蟹','私鹽販','海寇嘍囉'];mingzhou.stage='mingzhou';
     // 12-16 jun：楓林港＝第八個歷練地點（江口長堤／商行街／碼頭區），與明州同時在杭州三段全破後解鎖
     let fenglinCleared=[];try{fenglinCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').fenglin?.cleared||[];}catch(e){}
-    const fenglin=places.find(p=>p.name==='楓林港');fenglin.locked=mingzhou.locked;fenglin.stars=fenglinCleared.length;fenglin.level='15～17 級';fenglin.traits=['碼頭打手','漕幫水手','江匪'];fenglin.rewards=[0,0,0];fenglin.stage='fenglin';
+    const fenglin=places.find(p=>p.name==='楓林港');fenglin.locked=mingzhou.locked;fenglin.stars=fenglinCleared.length;fenglin.level='15～17 級';fenglin.traits=['碼頭打手','漕幫水手','江匪'];fenglin.stage='fenglin';
     // 12-16 jun：京杭官道＝第九個歷練地點（城南官道／官道茶棚／林間夾道），楓林港三段全破即解鎖
     let jinghangCleared=[];try{jinghangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').jinghang?.cleared||[];}catch(e){}
-    const jinghang=places.find(p=>p.name==='京杭官道');jinghang.locked=![1,2,3].every(n=>fenglinCleared.includes(n));jinghang.stars=jinghangCleared.length;jinghang.level='17～19 級';jinghang.traits=['剪徑賊','攔路賊','響馬'];jinghang.rewards=[0,0,0];jinghang.stage='jinghang';
+    const jinghang=places.find(p=>p.name==='京杭官道');jinghang.locked=![1,2,3].every(n=>fenglinCleared.includes(n));jinghang.stars=jinghangCleared.length;jinghang.level='17～19 級';jinghang.traits=['剪徑賊','攔路賊','響馬'];jinghang.stage='jinghang';
     // 12-20 jun：太湖南岸＝第十個歷練地點（湖岸蘆蕩／南岸漁村／湖匪水寨），京杭官道三段全破即解鎖；也是主線第三章解鎖條件
     let taihuCleared=[];try{taihuCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').taihu?.cleared||[];}catch(e){}
-    const taihu=places.find(p=>p.name==='太湖南岸');taihu.locked=![1,2,3].every(n=>jinghangCleared.includes(n));taihu.stars=taihuCleared.length;taihu.level='20～22 級';taihu.traits=['湖匪嘍囉','蘆蕩水鬼','水寨篙手'];taihu.rewards=[0,0,0];taihu.stage='taihu';
+    const taihu=places.find(p=>p.name==='太湖南岸');taihu.locked=![1,2,3].every(n=>jinghangCleared.includes(n));taihu.stars=taihuCleared.length;taihu.level='20～22 級';taihu.traits=['湖匪嘍囉','蘆蕩水鬼','水寨篙手'];taihu.stage='taihu';
     // 12-21 jun：湖口＝第十一個歷練地點（湖口渡頭／石鐘山下／江灘漁村），太湖南岸三段全破即解鎖
     let hukouCleared=[];try{hukouCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').hukou?.cleared||[];}catch(e){}
-    const hukou=places.find(p=>p.name==='湖口');hukou.locked=![1,2,3].every(n=>taihuCleared.includes(n));hukou.stars=hukouCleared.length;hukou.level='23～25 級';hukou.traits=['船幫腳夫','跑船水手','湖口漁霸'];hukou.rewards=[0,0,0];hukou.stage='hukou';
+    const hukou=places.find(p=>p.name==='湖口');hukou.locked=![1,2,3].every(n=>taihuCleared.includes(n));hukou.stars=hukouCleared.length;hukou.level='23～25 級';hukou.traits=['船幫腳夫','跑船水手','湖口漁霸'];hukou.stage='hukou';
     // 12-23 jun：鄱陽碼頭＝第十二個歷練地點（米市街／米倉巷／船幫總碼頭），湖口三段全破即解鎖
     let poyangCleared=[];try{poyangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').poyang?.cleared||[];}catch(e){}
-    const poyang=places.find(p=>p.name==='鄱陽碼頭');poyang.locked=![1,2,3].every(n=>hukouCleared.includes(n));poyang.stars=poyangCleared.length;poyang.level='25～27 級';poyang.traits=['押米船手','米行打手','護船手'];poyang.rewards=[0,0,0];poyang.stage='poyang';
+    const poyang=places.find(p=>p.name==='鄱陽碼頭');poyang.locked=![1,2,3].every(n=>hukouCleared.includes(n));poyang.stars=poyangCleared.length;poyang.level='25～27 級';poyang.traits=['押米船手','米行打手','護船手'];poyang.stage='poyang';
     // 12-23 jun：昌江瓷路＝第十三個歷練地點（昌江石堤／浮梁茶山／險灘縴道），鄱陽碼頭三段全破即解鎖
     let changjiangCleared=[];try{changjiangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').changjiang?.cleared||[];}catch(e){}
-    const changjiang=places.find(p=>p.name==='昌江瓷路');changjiang.locked=![1,2,3].every(n=>poyangCleared.includes(n));changjiang.stars=changjiangCleared.length;changjiang.level='27～29 級';changjiang.traits=['護船手','縴夫','縴頭'];changjiang.rewards=[0,0,0];changjiang.stage='changjiang';
+    const changjiang=places.find(p=>p.name==='昌江瓷路');changjiang.locked=![1,2,3].every(n=>poyangCleared.includes(n));changjiang.stars=changjiangCleared.length;changjiang.level='27～29 級';changjiang.traits=['護船手','縴夫','縴頭'];changjiang.stage='changjiang';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -408,7 +407,7 @@ body .shell::after{content:none;display:none}
     const difficulty = panel.querySelector('.difficulty');
     const traits = panel.querySelectorAll('.trait');
     const recommendation = panel.querySelector('.recommendation');
-    const rewards = panel.querySelectorAll('[data-reward]');
+    const drops = panel.querySelector('.drops');
     const toast = document.querySelector('.toast');
     const template = document.querySelector('#location-template');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -521,10 +520,12 @@ body .shell::after{content:none;display:none}
       difficulty.classList.toggle('hard', place.difficulty === '困難');
       traits.forEach((trait, index) => { trait.textContent = place.traits[index]; });
       recommendation.textContent = place.stage ? place.level : `角色 Lv. ${place.level}`;
-      rewards.forEach((reward, index) => {
-        reward.textContent = place.rewards[index].toLocaleString('zh-TW');
-        reward.parentElement.setAttribute('aria-label', `${reward.dataset.reward} ${reward.textContent}`);
-      });
+      // 12-24 jun：掉落依該地敵人的掉落表（loot.js）
+      const got = TrialLoot.preview(place.traits), parts = [];
+      if (got.silver) parts.push('碎銀');
+      const t = got.tiers, run = t.length > 1 && t[t.length - 1] - t[0] === t.length - 1;
+      if (t.length) parts.push('第 ' + (run ? t[0] + '～' + t[t.length - 1] : t.join('、')) + ' 階裝備');
+      drops.textContent = parts.concat(got.mats).join('、') || '—';
       centerPlace(place, true);
     }
 

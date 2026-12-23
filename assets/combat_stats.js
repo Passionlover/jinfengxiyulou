@@ -16,8 +16,8 @@ const EQ_KEY='jfxyl6_equip_v2',SLOTS=['頭','手','身體','足','飾品'];
 // 12-09 jun：新角色沒有任何裝備，只有兵器欄拿該兵器類型的新手兵器（攻擊 1）；兵器欄卸下後回到新手兵器
 function equipBase(weapon){return {'頭':'','手':Items.noviceFor(weapon),'身體':'','足':'','飾品':''}}
 function equipLabels(id,weapon){let all={};try{all=JSON.parse(localStorage.getItem(EQ_KEY)||'{}')||{}}catch(e){}const base=equipBase(weapon||WEAPON[id]),own=all[id]||{},out={};SLOTS.forEach(s=>{out[s]=own[s]?own[s].label:(s==='手'||!(s in own)?base[s]:'')});return out}
-// 4.0：兵器攻擊＝階×10；頭／足防禦＝階×2；身體防禦＝階×6
-function equipNumbers(id,weapon){const lab=equipLabels(id,weapon);let atk=0,def=0;SLOTS.forEach(s=>{const name=(lab[s]||'').split('（')[0],it=Items.INDEX[name];if(!it)return;if(s==='手')atk+=it.novice?Items.NOVICE_ATK:it.tier*10;else if(s==='身體')def+=it.tier*6;else if(s==='頭'||s==='足')def+=it.tier*2});return {atk,def}}
+// 4.0：兵器攻擊＝階×10；頭／足防禦＝階×2；身體防禦＝階×6；再乘稀有度倍率（Items.power）
+function equipNumbers(id,weapon){const lab=equipLabels(id,weapon);let atk=0,def=0;SLOTS.forEach(s=>{const name=(lab[s]||'').split('（')[0],it=Items.INDEX[name];if(!it)return;if(s==='手')atk+=Items.power(name);else def+=Items.power(name)});return {atk,def}}
 // 武學氣血加成（與戰鬥頁一致）：12-13 v4 聶寒、楚流雲的氣血加成拿掉；無心、無念 武學（心）30 級起 10%；火尋烈、穆煊 踏火步（武學（輔）Lv1）15%；隨該欄武學等級微增（傳入的等級：無心／無念＝心、火尋烈／穆煊＝輔）
 function hpBonus(id,martialLv){const lv=martialLv||1;if((id==='wu'||id==='wunian'||id==='mengjin'||id==='lifei')&&lv>=30)return .1*(1+lv/200);if(id==='huoxunlie'||id==='muxuan')return .15*(1+lv/200);return 0}
 function maxHp(id,level,stats,martialLv){return Math.round((60+stats.con*6+level*8)*(1+hpBonus(id,martialLv)))}
