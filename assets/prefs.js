@@ -1,11 +1,12 @@
 /* 12-09 jun：設置頁的開關要真的有效果。所有偏好存在 localStorage 'jfxyl6_prefs'，各頁在 <head> 最先載入本檔。
    speed：戰鬥預設倍速（1/2）；auto：戰鬥預設 AUTO；skipCutin：略過絕學 Cut-in；
    font：閱讀字體 small/medium/large（主線閱讀＋戰場對話）；spacing：行距 tight/normal/wide；
+   keepRarity：商店全賣時不賣的稀有度（12-24 jun；在商店「出售」頁設定）；
    reduceMotion：減少動態效果（等同系統「減少動態效果」，各頁原本的 prefers-reduced-motion 處理一併生效） */
 (function () {
   'use strict';
   var KEY = 'jfxyl6_prefs';
-  var DEFAULTS = { speed: 1, auto: false, skipCutin: false, font: 'medium', spacing: 'normal', reduceMotion: false };
+  var DEFAULTS = { speed: 1, auto: false, skipCutin: false, font: 'medium', spacing: 'normal', reduceMotion: false, keepRarity: ['良品', '上品', '極品', '傳說'] };
   function read() {
     var p = {};
     try { p = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { p = {}; }
