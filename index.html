@@ -21,13 +21,43 @@
 .logo-text{display:grid;gap:2px;white-space:nowrap}
 .logo-text b{font:700 24px/1 var(--serif);letter-spacing:.14em;color:#efe3c6;text-shadow:0 1px 0 #000,0 0 6px #000a}
 .logo-text small{font-size:9px;letter-spacing:.3em;color:#b9ad92}@media (max-width:400px){.logo-text b{font-size:21px;letter-spacing:.06em}.logo-text small{letter-spacing:.12em}.currency{padding:5px 6px}}
+/* 12-23 遊戲封面：雨夜太湖底圖＋行書書名＋按鈕＋版本號（右下角版本號由 tools/build_share.py 打包時更新） */
+body>.shell,.cover{grid-area:1/1}
+.cover{display:none;position:relative;isolation:isolate;z-index:30;width:min(390px,100vw);height:100dvh;max-height:844px;overflow:hidden;box-shadow:0 0 0 1px var(--gold);background:linear-gradient(180deg,#0a121a66 0,#0a121a00 24%,#0a121a00 70%,#0a121a80 100%),#14212b url("assets/cover_rain_night.webp") center top/cover;transition:opacity .45s ease}
+html.cover-on .cover{display:block}html.cover-out .cover{opacity:0;pointer-events:none}
+.cover-title{position:absolute;top:max(6.6%,calc(env(safe-area-inset-top,0px) + 10px));left:50%;width:min(88%,344px);margin:0;transform:translateX(-50%)}
+.cover-title img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #060b10) drop-shadow(0 3px 9px #060b10d9)}
+.cover-seal{position:absolute;right:4px;top:calc(100% + 7px);width:30px;height:30px;background:url("assets/ink/seal_jfxyl_s.png") center/contain no-repeat,linear-gradient(#e9dcc0,#e9dcc0) center/calc(100% - 2px) calc(100% - 2px) no-repeat;transform:rotate(-2deg);filter:drop-shadow(0 1px 3px #000a)}
+.cover-go{position:absolute;top:73%;left:50%;width:196px;min-height:54px;padding:0 0 1px .22em;transform:translateX(-50%);border:1px solid #6f5a38;border-bottom:3px solid #4d3b22;border-radius:3px;background:linear-gradient(180deg,#f6ecd2b3,#eadcb880 55%,#cdb98a73),url("assets/ink/paper_s.jpg") center/cover,#d8c9a4;box-shadow:inset 0 0 12px #3a241055,0 5px 14px #04080cb3;color:#20160d;font:700 21px/1 var(--serif);letter-spacing:.22em;text-shadow:0 1px #f3e6c466}
+.cover-go::before{content:"";position:absolute;inset:4px;border:1px solid #7a613a99;border-radius:1px;pointer-events:none}
+.cover-go::after{content:"";position:absolute;inset:7px;pointer-events:none;--c:#7a613acc;background:linear-gradient(var(--c),var(--c)) left top/11px 1px,linear-gradient(var(--c),var(--c)) left top/1px 11px,linear-gradient(var(--c),var(--c)) right top/11px 1px,linear-gradient(var(--c),var(--c)) right top/1px 11px,linear-gradient(var(--c),var(--c)) left bottom/11px 1px,linear-gradient(var(--c),var(--c)) left bottom/1px 11px,linear-gradient(var(--c),var(--c)) right bottom/11px 1px,linear-gradient(var(--c),var(--c)) right bottom/1px 11px;background-repeat:no-repeat}
+.cover-go:active{transform:translate(-50%,1px);border-bottom-width:2px}
+.cover-ver{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 4px));color:#c3b79c;font:400 11px/1 var(--serif);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
+@media(prefers-reduced-motion:no-preference){html.cover-on .cover-title{animation:cover-in .9s ease-out both}html.cover-on .cover-go{animation:cover-in .6s .35s ease-out both}@keyframes cover-in{from{opacity:0}to{opacity:1}}}
 .plaque.story{top:4%!important}
 .plaque.battle{top:79%!important;left:37%!important}
 @media(max-height:760px){.plaque.story{top:3%!important}.plaque.battle{top:77%!important}}
 </style>
 <script src="assets/guide.js?v=20261223wp"></script>
 <script src="assets/wallet.js?v=20261209z"></script>
-<script>/* 12-17 jun：主頁上方銀兩原本寫死「0 銅」沒接錢包，改讀錢包實際金額 */document.addEventListener('DOMContentLoaded',()=>{Wallet.refresh();const m=document.getElementById('topbar-money');if(m)m.setAttribute('aria-label','銀兩 '+Wallet.fmt(Wallet.get()));});</script><script>/* 12-09 新手流程中：導到目前步驟的頁面 */if(Guide.active())location.replace(Guide.pageFor());</script>
+<script>/* 12-17 jun：主頁上方銀兩原本寫死「0 銅」沒接錢包，改讀錢包實際金額 */document.addEventListener('DOMContentLoaded',()=>{Wallet.refresh();const m=document.getElementById('topbar-money');if(m)m.setAttribute('aria-label','銀兩 '+Wallet.fmt(Wallet.get()));});</script><script>
+/* 12-23 jun：開啟遊戲先看封面，按了按鈕才接回原流程（新手導到目前步驟的頁面，走完的進主頁）。
+   一次開啟只出現一次，記在 sessionStorage「jfxyl6_opened」：1＝這次開啟已看過；0＝要再看一次（設置頁刪除存檔、匯入備份後設的）。
+   從遊戲其他頁按「主頁」回來不出現封面。 */
+const Cover = (() => {
+  const KEY = 'jfxyl6_opened', START = 'jfxyl6_started';
+  const get = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return '1'; } };
+  const seen = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
+  const fromGame = document.referrer.startsWith(location.origin + location.pathname.replace(/[^/]*$/, ''));
+  const on = get() === '0' || (get() !== '1' && !fromGame);
+  // 還沒按過「開始遊戲」、也還停在序章，才算第一次玩
+  const fresh = () => Guide.step() === 'prologue' && !localStorage.getItem(START);
+  const enter = () => { seen(); try { localStorage.setItem(START, '1'); } catch (e) {} };
+  return { on, fresh, enter, seen };
+})();
+if (Cover.on) document.documentElement.classList.add('cover-on');
+else { Cover.seen(); if (Guide.active()) location.replace(Guide.pageFor()); /* 12-09 新手流程中：導到目前步驟的頁面 */ }
+</script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -56,6 +86,26 @@
 <nav class="bottom-bar" aria-label="主要分頁"><a class="nav-btn active" aria-current="page" href="index.html"><svg aria-hidden="true"><use href="#i-home"/></svg><span>主頁</span></a><a class="nav-btn" href="roster.html"><svg aria-hidden="true"><use href="#i-people"/></svg><span>角色</span></a><a class="nav-btn" href="tavern.html"><svg aria-hidden="true"><use href="#i-wine"/></svg><span>酒樓</span></a><a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a><a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </main>
+<section class="cover" id="cover" aria-label="遊戲封面">
+<h1 class="cover-title"><img src="assets/ink/title_jfxyl_s.png" width="1100" height="223" alt="金風細雨樓"><span class="cover-seal" aria-hidden="true"></span></h1>
+<button class="cover-go" id="cover-go" type="button">繼續遊戲</button>
+<span class="cover-ver" id="game-version">v6.0.261223</span>
+</section>
+<script>
+(() => {
+  const root = document.documentElement, home = document.querySelector('main.shell'), go = document.getElementById('cover-go');
+  if (!Cover.on) { document.getElementById('cover').remove(); return; }
+  home.inert = true;
+  if (Cover.fresh()) go.textContent = '開始遊戲';
+  go.addEventListener('click', () => {
+    if (root.classList.contains('cover-out')) return;
+    Cover.enter();
+    if (Guide.active()) { location.replace(Guide.pageFor()); return; }
+    root.classList.add('cover-out'); home.inert = false;
+    setTimeout(() => { root.classList.remove('cover-on', 'cover-out'); document.getElementById('cover').remove(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 460);
+  });
+})();
+</script>
 <script>const toast=document.getElementById('toast');let toastTimer;document.querySelectorAll('[data-message]').forEach(button=>button.addEventListener('click',()=>{toast.textContent=button.dataset.message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,1800)}));</script>
 </body>
 </html>
