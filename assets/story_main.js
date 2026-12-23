@@ -4096,5 +4096,3916 @@ window.StoryMain=[
    "read": "ch03",
    "label": "讀完「第三章・紅衣」後開啟"
   }
+ },
+ {
+  "id": "ch05",
+  "name": "第五章・白紗",
+  "end": "第五章完",
+  "sections": [
+   {
+    "title": "仙子下凡",
+    "blocks": [
+     {
+      "text": "從杭州回來的第三天，前廳的屋樑上垂下了兩條白綢。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "看好了！",
+      "right": false
+     },
+     {
+      "text": "林靜詩站在桌子上，兩隻長袖拖到地上，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "仙子，下凡！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "她抓緊白綢，往下一跳。小嵐也從另一張桌子上跟著跳。楚流雲蹲在牆邊，抱著木盆當鼓敲，越敲越快。"
+     },
+     {
+      "text": "兩個人轉得越快，白綢纏得越緊。等楚流雲發現不對，廳裡只剩下一顆白色的大粽子，底下露出四隻腳。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "流雲！別敲了！快來解開！",
+      "right": false
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "姐姐，妳的手打到我的鼻子了！",
+      "right": false
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "那是我的腳！",
+      "right": false
+     },
+     {
+      "text": "楚流雲繞著粽子走了兩圈，找不到從哪裡解起："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你走過去，找到白綢的一頭，用力一抽。兩個人骨碌碌地滾了出來，頭髮亂得像兩個鳥窩。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "大哥！",
+      "right": false
+     },
+     {
+      "text": "小嵐笑得臉都紅了，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我們像不像鏡月島的仙子？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "跟醉星樓那兩位一樣像。",
+      "right": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "真的？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她們也不是鏡月島的人。",
+      "right": true
+     },
+     {
+      "text": "三個人全愣住了。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "整個杭州都說她們是！",
+      "right": false
+     },
+     {
+      "text": "林靜詩一骨碌爬了起來。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "鏡月島不跟外人往來，更不會有人上酒樓跳舞給客人看。",
+      "right": true
+     },
+     {
+      "text": "你把白綢一圈一圈捲起來，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "誰都沒見過真的，她們說是，大家就信了。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "那你在醉星樓怎麼不早說？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "那天，她們只是跳舞。",
+      "right": true
+     },
+     {
+      "text": "楚流雲抱著木盆，想了半天："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，她們跳得那麼好，為什麼要說自己是別人？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "借了別人的名字，不會只拿來跳舞。",
+      "right": true
+     },
+     {
+      "text": "話才說完，護衛快步跑了進來，遞上一封信。林靜詩搶先拆開，大聲念了出來："
+     },
+     {
+      "text": "蘇州城外，三天傷了五個人。五個人都說，動手的是鏡月島的仙子。",
+      "notice": true
+     },
+     {
+      "text": "念到最後兩個字，她的聲音都變了。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "她們……打人？",
+      "right": false
+     },
+     {
+      "text": "小嵐臉上的笑不見了。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "備車，去蘇州。",
+      "right": true
+     },
+     {
+      "text": "小嵐跟著跑了兩步，又停住了。"
+     },
+     {
+      "text": "你拿起她的帽子，遞到她面前："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "蘇州還有官差在找妳。這次，我先告訴妳。去不去，妳自己決定。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐看看帽子，又看看你，一把搶過去，扣在頭上。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "帽子戴好，跟緊大哥！",
+      "right": false
+     },
+     {
+      "text": "馬車出了大門，林靜詩還抓著那封信："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，她們到底想做什麼？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "借來的名字，",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她們開始用了。",
+      "right": true,
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "兩個大消息",
+    "blocks": [
+     {
+      "text": "還是那間茶樓，還是那個店小二。"
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "客官，您又來啦！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "他笑得見牙不見眼，把一盤熱包子端到小嵐面前，",
+      "cont": true
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "這位小少爺生得真俊，多吃點！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐把帽沿拉得低低的，抓起一個包子就往嘴裡塞，不敢出聲。"
+     },
+     {
+      "text": "隔壁桌一胖一瘦兩個茶客，正搶著說話。"
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "我這個才是大消息！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "胖的一拍桌子，",
+      "cont": true
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "鏡月島的仙子到處打人！昨天夜裡，又倒了兩個！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "看見臉了嗎？",
+      "right": false
+     },
+     {
+      "text": "林靜詩馬上湊了過去。",
+      "cont": true
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "蒙著白紗呢！可是那身功夫，不是鏡月島，還能是誰？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "你見過鏡月島的功夫？",
+      "right": true
+     },
+     {
+      "text": "你問。",
+      "cont": true
+     },
+     {
+      "text": "胖的張著嘴，愣了好一會兒："
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "……沒見過。可是大家都這麼說！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "你那個不算什麼！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "瘦的把他擠到一邊，",
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "我表哥的船剛從京城下來，我這個，叫大大消息！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "他等滿堂的人都看了過來，才開口："
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "京城裡，丟了一位公主！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐咬著包子，不動了。"
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "公主又不是荷包，怎麼會丟？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "胖的不信。",
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "自己跑的！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "公主漂不漂亮？",
+      "right": false
+     },
+     {
+      "text": "林靜詩拍了拍小嵐的帽子，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "有我們家這個俊嗎？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "滿堂哄笑。胖的笑得肚子直抖："
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "放著好日子不過，跑出來喝西北風！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "她倒是跑得痛快。",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "瘦的搖了搖頭，",
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "伺候她的宮女，二十幾個，全下了大牢。",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "包子從小嵐手裡掉了下來，滾到了地上。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "為什麼……",
+      "right": false
+     },
+     {
+      "text": "她的聲音抖得厲害，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "跑的又不是她們……",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "人是她們看丟的，不抓她們抓誰？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "瘦的抬起手，往脖子上一抹，",
+      "cont": true
+     },
+     {
+      "person": "thin",
+      "name": "瘦茶客",
+      "text": "再找不到人，一個都活不成！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你胡說！",
+      "right": false
+     },
+     {
+      "text": "小嵐整個人跳了起來，撞翻了一桌的茶碗。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "她們什麼都不知道！",
+      "right": false
+     },
+     {
+      "text": "滿堂的人全轉過頭來，看著她。"
+     },
+     {
+      "text": "你按住她的肩膀，對兩個茶客笑了笑："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我弟弟膽子小，聽不得砍頭的事。打壞的碗，算我的。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "客人們又笑了起來。小嵐抬頭看著你，眼淚一顆一顆往下掉。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "大哥，對不起。",
+      "right": false
+     },
+     {
+      "text": "她掙開你的手，衝出了大門。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "等等！",
+      "right": false
+     },
+     {
+      "text": "楚流雲追到門口，臉色都變了，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "別過去！那邊有官差！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "街口，那隊官差正拿著畫像，一家一家地問。"
+     },
+     {
+      "text": "小嵐一把扯下帽子，朝著他們直直跑了過去。"
+     }
+    ]
+   },
+   {
+    "title": "我就是公主",
+    "blocks": [
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "官爺！我就是你們要找的——",
+      "right": false
+     },
+     {
+      "text": "楚流雲從後面撲了上來，一手捂住小嵐的嘴，一手把她扛上了肩。"
+     },
+     {
+      "text": "帶頭的官差一頭霧水："
+     },
+     {
+      "person": "officer",
+      "name": "官差",
+      "text": "他說他是什麼？",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "玉皇大帝！",
+      "right": false
+     },
+     {
+      "text": "林靜詩氣喘吁吁地趕到，指了指自己的腦袋，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我弟弟這裡有毛病！昨天還說自己是如來佛呢！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "officer",
+      "name": "官差",
+      "text": "去去去！別擋著辦差！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "客棧的房門才關上，小嵐就掙了下來，又要往外衝。你站在門前，沒有讓開。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "讓我走！我要回京城！",
+      "right": false
+     },
+     {
+      "text": "她一拳一拳捶在你身上，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "幫我梳頭的那個，才十三歲！她會死的！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "妳回去有什麼用？",
+      "right": false
+     },
+     {
+      "text": "林靜詩拉住她，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "他們抓的是公主的宮女，跟妳有什麼——",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我就是那個公主！",
+      "right": false
+     },
+     {
+      "text": "房裡一點聲音都沒有了。"
+     },
+     {
+      "text": "「撲通」一聲，楚流雲跪了下去，額頭貼到了地上："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "公、公主殿下！我剛才……我還把妳扛在肩上！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你不許跪！",
+      "right": false
+     },
+     {
+      "text": "小嵐撲過去拉他，拉不動，自己也跌坐在地上，放聲大哭，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "宮裡每個人都跪著！一百道菜擺滿一桌，只有我一個人坐著吃！我叫她們坐下來，她們就拚命磕頭！從來沒有一個人，敢坐下來陪我吃飯！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "楚流雲抬起頭，眼眶也紅了。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你說過，你的飯要分我一半的……",
+      "right": false
+     },
+     {
+      "text": "楚流雲用力抹了一把臉，一屁股坐到小嵐旁邊："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "我不跪了。以後每一頓，我都坐著陪妳吃。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "還有我！",
+      "right": false
+     },
+     {
+      "text": "林靜詩吸了吸鼻子，也跟著坐到了地上。",
+      "cont": true
+     },
+     {
+      "text": "小嵐哭得更大聲了。哭夠了，她才抬起頭來看你："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "大哥，你是不是早就知道了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我說過，等妳想說的時候，再告訴我。",
+      "right": true
+     },
+     {
+      "text": "你在她面前蹲下來，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "現在妳說了，我們就來想辦法救人。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我回去，父皇就會放了她們！",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳一回去，宮門一關，妳說什麼都沒有人聽。",
+      "right": true
+     },
+     {
+      "text": "你把紙筆放到她面前，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳在外頭，他才會聽。寫信給妳父皇，說妳平安，說是妳自己要走的。他放了人，才收得到第二封。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐擦乾眼淚，一把抓起了筆。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "先想清楚。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "這封信一送出去，陳知衡就會知道妳在蘇州。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐的筆停在半空。"
+     },
+     {
+      "text": "她看看楚流雲，又看看林靜詩，低下頭，一筆一畫寫下了第一行字："
+     },
+     {
+      "text": "父皇，兒臣馨嵐，一切平安。",
+      "notice": true
+     }
+    ]
+   },
+   {
+    "title": "白紗",
+    "blocks": [
+     {
+      "text": "半夜，蘇州城外的驛站。"
+     },
+     {
+      "text": "楚流雲把信塞進門縫，敲了三下門，轉身就跑。四個人剛跑上大路，背後就傳來一聲慘叫："
+     },
+     {
+      "person": "yizu",
+      "name": "驛卒",
+      "text": "父、父皇親啟——？！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "小嵐笑得彎下了腰。"
+     },
+     {
+      "text": "前頭走來兩個書生，提著一盞燈籠，搖頭晃腦地吟詩："
+     },
+     {
+      "person": "shusheng",
+      "name": "書生",
+      "text": "明月幾時有——",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "林子裡，響起了笛聲。"
+     },
+     {
+      "text": "高個子書生腳下一歪，撞在同伴身上。兩個人像喝醉了一樣，東倒西歪，燈籠掉在地上，怎麼也站不直。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "我的腿……",
+      "right": false
+     },
+     {
+      "text": "楚流雲往前跨了一步，整個人栽倒在地。小嵐捂著耳朵，臉色發白。",
+      "cont": true
+     },
+     {
+      "text": "樹頂上站著一個蒙白紗的女子，正在吹笛。另一個踩著笛聲飄了下來，長袖在月光下一甩。"
+     },
+     {
+      "person": "baisha",
+      "name": "白紗女子",
+      "text": "書讀得那麼多，",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "她咯咯地笑，聲音又甜又脆，",
+      "cont": true
+     },
+     {
+      "person": "baisha",
+      "name": "白紗女子",
+      "text": "怎麼連路都走不好？",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "她像跳舞一樣轉了半圈，指尖在高個子書生肩上輕輕一點，他直挺挺地倒了下去。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "住手！",
+      "right": false
+     },
+     {
+      "text": "楚流雲咬著牙爬起來，又摔了一跤。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "小嵐，數數，越大聲越好。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "流雲，跟練刀一樣，只聽她的，別聽笛子。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "一！二！三！",
+      "right": false
+     },
+     {
+      "text": "小嵐閉著眼睛大喊。",
+      "cont": true
+     },
+     {
+      "text": "數到五，楚流雲站穩了。數到八，他拔刀衝了出去。"
+     },
+     {
+      "person": "baisha",
+      "name": "白紗女子",
+      "text": "咦？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "白紗女子回過頭來，指尖卻沒有停，第二個書生也倒了下去。楚流雲一刀劈到，她已經順著笛聲飄上樹頂，笑聲越來越遠。",
+      "cont": true
+     },
+     {
+      "text": "笛聲停了，林子裡一個人也沒有。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "是她！",
+      "right": false
+     },
+     {
+      "text": "林靜詩指著樹頂大喊，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "醉星樓那個，對大哥笑的那個！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你蹲下來，摸了摸兩個書生的脈："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "還活著。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "太好了！",
+      "right": false
+     },
+     {
+      "text": "小嵐鬆了一口氣，腿一軟坐到了地上。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "前後九個人，一個都沒死。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她們有這樣的功夫，真要殺人，誰也活不到天亮。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "那她們為什麼不殺？",
+      "right": false
+     },
+     {
+      "text": "楚流雲喘著氣問。",
+      "cont": true
+     },
+     {
+      "text": "高個子書生迷迷糊糊地睜開眼，一把抓住你的袖子："
+     },
+     {
+      "person": "tall",
+      "name": "高個子書生",
+      "text": "鏡月島……是鏡月島的仙子！快去報官！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "聽見了嗎？死人不會報官。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她們要的，就是有人活著，說出『鏡月島』這三個字。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "書生還抓著你的袖子不放："
+     },
+     {
+      "person": "tall",
+      "name": "高個子書生",
+      "text": "去府衙……金風細雨樓的第一樓樓主在那裡！他說了，要替我們主持公道！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "林靜詩和楚流雲同時轉過頭來，看著你。"
+     }
+    ]
+   },
+   {
+    "title": "第一樓樓主",
+    "blocks": [
+     {
+      "text": "第二天一早，蘇州府衙前擠滿了人。"
+     },
+     {
+      "text": "台階上擺著一張長桌，堆滿了銀子。桌後站著一個年輕男子，白衣繡著金紋，腰間佩著刀。"
+     },
+     {
+      "text": "每發一份，衙役就扯著嗓子喊一遍："
+     },
+     {
+      "person": "yayi",
+      "name": "衙役",
+      "text": "東街賣魚的，藥銀十兩，第一樓樓主所贈！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "給就給，為什麼要喊那麼大聲？",
+      "right": false
+     },
+     {
+      "text": "楚流雲問。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "怕有人沒聽見。",
+      "right": true
+     },
+     {
+      "text": "你說。",
+      "cont": true
+     },
+     {
+      "text": "白衣男子把最後一份銀子放進高個子書生手裡，轉過身來，向眾人拱了拱手。"
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "在下蘇垽，金風細雨樓第一樓樓主。各位受的委屈，我一定替各位討回來！",
+      "right": false
+     },
+     {
+      "text": "叫好聲響成一片。林靜詩湊到你耳邊："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "蘇垽是什麼人？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "不知道。",
+      "right": true
+     },
+     {
+      "text": "林靜詩猛地轉過頭來："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "連你都不知道？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你走上前去："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "蘇公子，打人的女子蒙著臉。憑什麼說，她們是鏡月島的人？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "公子問得好。",
+      "right": false
+     },
+     {
+      "text": "蘇垽一點也不生氣，轉向書生，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "請你告訴大家，她是怎麼出手的。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "tall",
+      "name": "高個子書生",
+      "text": "長袖這麼一甩，轉半個圈，手指一點，我就倒了！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "書生邊說邊比，差點又摔一跤。",
+      "cont": true
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "我見過！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "人群裡，茶樓那個胖茶客猛地一拍大腿，",
+      "cont": true
+     },
+     {
+      "person": "fat",
+      "name": "胖茶客",
+      "text": "這不就是醉星樓那支舞嗎！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "crowd",
+      "name": "路人",
+      "text": "我也看過！她們親口說的，自己是鏡月島來的！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "一隻手，兩隻手，滿街的手一隻一隻舉了起來。"
+     },
+     {
+      "text": "你看著那些手，低聲說："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "靜詩，我說錯了。那天，她們不只是跳舞，她們是在找證人。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "那兩個人是假扮的。",
+      "right": true
+     },
+     {
+      "text": "你提高了聲音，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "鏡月島從來不跟外人往來。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "從前不往來，是從前。",
+      "right": false
+     },
+     {
+      "text": "蘇垽走下台階，停在你面前，還是客客氣氣的，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "公子既然說，鏡月島不跟外人往來，那她們是真是假，公子又是怎麼知道的？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，你快說啊！",
+      "right": false
+     },
+     {
+      "text": "林靜詩急得直拉你。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "現在還不能說。",
+      "right": true
+     },
+     {
+      "person": "crowd",
+      "name": "路人",
+      "text": "他說不出來！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "有人大喊，",
+      "cont": true
+     },
+     {
+      "person": "crowd",
+      "name": "路人",
+      "text": "他跟她們是一夥的！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我大哥才不會騙人！",
+      "right": false
+     },
+     {
+      "text": "小嵐拚命地喊，卻沒有人聽。",
+      "cont": true
+     },
+     {
+      "text": "蘇垽抬起一隻手，四周立刻安靜了。"
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "各位別為難這位公子，他只是心軟。",
+      "right": false
+     },
+     {
+      "text": "他說，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "我已經請府衙送了一份文書上島。她們若是清白，出來說一句話就好。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "叫好聲中，蘇垽向你點了點頭，轉身就走。四個黑衣隨從跟了上去，從你們面前走過。"
+     },
+     {
+      "text": "他們腰間都掛著銅鈴，走起路來，一聲也不響。"
+     }
+    ]
+   },
+   {
+    "title": "銅鈴",
+    "blocks": [
+     {
+      "text": "最後一個黑衣人走過去的時候，楚流雲的臉上已經沒有半點血色。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "沒有聲音……",
+      "right": false
+     },
+     {
+      "text": "他死死盯著那人腰間的銅鈴，嘴唇發抖，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "走得那麼快，鈴鐺卻沒有聲音……",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "流雲哥，你怎麼了？",
+      "right": false
+     },
+     {
+      "text": "小嵐拉了拉他的袖子。",
+      "cont": true
+     },
+     {
+      "text": "「鏘」的一聲，楚流雲的刀出了鞘。"
+     },
+     {
+      "text": "才出來一寸，就停住了。你的手壓在他的手背上，把那一寸刀慢慢推了回去。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，放手。",
+      "right": false
+     },
+     {
+      "text": "他的眼睛全紅了，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "是他們。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我知道。",
+      "right": true
+     },
+     {
+      "text": "你壓低了聲音，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "現在不行。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "走在最後的黑衣人停下腳步，回過頭來。蘇垽也跟著回過頭。"
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "這位小兄弟，臉色不太好？",
+      "right": false
+     },
+     {
+      "text": "他笑著走了回來，目光落在刀柄上，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "手握得這麼緊，是誰得罪你了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "四個黑衣人就站在他身後。最近的那一個，離楚流雲只有一步。"
+     },
+     {
+      "text": "楚流雲咬著牙，一個字也說不出來。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "他是高興的！",
+      "right": false
+     },
+     {
+      "text": "林靜詩一步搶到前面，臉上堆滿了笑，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我弟弟最佩服使刀的人！一看見蘇公子這把刀，連話都不會說了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "原來如此。",
+      "right": false
+     },
+     {
+      "text": "蘇垽哈哈大笑，拍了拍楚流雲的肩膀，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "好好練。再過幾年，來金風細雨樓找我。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "他抬了抬手。一個黑衣人走上前，把一錠銀子放進楚流雲手裡。"
+     },
+     {
+      "person": "yayi",
+      "name": "衙役",
+      "text": "賞小兄弟，銀五兩！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "衙役立刻扯開嗓子，",
+      "cont": true
+     },
+     {
+      "person": "yayi",
+      "name": "衙役",
+      "text": "第一樓樓主所贈！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "四周又是一片叫好。有人笑著喊："
+     },
+     {
+      "person": "crowd",
+      "name": "路人",
+      "text": "還不快謝謝人家！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲捧著那錠銀子，整個人都在發抖。他轉過頭，看著你。"
+     },
+     {
+      "text": "你對他點了點頭。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "……謝謝。",
+      "right": false
+     },
+     {
+      "text": "這兩個字，是從牙縫裡擠出來的。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "蘇公子。",
+      "right": true
+     },
+     {
+      "text": "你忽然開口，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "這四位走路真輕，不知道是從哪裡請來的？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "蘇垽的笑容停了一下。"
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "朋友借的。",
+      "right": false
+     },
+     {
+      "text": "他轉身就走，這一次，沒有再回頭。"
+     },
+     {
+      "text": "人群慢慢散了，楚流雲還站在原地，一動也不動。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "流雲哥，你的手！",
+      "right": false
+     },
+     {
+      "text": "小嵐尖叫起來。",
+      "cont": true
+     },
+     {
+      "text": "銀子從他手裡掉到了地上，上面全是血。"
+     }
+    ]
+   },
+   {
+    "title": "那天晚上",
+    "blocks": [
+     {
+      "text": "半夜，外頭下起了大雨。"
+     },
+     {
+      "text": "「砰」的一聲，客棧的後門被撞開了。楚流雲提著刀衝進雨裡，才跑出幾步，就停住了。"
+     },
+     {
+      "text": "你站在巷口，渾身濕透，不知道已經等了多久。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，你讓開。",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他們有四個人，你打得過嗎？",
+      "right": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "打不過也要打！",
+      "right": false
+     },
+     {
+      "text": "楚流雲埋頭往前衝。你張開手攔住他，他拚命地掙，手上的白布鬆開了，血混著雨水往下流。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "就是他們！",
+      "right": false
+     },
+     {
+      "text": "他吼了出來，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "那天晚上的人，就是他們！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "刀掉在水裡，他揪住你的衣襟，放聲大哭。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "那天傍晚，他們就站在我家門口！我娘還給他們倒水喝！我妹妹跑過去問，叔叔，你們的鈴鐺怎麼都不會響？他們還摸了摸她的頭！",
+      "right": false
+     },
+     {
+      "text": "他哭得喘不過氣來，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "到了晚上……到了晚上……",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "後面的話，他怎麼也說不出來。"
+     },
+     {
+      "text": "你把他按在肩上，讓他哭。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "今天，他把銀子放在我手裡……哥，我還跟他說謝謝！我跟他說謝謝！",
+      "right": false
+     },
+     {
+      "text": "雨越下越大。過了很久，楚流雲忽然抬起頭來。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "你早就知道了，對不對？第一次聽說銅鈴的時候，你就知道了！你為什麼不告訴我？",
+      "right": false
+     },
+     {
+      "text": "這句話，你早就知道他會問。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "告訴了你，你會怎麼做？",
+      "right": true
+     },
+     {
+      "text": "楚流雲愣住了。他低下頭，看著掉在水裡的那把刀。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我怕我攔不住你。",
+      "right": true
+     },
+     {
+      "text": "你彎下腰，把刀撿了起來，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "流雲，那四個人只是四把刀。你殺了他們，拿刀的人就會躲起來。那天晚上是誰下的命令，你一輩子都不會知道。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "那要等到什麼時候？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "等我把那個人找出來。",
+      "right": true
+     },
+     {
+      "text": "你把刀柄遞到他面前，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "這筆帳，一定會算。到了那一天，我不會攔你。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲用力抹掉臉上的雨水，雙手接過了刀。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，那個蘇垽，到底是什麼人？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我已經叫人去查了，天亮就有回音。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "這天底下，還沒有我們查不到的人。",
+      "right": true,
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "火把",
+    "blocks": [
+     {
+      "text": "天一亮，回信就到了。"
+     },
+     {
+      "text": "林靜詩拆開信封，把信紙翻過來看看，又翻過去看看。"
+     },
+     {
+      "text": "紙上一個字也沒有。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "送錯了吧？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "沒有送錯。",
+      "right": true
+     },
+     {
+      "text": "你接過那張白紙，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他們什麼都沒查到。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "怎麼會！",
+      "right": false
+     },
+     {
+      "text": "楚流雲跳了起來，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥昨晚才說，天底下沒有我們查不到的人！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "一個人活到二十幾歲，不可能什麼都沒留下。",
+      "right": true
+     },
+     {
+      "text": "你把白紙折好，收進袖子裡，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "是有人把他的過去，全都抹掉了。做得到這種事的，天底下沒有幾個。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "兩天後，蘇州府衙。"
+     },
+     {
+      "text": "陳知衡面前擺著一封信，信封上寫著「父皇親啟」。"
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "大人，是公主的字！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "隨從激動得滿臉通紅，",
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "她就在蘇州！拆開來看看，就知道她躲在哪裡了！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "這是寫給皇上的信，誰都不准拆。",
+      "right": false
+     },
+     {
+      "text": "陳知衡說，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "快馬送進京城。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "他拿起桌上的另一份公文，眉頭皺了起來。"
+     },
+     {
+      "text": "鏡月島傷人一案，著陳知衡領兵，會同金風細雨樓第一樓樓主，即日渡湖拿人。",
+      "notice": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "陳大人。",
+      "right": false
+     },
+     {
+      "text": "蘇垽站在門口，客客氣氣地拱了拱手，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "船都備好了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "文書送上島三天了，她們怎麼說？",
+      "right": false
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "一個字也沒有回。",
+      "right": false
+     },
+     {
+      "text": "陳知衡沉默了一會兒，站起身來："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "傳令下去，只准抓人，不准傷人。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "當天夜裡，太湖，鏡月島。"
+     },
+     {
+      "person": "yuhua",
+      "name": "玉華",
+      "text": "小姐，您是島主，您就回他們一句話吧！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "侍女玉華捧著那份文書，急得快哭了，",
+      "cont": true
+     },
+     {
+      "person": "yuhua",
+      "name": "玉華",
+      "text": "官府說，只要我們出來講清楚就好！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "月牙兒一把搶過文書，「嘶」的一聲，撕成了兩半。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "我連這座島都沒有出去過，要怎麼去打人？",
+      "right": false
+     },
+     {
+      "text": "她越撕越碎，眼眶卻紅了，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "娘說過，島外的人，一個都不能信！說了，也沒有人會信！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "她揚起手，把碎紙全撒進了湖裡。"
+     },
+     {
+      "person": "yuhua",
+      "name": "玉華",
+      "text": "小姐！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "玉華忽然抓住她的袖子，聲音都在發抖，",
+      "cont": true
+     },
+     {
+      "person": "yuhua",
+      "name": "玉華",
+      "text": "湖上……湖上那是什麼？",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "漆黑的湖面上，亮起了一點火光。"
+     },
+     {
+      "text": "一點，兩點，十點，轉眼之間，連成了一大片。"
+     },
+     {
+      "text": "全是火把。"
+     }
+    ]
+   }
+  ],
+  "unlock": {
+   "read": "ch04",
+   "label": "讀完「第四章・小乞丐」後開啟"
+  }
+ },
+ {
+  "id": "ch06",
+  "name": "第六章・青玉",
+  "end": "第六章完",
+  "sections": [
+   {
+    "title": "攻島",
+    "blocks": [
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "快一點！再快一點！",
+      "right": false
+     },
+     {
+      "text": "小嵐趴在船頭大喊。楚流雲拚命搖著櫓，手上的白布又滲出了血。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "別催了！船都要沉了！",
+      "right": false
+     },
+     {
+      "text": "林靜詩抓著一隻破碗，一碗一碗往外舀水，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "全蘇州的船都被陳知衡徵去載兵了，就剩這一條，還是漏的！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "前頭的湖面上，半邊天都燒紅了。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "是我的信把他引來的……",
+      "right": false
+     },
+     {
+      "text": "小嵐的聲音在發抖，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "他要找的人是我，為什麼要去打鏡月島？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳的信，只會把他引到蘇州。",
+      "right": true
+     },
+     {
+      "text": "你看著那片火光，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他沒有公文，絕不會動一兵一卒。是有人下了公文，要他打這座島。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "鏡月島上，官兵舉著火把，一隊一隊衝上了岸。"
+     },
+     {
+      "person": "guanbing",
+      "name": "官兵",
+      "text": "大人有令！只准抓人，不准傷人！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "月牙兒獨自擋在夜夢小築門前："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "滾出去！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "她長袖一甩，轉了半圈，指尖在帶頭的官兵肩上輕輕一點，他直挺挺地倒了下去。"
+     },
+     {
+      "person": "guanbing",
+      "name": "官兵",
+      "text": "就是這一招！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "後面的官兵嚇得大叫，",
+      "cont": true
+     },
+     {
+      "person": "guanbing",
+      "name": "官兵",
+      "text": "跟那個書生說的一模一樣！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "蘇垽站在船頭，嘆了一口氣："
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "陳大人，您親眼看見了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "十幾個官兵一擁而上。月牙兒使出一式「千巾引夢」，長袖翻捲，像千重輕紗，把所有人都罩了進去。袖子一落，十幾個人全倒在了地上。"
+     },
+     {
+      "text": "他們手裡的火把滾進了竹林。風一吹，火苗「轟」的一聲，竄上了屋頂。"
+     },
+     {
+      "person": "yuhua",
+      "name": "玉華",
+      "text": "小姐！房子燒起來了！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "玉華哭喊著。",
+      "cont": true
+     },
+     {
+      "text": "月牙兒回過頭，眼睛一下子紅了："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "這就是你們說的，出來講清楚就好？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "先救火！",
+      "right": false
+     },
+     {
+      "text": "陳知衡大步走上前來，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "島主，住手！跟本官回去，本官一定查個明白！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "島外的人說的話，我一個字都不信！",
+      "right": false
+     },
+     {
+      "text": "月牙兒衝了上去，使出一式「月華流觴」，十根指頭像流水一樣，朝陳知衡連連點去。陳知衡拔出長劍，以一式「一劍守秋水」相迎，劍尖盪開一圈水紋，月牙兒的指頭全從劍邊滑了過去。"
+     },
+     {
+      "text": "月牙兒咬著牙，轉身又衝了上去。"
+     },
+     {
+      "person": "guanbing",
+      "name": "官兵",
+      "text": "保護大人！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "官兵全圍了上來。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "住手！",
+      "right": true
+     },
+     {
+      "text": "你站在船上大喊。火聲、哭聲、喊殺聲混成一片，沒有人聽見。"
+     },
+     {
+      "text": "船還沒有靠岸，小嵐忽然站了起來。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "小嵐，別去！",
+      "right": false
+     },
+     {
+      "text": "楚流雲臉色一變，伸手去抓。",
+      "cont": true
+     },
+     {
+      "text": "他只抓到了一頂帽子。"
+     },
+     {
+      "text": "小嵐已經跳進水裡，跌跌撞撞地爬上岸，朝著陳知衡的劍，直直跑了過去。"
+     }
+    ]
+   },
+   {
+    "title": "公主",
+    "blocks": [
+     {
+      "text": "月牙兒又衝到了面前。陳知衡劍勢一轉，使出一式「劍落如秤定」，長劍又平又穩，朝月牙兒的肩頭壓了下去。"
+     },
+     {
+      "text": "一個小小的人影，忽然鑽進了兩個人中間。"
+     },
+     {
+      "text": "劍停住了。離小嵐的鼻尖，只差一根手指。"
+     },
+     {
+      "text": "月牙兒的指尖也停住了。離小嵐的背，也只差一根手指。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "哪裡來的小孩！",
+      "right": false
+     },
+     {
+      "text": "月牙兒嚇得大叫，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "妳不要命了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐緊緊閉著眼睛，兩隻手張得開開的，一步也沒有退。"
+     },
+     {
+      "text": "陳知衡看清了她的臉，那把穩穩的劍，忽然抖了一下："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "妳是……",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我是馨嵐公主！",
+      "right": false
+     },
+     {
+      "text": "小嵐睜開眼睛，用盡全身的力氣大喊，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "誰都不准再打了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "四、四碗粥……",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "隨從的下巴都快掉了下來，",
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "一頓吃四碗粥的那個，真的是公主！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "陳知衡收劍入鞘，雙膝跪了下去："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "臣陳知衡，參見公主！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "滿島的官兵一排接著一排，全跪了下去。被點倒的那幾個動不了，急得大喊："
+     },
+     {
+      "person": "guanbing",
+      "name": "官兵",
+      "text": "公主饒命！小人跪不起來啊！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "跪了滿地的官兵中間，只有一個人還站著。"
+     },
+     {
+      "text": "楚流雲渾身濕透，手裡緊緊抓著那頂帽子。"
+     },
+     {
+      "person": "junguan",
+      "name": "軍官",
+      "text": "大膽！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "一個軍官跳起來，按住他的肩膀，用力往下壓，",
+      "cont": true
+     },
+     {
+      "person": "junguan",
+      "name": "軍官",
+      "text": "見了公主，還不跪下！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲的腿被壓得直發抖，膝蓋卻怎麼也不肯彎。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "我答應過她。",
+      "right": false
+     },
+     {
+      "text": "他咬著牙說，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "我不跪。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "junguan",
+      "name": "軍官",
+      "text": "還敢頂嘴！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "軍官舉起刀鞘，就要往他的膝蓋打下去。",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "住手！",
+      "right": false
+     },
+     {
+      "text": "小嵐衝過來，擋在楚流雲前面，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "他不用跪！我說的！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "刀鞘「哐噹」一聲，掉在了地上。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你們也不用跪！",
+      "right": false
+     },
+     {
+      "text": "小嵐抹了一把眼淚，指著屋頂，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "房子都燒起來了，還不快去救火！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "官兵們連滾帶爬地站起來，提水的提水，砍竹子的砍竹子。月牙兒看看左邊，又看看右邊，一時不知道該打誰。"
+     },
+     {
+      "text": "楚流雲走上前，把帽子遞給小嵐。小嵐吸了吸鼻子，伸手去接。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公主。",
+      "right": false
+     },
+     {
+      "text": "陳知衡還跪在地上，聲音很低，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "這頂帽子，以後用不著了。請隨臣回京。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐的手停在半空，臉上一點血色也沒有了。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "陳大人。",
+      "right": true
+     },
+     {
+      "text": "你從船上走下來，在他面前站定。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我們又見面了。這一次，公文帶來了嗎？",
+      "right": true
+     }
+    ]
+   },
+   {
+    "title": "具名",
+    "blocks": [
+     {
+      "text": "陳知衡站起身來，看了你好一會兒："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "原來是公子。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "他從懷裡取出一份公文，遞了過來："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "上一次的公文，不能給公子看。這一次，可以。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你看完，還給了他："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "上面寫的是，鏡月島傷人一案。傷人的到底是不是她們，陳大人查清楚了嗎？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "證據確鑿。",
+      "right": false
+     },
+     {
+      "text": "陳知衡說，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "九個受傷的人，都說是鏡月島。剛才那一招，滿島的官兵也看見了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "不是她！",
+      "right": false
+     },
+     {
+      "text": "小嵐急得大喊，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "真正打人的有兩個，我親眼看過！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公主看見她們的臉了嗎？",
+      "right": false
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "她們……蒙著白紗。",
+      "right": false
+     },
+     {
+      "text": "小嵐的聲音越來越小。",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "要抓就抓！",
+      "right": false
+     },
+     {
+      "text": "月牙兒把頭一扭，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "反正我說什麼，你們都不會信！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "公子心軟，我明白。",
+      "right": false
+     },
+     {
+      "text": "蘇垽走上前來，客客氣氣地拱了拱手，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "可是傷了這麼多人，金風細雨樓總得替武林主持公道。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你沒有看他，只看著陳知衡："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "陳大人，你的劍，剛才為什麼停了？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "一個孩子擋在前面，本官怎麼能傷她？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她的手也停了。",
+      "right": true
+     },
+     {
+      "text": "你指著月牙兒，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "連孩子都不肯傷的人，會半夜跑出去到處傷人嗎？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "陳知衡猛地轉過頭去，看著月牙兒，一句話也說不出來。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "給我三天。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我把真正傷人的人，帶到你面前。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "三天？",
+      "right": false
+     },
+     {
+      "text": "蘇垽笑著搖了搖頭，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "夠她們逃到天邊去了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "誰都不會逃！",
+      "right": false
+     },
+     {
+      "text": "小嵐往前站了一步，聲音還在發抖，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "三天後抓不到人，我就跟你回京城！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "小嵐！",
+      "right": false
+     },
+     {
+      "text": "楚流雲的臉色全變了。",
+      "cont": true
+     },
+     {
+      "text": "陳知衡沉默了很久，才開口："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "寬限三天，要有人具保。公主不能具保。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我來。",
+      "right": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "保人要留下真名實姓。",
+      "right": false
+     },
+     {
+      "text": "林靜詩一把拉住你的袖子："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，你真的要寫？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我答應過陳大人。他帶了公文來，我就報上姓名。",
+      "right": true
+     },
+     {
+      "text": "你接過筆，在保人那一欄，一筆一畫寫下了自己的名字。"
+     },
+     {
+      "text": "陳知衡看著那幾個字，皺起了眉頭："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "這個名字，本官從來沒有聽過。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "是嗎？",
+      "right": false
+     },
+     {
+      "text": "蘇垽馬上湊了過來，伸出手，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "能不能也讓我認識一下這位公子？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "「啪」的一聲，陳知衡合上公文，收進了懷裡。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "這是官府的文書。",
+      "right": false
+     },
+     {
+      "text": "蘇垽的手抓了個空。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "退兵！",
+      "right": false
+     },
+     {
+      "text": "陳知衡走出幾步，又回過頭來，看著你，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "三天後，天一亮，本官再來。到時候沒有真兇，具保的人，一樣要抓。",
+      "right": false,
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "半枚青玉",
+    "blocks": [
+     {
+      "text": "火撲滅了，夜夢小築只燒掉了屋頂的一角。"
+     },
+     {
+      "text": "官兵的船才走遠，大門就「砰」的一聲，關上了。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "我沒有求你們救！",
+      "right": false
+     },
+     {
+      "text": "月牙兒在門裡大喊，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "全都走！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我大哥為了妳，連自己都押上去了！",
+      "right": false
+     },
+     {
+      "text": "林靜詩氣得直拍門，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "好啊，我們走！我們在外頭凍死算了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "那你們慢走！",
+      "right": false
+     },
+     {
+      "text": "林靜詩愣住了："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "她……聽不出來我在說氣話嗎？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "哈啾！",
+      "right": false
+     },
+     {
+      "text": "小嵐渾身濕透，打了一個大噴嚏。",
+      "cont": true
+     },
+     {
+      "text": "大門開了一條縫，飛出來一條厚毯子，正好蓋在小嵐頭上。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "披著，快走！",
+      "right": false
+     },
+     {
+      "text": "門又要關上的時候，你伸手擋住了："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "月牙兒。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "門縫裡，露出一雙睜得圓圓的眼睛："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你怎麼知道我的名字？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳姐姐告訴我的。",
+      "right": true
+     },
+     {
+      "text": "你攤開手，掌心裡是半枚青玉。"
+     },
+     {
+      "text": "月牙兒一把搶了過去，翻過來看，又翻過去看，眼淚一顆一顆掉在玉上。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "這是姐姐的！姐姐回來了！",
+      "right": false
+     },
+     {
+      "text": "她推開你，一口氣跑到水邊，對著那條破船大喊："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "姐姐！姐姐！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "船上一個人也沒有。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "姐姐在哪裡？",
+      "right": false
+     },
+     {
+      "text": "月牙兒回過頭來，哭著問你，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你把她藏到哪裡去了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你愣住了："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "月半彎……沒有回來？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "沒有！她在外面治眼睛，每個月都寫信給我，信裡夾一片花瓣！一年前，信忽然就斷了！",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "兩年前，她把這半枚玉送給我。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我一直以為，她早就回到妳身邊了。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "月牙兒看著你，你看著月牙兒，誰也說不出話來。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "連你也不知道……那就沒有人知道姐姐在哪裡了！",
+      "right": false
+     },
+     {
+      "text": "月牙兒蹲在地上，放聲大哭。",
+      "cont": true
+     },
+     {
+      "text": "小嵐跑過去，把自己的毯子分了一半，披在月牙兒身上。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我會把她找回來。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "先過了這三天，我們一起去找。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "三天？",
+      "right": false
+     },
+     {
+      "text": "月牙兒用袖子抹著眼淚，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你連兇手是誰都不知道！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我知道。",
+      "right": true
+     },
+     {
+      "text": "月牙兒整個人跳了起來："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你知道？那你剛才怎麼不說！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "沒有證據。我說了，他們會信嗎？",
+      "right": true
+     },
+     {
+      "text": "月牙兒張著嘴，答不出話來。過了一會兒，她把那半枚青玉放回了你手裡。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "姐姐送給你的，你收好。",
+      "right": false
+     },
+     {
+      "text": "她瞪著一雙哭紅的眼睛，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "三天後，你要是敢跑，我追到天邊，也要把它拿回來！",
+      "right": false,
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "借琴",
+    "blocks": [
+     {
+      "text": "天剛亮，夜夢小築裡就傳出一聲尖叫。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "他跑了！",
+      "right": false
+     },
+     {
+      "text": "月牙兒指著空蕩蕩的客房，氣得直跺腳，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "他帶著姐姐的玉跑了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥不會跑！",
+      "right": false
+     },
+     {
+      "text": "楚流雲說，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "他說，他去借一樣東西。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "借什麼？",
+      "right": false
+     },
+     {
+      "text": "楚流雲看看小嵐，小嵐看看楚流雲："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "……他沒有說。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "這個時候，你和林靜詩的船，剛剛在無錫靠了岸。"
+     },
+     {
+      "text": "城邊有一家小小的琴坊，門還沒開，裡頭已經有了琴聲。"
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "大哥！",
+      "right": false
+     },
+     {
+      "text": "開門的姑娘十七歲，一身粉紫色的長裙，一看見你就笑了，",
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "靜詩姐姐怎麼全身都濕了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "別問了！我舀了一整夜的水！",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "雨蝶。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳兩個姐姐，在蘇州。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "夜雨蝶臉上的笑不見了。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她們扮成鏡月島的人，打傷了九個人。",
+      "right": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "有沒有人死？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "一個都沒有。",
+      "right": true
+     },
+     {
+      "text": "夜雨蝶鬆了一口氣，眼淚卻掉了下來："
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "魔教還在逼她們做這種事……大哥，你派人把我救出來的時候，答應過我，也會救姐姐的！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我答應過的事，一定做到。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "可是鏡月島是冤枉的。我想請妳去彈琴，讓她們自己走出來。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "夜雨蝶看著你，臉色一點一點地白了。"
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "你要我騙我姐姐？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "是。",
+      "right": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "她們一來，就會被官府抓走！",
+      "right": false
+     },
+     {
+      "text": "夜雨蝶哭著往後退，",
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "她們做錯了事，可是她們是我姐姐！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "沒有真兇，被抓走的就是妳大哥！",
+      "right": false
+     },
+     {
+      "text": "林靜詩急得大喊，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "只剩兩天了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "靜詩，別逼她。",
+      "right": true
+     },
+     {
+      "text": "你攔住林靜詩，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "雨蝶，我答應官府的，是把傷人的人帶到他們面前。我可沒有答應，一定抓得住。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "林靜詩的嘴巴張得大大的："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "難怪你昨晚說話那麼小心！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "這一次，我只還鏡月島清白，不抓妳姐姐。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她們來得了，就走得了。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "夜雨蝶低著頭，哭了很久。"
+     },
+     {
+      "text": "最後，她用力擦掉眼淚，轉身抱起了琴。"
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "我去。可是我有話，要自己跟姐姐說。",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "好。",
+      "right": true
+     },
+     {
+      "text": "夜雨蝶伸出手指，在弦上輕輕一撥。"
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "這首曲子，是大姐教我的。",
+      "right": false
+     },
+     {
+      "text": "她的聲音很輕，",
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "她說，要是哪一天走散了，就彈這首曲子。不管有多遠，她都會來找我。",
+      "right": false,
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "第三夜",
+    "blocks": [
+     {
+      "text": "第二天夜裡，蘇州府衙。"
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "大人，名冊全翻遍了！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "隨從滿頭大汗，",
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "沒有籍貫，沒有家人，根本就沒有這個人！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "不用查了。",
+      "right": true
+     },
+     {
+      "text": "門口有人說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "查不到的。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "隨從嚇了一大跳，名冊撒了一地。"
+     },
+     {
+      "text": "你從門外走了進來。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公子還敢自己上門？",
+      "right": false
+     },
+     {
+      "text": "陳知衡問。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "陳大人還敢信我嗎？",
+      "right": true
+     },
+     {
+      "text": "陳知衡看了你好一會兒："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "騙我的人，會給我一個查得到的名字。公子給的，是真的。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你在桌上攤開一張地圖，指著城外的湖邊："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "明天夜裡三更，請陳大人帶那兩個書生，躲進這片林子。不管聽見什麼，都先別出聲。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "明天夜裡？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "隨從叫了起來，",
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "天一亮，期限就到了！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "一個晚上，夠了。",
+      "right": true
+     },
+     {
+      "text": "陳知衡點了點頭："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "我去知會蘇公子。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "先別告訴他。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他一來，又要叫人沿街大喊，真兇早就嚇跑了。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "陳知衡想了想，居然沒有反駁。"
+     },
+     {
+      "text": "林靜詩在府衙外頭等你。你低聲交代她："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "明晚的事辦完，妳再去請蘇垽。只告訴他，是兩個蒙白紗的女子，別的一個字都不要說。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "為什麼？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我想聽聽看，他會說什麼。",
+      "right": true
+     },
+     {
+      "text": "第三夜，三更。"
+     },
+     {
+      "text": "陳知衡帶著兩個書生，準時走進了林子。楚流雲和小嵐已經躲在樹後，月牙兒一看見你，差點叫出聲來。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你沒有跑！",
+      "right": false
+     },
+     {
+      "text": "這是她第一次離開鏡月島，走得太急，兩隻鞋子都穿反了，",
+      "cont": true
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你去借的東西呢？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "到了。",
+      "right": true
+     },
+     {
+      "text": "更聲才剛響完，湖上就划來一條小船，沒有點燈，也沒有一點聲音。船靠了岸，走下來一個抱著琴的姑娘。"
+     },
+     {
+      "text": "月牙兒睜大了眼睛："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "你去借琴，連人也一起借來了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你陪著夜雨蝶走進湖邊的亭子。她把手放在弦上，遲遲沒有彈下去。"
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "大哥，逃出來以後，這首曲子，我一次都不敢彈。",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "為什麼？",
+      "right": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "我一彈，姐姐一定會來。",
+      "right": false
+     },
+     {
+      "text": "眼淚掉在琴上，她撥下了第一個音。"
+     },
+     {
+      "text": "曲子才彈到第三句，她的手忽然停住了。"
+     },
+     {
+      "text": "琴聲停了，曲子卻沒有停。"
+     },
+     {
+      "text": "湖面上，有人用笛子，把那首曲子接了下去。"
+     },
+     {
+      "text": "月光灑了一湖。兩個蒙著白紗的女子，一前一後，踏著滿湖的月影飄了過來。廣袖隨風揚起，腳尖在水上一點，就盪開一圈銀色的漣漪。"
+     },
+     {
+      "text": "笛聲又輕又柔，像在哄一個迷了路的孩子回家。"
+     }
+    ]
+   },
+   {
+    "title": "笑的那一個",
+    "blocks": [
+     {
+      "person": "baisha",
+      "name": "白紗女子",
+      "text": "雨蝶！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "後面那個女子搶先飄進亭子，一把抱住夜雨蝶，又哭又笑："
+     },
+     {
+      "person": "baisha",
+      "name": "白紗女子",
+      "text": "瘦了！妳瘦了！是誰不給妳飯吃？",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "二姐……大姐……",
+      "right": false
+     },
+     {
+      "text": "夜雨蝶一開口，眼淚就停不下來。",
+      "cont": true
+     },
+     {
+      "text": "大姐夜末虹放下笛子，站在亭子外頭，聲音冷得像冰："
+     },
+     {
+      "person": "mohong",
+      "name": "夜末虹",
+      "text": "外頭的人，一個都不能信。跟我們回去。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "我不回去！",
+      "right": false
+     },
+     {
+      "text": "夜雨蝶抬起頭，",
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "妳們為什麼要扮成鏡月島的人，到處打傷人？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "wurou",
+      "name": "夜無柔",
+      "text": "好玩呀！",
+      "right": false
+     },
+     {
+      "text": "二姐夜無柔咯咯地笑了起來，聲音又甜又脆，",
+      "cont": true
+     },
+     {
+      "person": "wurou",
+      "name": "夜無柔",
+      "text": "鏡月島的人真好欺負，被冤枉了，也不敢吭一聲。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "魔教叫妳們打誰，妳們就打誰嗎？",
+      "right": false
+     },
+     {
+      "text": "夜雨蝶哭著大喊，",
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "姐姐，我們是人，不是他們手裡的刀！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "夜無柔的笑聲停住了。"
+     },
+     {
+      "text": "夜末虹慢慢轉過頭來，看著你："
+     },
+     {
+      "person": "mohong",
+      "name": "夜末虹",
+      "text": "是你教她說這種話的。把妹妹還給我。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她不想走，誰也不能帶她走。",
+      "right": true
+     },
+     {
+      "text": "你往前一步，把夜雨蝶擋在身後。",
+      "cont": true
+     },
+     {
+      "text": "夜末虹使出一式「月華流觴」，十根指頭像流水一樣，朝你連連點來。"
+     },
+     {
+      "text": "你站著，動也沒有動。"
+     },
+     {
+      "text": "一個人影從林子裡衝了出來。月牙兒擋在你面前，使出的也是一式「月華流觴」。十指對上十指，一模一樣，就像照鏡子。"
+     },
+     {
+      "text": "兩個人同時退了一步，又同時愣住了。"
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "妳怎麼會我家的武功？",
+      "right": false
+     },
+     {
+      "text": "月牙兒大叫。",
+      "cont": true
+     },
+     {
+      "person": "mohong",
+      "name": "夜末虹",
+      "text": "這句話，",
+      "right": false
+     },
+     {
+      "text": "夜末虹說，",
+      "cont": true
+     },
+     {
+      "person": "mohong",
+      "name": "夜末虹",
+      "text": "應該我來問妳。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "tall",
+      "name": "高個子書生",
+      "text": "就是她！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "高個子書生從樹後跳了出來，指著夜無柔，",
+      "cont": true
+     },
+     {
+      "person": "tall",
+      "name": "高個子書生",
+      "text": "那個笑聲，我到死都認得！點倒我的，就是笑的那一個！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "兩位剛才說的話，本官也全聽見了。",
+      "right": false
+     },
+     {
+      "text": "陳知衡提著劍，一步一步走出林子。",
+      "cont": true
+     },
+     {
+      "text": "夜末虹把笛子舉到唇邊。笛聲又尖又急，陳知衡腳下一晃，兩個書生抱著頭，滾成了一團。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "一！二！三！",
+      "right": false
+     },
+     {
+      "text": "小嵐閉著眼睛，扯開喉嚨大喊。楚流雲也跟著她一起數。",
+      "cont": true
+     },
+     {
+      "text": "數到八，所有人都站穩了。湖面上，兩個白色的人影踏著漣漪，已經越飄越遠。"
+     },
+     {
+      "text": "快要看不見的時候，夜無柔回過頭來。這一次，她沒有笑。"
+     },
+     {
+      "person": "wurou",
+      "name": "夜無柔",
+      "text": "雨蝶，",
+      "right": false
+     },
+     {
+      "text": "她說，",
+      "cont": true
+     },
+     {
+      "person": "wurou",
+      "name": "夜無柔",
+      "text": "夜裡風大，記得多穿一件衣服。",
+      "right": false,
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "可惜",
+    "blocks": [
+     {
+      "text": "天快亮的時候，那條沒有點燈的小船，又悄悄靠了岸。"
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "大哥，",
+      "right": false
+     },
+     {
+      "text": "上船以前，夜雨蝶拉住你的袖子，",
+      "cont": true
+     },
+     {
+      "person": "yudie",
+      "name": "夜雨蝶",
+      "text": "你答應過我的事……",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "一定做到。",
+      "right": true
+     },
+     {
+      "text": "陳知衡背過身去看著林子，好像什麼都沒有看見。等小船走遠了，他才叫來官兵，在湖邊排成長長的一列。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "鏡月島傷人一案，真兇另有其人！",
+      "right": false
+     },
+     {
+      "text": "他大聲宣布，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "鏡月島，清清白白！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "月牙兒愣在原地，眼淚忽然掉了下來："
+     },
+     {
+      "person": "yueyaer",
+      "name": "月牙兒",
+      "text": "原來……真的會有人信。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公主。",
+      "right": false
+     },
+     {
+      "text": "陳知衡走到小嵐面前。",
+      "cont": true
+     },
+     {
+      "text": "小嵐嚇得躲到楚流雲背後，緊緊抓住他的衣服。"
+     },
+     {
+      "text": "陳知衡從楚流雲手裡拿過那頂帽子，拍掉上面的灰，雙手遞給了她："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "這頂帽子，公主還用得著。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你……不帶我回京城了？",
+      "right": false
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "密旨要臣找到公主。",
+      "right": false
+     },
+     {
+      "text": "陳知衡板著一張臉，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "上面沒有寫，哪一天要帶回去。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐張大了嘴，忽然抱住楚流雲，又哭又跳。"
+     },
+     {
+      "text": "陳知衡又取出公文，把保人那一欄裁了下來，放進你手裡："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "案子結了，用不著保人了。公子的名字，陳某沒有見過。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "陳大人！",
+      "right": false
+     },
+     {
+      "text": "蘇垽跟著林靜詩趕來了，一身白衣，一點灰塵也沒有。"
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "聽說真相大白了，恭喜陳大人！",
+      "right": false
+     },
+     {
+      "text": "他拱了拱手，嘆了一口氣，",
+      "cont": true
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "可惜，在下晚來一步，沒見到那對姐妹。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "她們輕功太高，本官沒能攔住。",
+      "right": false
+     },
+     {
+      "person": "suyin",
+      "name": "蘇垽",
+      "text": "無妨。金風細雨樓，一定追查到底。",
+      "right": false
+     },
+     {
+      "text": "蘇垽笑著向你點了點頭，和陳知衡一起走了。",
+      "cont": true
+     },
+     {
+      "text": "林靜詩卻還站在原地，臉色越來越白。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥……",
+      "right": false
+     },
+     {
+      "text": "等他們走遠了，她才敢開口，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我只告訴他，是兩個蒙白紗的女子。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "湖邊一下子安靜了。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我一個字都沒有說，她們是姐妹。",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他早就認得她們。",
+      "right": true
+     },
+     {
+      "text": "你看著那個越走越遠的白色背影，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "魔教在前頭傷人，他在後頭主持公道。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲猛地抬起頭來，臉上沒有半點血色。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "那四個人……",
+      "right": false
+     },
+     {
+      "text": "他的聲音抖得厲害，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "他說過，是朋友借的。",
+      "right": false,
+      "cont": true
+     }
+    ]
+   }
+  ],
+  "unlock": {
+   "read": "ch05",
+   "label": "讀完「第五章・白紗」後開啟"
+  }
  }
 ];
