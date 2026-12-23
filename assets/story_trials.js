@@ -17,7 +17,7 @@ window.StoryTrials={
     {
      "speaker": "林靜詩",
      "person": "lin",
-     "text": "水獺？樓主，這可是送上門來的。"
+     "text": "水獺？大哥，這可是送上門來的。"
     },
     {
      "speaker": "楚流雲",
@@ -193,7 +193,7 @@ window.StoryTrials={
     {
      "speaker": "楚流雲",
      "person": "chu",
-     "text": "樓主，剛才那一刀……"
+     "text": "哥，剛才那一刀……"
     },
     {
      "speaker": "樓主",
@@ -224,7 +224,7 @@ window.StoryTutorial={
   {
    "speaker": "林靜詩",
    "person": "lin",
-   "text": "樓主，今天全靠流雲一個人頂在前頭。樓裡就這麼幾個人，往後的路走不遠的。"
+   "text": "大哥，今天全靠流雲一個人頂在前頭。樓裡就這麼幾個人，往後的路走不遠的。"
   },
   {
    "speaker": "林靜詩",
@@ -251,7 +251,7 @@ window.StoryTutorial={
   {
    "speaker": "顧曉陽",
    "person": "extra",
-   "text": "純陽劍派顧曉陽！劍在人在，往後請樓主多指教。"
+   "text": "純陽劍派顧曉陽！劍在人在，往後請多指教。"
   },
   {
    "speaker": "無心",
@@ -266,7 +266,7 @@ window.StoryTutorial={
   {
    "speaker": "封玄",
    "person": "extra",
-   "text": "清虛觀封玄。山下風大，借貴樓一隅棲身，還請樓主多照應。"
+   "text": "清虛觀封玄。山下風大，借貴寶地一隅棲身，還請多照應。"
   },
   {
    "speaker": "洛軒",

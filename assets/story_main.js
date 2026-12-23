@@ -57,7 +57,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "樓主。",
+      "text": "哥。",
       "right": false
      },
      {
@@ -81,7 +81,7 @@ window.StoryMain=[
      {
       "person": "lin",
       "name": "林靜詩",
-      "text": "沒多久？我起來梳頭時他就在劈了。樓主別信他，這小子說謊，耳朵會先紅。",
+      "text": "沒多久？我起來梳頭時他就在劈了。大哥別信他，這小子說謊，耳朵會先紅。",
       "right": false,
       "cont": true
      },
@@ -130,7 +130,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "這些日子……多謝樓主。",
+      "text": "這些日子……多謝哥。",
       "right": false
      },
      {
@@ -167,7 +167,7 @@ window.StoryMain=[
      {
       "person": "lin",
       "name": "林靜詩",
-      "text": "樓主——",
+      "text": "大哥——",
       "right": false
      },
      {
@@ -287,7 +287,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "樓主……也去嗎？",
+      "text": "哥……也去嗎？",
       "right": false
      },
      {
@@ -473,7 +473,7 @@ window.StoryMain=[
      {
       "person": "lin",
       "name": "林靜詩",
-      "text": "樓主，你聽說了沒？杭州現在傳得沸沸揚揚，說碼頭上出了位『金風細雨樓第一樓樓主』，一塊令牌就喝退了漕幫跟鹽幫。",
+      "text": "大哥，你聽說了沒？杭州現在傳得沸沸揚揚，說碼頭上出了位『金風細雨樓第一樓樓主』，一塊令牌就喝退了漕幫跟鹽幫。",
       "right": false
      },
      {
@@ -1585,7 +1585,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "……多謝樓主。",
+      "text": "……多謝哥。",
       "right": false,
       "cont": true
      },
@@ -1642,7 +1642,7 @@ window.StoryMain=[
      {
       "person": "chu",
       "name": "楚流雲",
-      "text": "樓主不擔心嗎？",
+      "text": "哥不擔心嗎？",
       "right": false
      },
      {
@@ -2253,6 +2253,1848 @@ window.StoryMain=[
   "unlock": {
    "trial": "taihu",
    "label": "歷練「太湖南岸」三段全破後開啟"
+  }
+ },
+ {
+  "id": "ch04",
+  "name": "第四章・小乞丐",
+  "end": "第四章完",
+  "sections": [
+   {
+    "title": "蘇州的點心",
+    "blocks": [
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，那場西湖宴辦完了。",
+      "right": false
+     },
+     {
+      "text": "林靜詩把一疊消息放到案上，臉色不太好看。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "聽說來了三百多人，人人都敬他一杯。現在江南一帶，誰不知道金風細雨樓的第一樓樓主？",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "菜好吃嗎？",
+      "right": true
+     },
+     {
+      "text": "你問。",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥！",
+      "right": false
+     },
+     {
+      "text": "門外的刀聲停了。楚流雲探頭進來，額上還掛著汗。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，口訣我走滿一百遍了。",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "今天不練了。",
+      "right": true
+     },
+     {
+      "text": "你把那疊消息推到一旁，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "出門走走。想去哪裡？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲眼睛一亮，脫口而出："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "蘇州！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "林靜詩正在喝茶，一口嗆了出來。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "靜詩姐姐說過，蘇州的點心好吃，下回帶我去。",
+      "right": false
+     },
+     {
+      "text": "楚流雲認真地看著她，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "姐姐上次去的是哪一家？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "就……很有名的那一家。",
+      "right": false
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "那就去那一家。",
+      "right": true
+     },
+     {
+      "text": "你站起身，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "靜詩帶路。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "隔天傍晚，三個人進了蘇州城。"
+     },
+     {
+      "text": "林靜詩走在最前頭，步子邁得很大。過了一座橋，左轉；又過一座橋，還是左轉。"
+     },
+     {
+      "text": "第三次看見同一個賣傘的老伯時，楚流雲終於忍不住了。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "姐姐，我們是不是走回來了？",
+      "right": false
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "巷子長得像！",
+      "right": false
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "那家鋪子叫什麼名字？我去問路。",
+      "right": false
+     },
+     {
+      "text": "林靜詩張了張嘴，抬頭看見旁邊的招牌："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "叫……桂、桂香齋！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "賣傘的老伯笑了起來："
+     },
+     {
+      "person": "umbrella",
+      "name": "賣傘老伯",
+      "text": "姑娘，那是賣桂花油的，抹頭髮的。",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲愣愣地轉過頭："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "姐姐上次，吃的是頭油？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我記錯了不行嗎！",
+      "right": false
+     },
+     {
+      "text": "林靜詩滿臉通紅，回頭瞪著你，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，你倒是說句話呀！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "走了三圈，也該餓了。",
+      "right": true
+     },
+     {
+      "text": "你指了指對街的茶樓，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "就吃那一家吧。她上次去的那家，大概是搬走了。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "對！搬走了！",
+      "right": false
+     },
+     {
+      "text": "林靜詩一把拉起楚流雲，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "一定是搬走了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "楚流雲邊走邊回頭："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "才幾天就搬走了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "三人剛踏進茶樓，後廚忽然傳來一聲大吼："
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "抓賊啊——！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "一道瘦小的黑影撞開門簾，嘴裡叼著半個包子，直直朝你們衝了過來。"
+     }
+    ]
+   },
+   {
+    "title": "小乞丐",
+    "blocks": [
+     {
+      "text": "店小二舉著掃帚追了出來。"
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "小乞丐！連著三天了！今天非打斷你的腿不可！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "小乞丐滿堂亂竄，從桌子底下鑽過去，又踩著長凳跳過來。茶碗摔了一地，客人罵聲四起。"
+     },
+     {
+      "text": "掌櫃堵住了大門，兩個伙計從左右包抄。小乞丐退了兩步，一頭鑽到你身後，死死揪住你的衣襬。"
+     },
+     {
+      "text": "掃帚當頭劈下。"
+     },
+     {
+      "text": "「啪」的一聲，楚流雲伸手抓住了掃帚柄。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "有話好好說！為了半個包子，你要打斷人家的腿？",
+      "right": false
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "半個？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "店小二氣得跳腳，",
+      "cont": true
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "三天，十二個包子！還有一隻燒雞！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲回過頭："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "……你吃得下一隻燒雞？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小乞丐嘴裡塞著包子，用力點了點頭。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "包子、燒雞，還有這一地的碗，都算我的。",
+      "right": true
+     },
+     {
+      "text": "你取出一錠銀子放在桌上，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "再上一桌菜，揀熱的上。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "店小二看看銀子，掃帚立刻收到背後，笑得見牙不見眼："
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "客官您坐！菜馬上來！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲拉開椅子，把筷子塞進小乞丐手裡："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "快吃吧，沒有人會打你了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小乞丐盯著滿桌的菜，嚥了嚥口水，埋頭就吃。一碗飯，兩碗飯，到第三碗的時候，林靜詩看得忘了動筷子。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "慢點，慢點！",
+      "right": false
+     },
+     {
+      "text": "楚流雲忙著倒茶，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "小兄弟，沒人跟你搶！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小乞丐噎得直捶胸口，楚流雲抬手就往那瘦小的背上拍。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "流雲，輕一點。",
+      "right": true
+     },
+     {
+      "text": "你端起茶杯，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "人家是個姑娘。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲的手停在半空。"
+     },
+     {
+      "text": "小乞丐的筷子「啪」地掉在桌上。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "姑、姑娘？",
+      "right": false
+     },
+     {
+      "text": "楚流雲像被燙到一樣縮回手，整張臉紅到了耳根，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "我剛才……我不知道！對不起！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "林靜詩湊近一看，也愣住了："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "耳朵上有耳洞！真的是個小姑娘！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小乞丐一把捂住耳朵，跳下椅子就往門口跑。"
+     },
+     {
+      "text": "才跑到門邊，她猛地停住了。"
+     },
+     {
+      "text": "街上，一隊官差正挨家挨戶地盤問。帶頭的那人手裡，拿著一卷畫像。"
+     },
+     {
+      "text": "小乞丐的臉一下子白了。她轉身跑了回來，掀開桌布，整個人鑽到了桌子底下。"
+     },
+     {
+      "text": "一隻髒兮兮的小手，從桌布底下伸出來，緊緊抓住了你的鞋。"
+     }
+    ]
+   },
+   {
+    "title": "跟我走",
+    "blocks": [
+     {
+      "text": "官差進了門，帶頭的那人往堂上一站。"
+     },
+     {
+      "person": "officer",
+      "name": "官差",
+      "text": "有沒有見過一個十四歲的小姑娘？白白淨淨，說話帶京城口音的！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "店小二搖頭："
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "白白淨淨的沒有，髒兮兮的倒是——",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "小二。",
+      "right": true
+     },
+     {
+      "text": "你把空茶壺往桌邊一推，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "添茶。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "店小二看看你，又摸了摸懷裡那錠銀子，立刻彎下腰："
+     },
+     {
+      "person": "xiaoer",
+      "name": "店小二",
+      "text": "來了來了！官爺，沒見過，真沒見過！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "林靜詩探頭去看那卷畫像："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "官爺，畫像不打開，我們怎麼認得出來？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "officer",
+      "name": "官差",
+      "text": "上頭交代了，不許給人看！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "那犯了什麼罪，總能說吧？",
+      "right": false
+     },
+     {
+      "person": "officer",
+      "name": "官差",
+      "text": "誰說她犯罪了！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "官差急得直擺手，",
+      "cont": true
+     },
+     {
+      "person": "officer",
+      "name": "官差",
+      "text": "找到了要好好請回去，傷了一根頭髮，我們都得掉腦袋！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "一隊人又匆匆往下一家去了。"
+     },
+     {
+      "text": "楚流雲掀開桌布。小乞丐抱著膝蓋縮在裡頭，渾身發抖。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "人走了，出來吧。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳叫什麼名字？",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "她慢慢爬了出來，低著頭不敢看你："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "小嵐。十四歲。家裡……沒有人了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "沒有人了，那外頭是誰在找妳？",
+      "right": true
+     },
+     {
+      "text": "小嵐猛地抬起頭，眼淚一下子湧了出來。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我不回去！我死也不回去！",
+      "right": false
+     },
+     {
+      "text": "她撲通一聲跪了下來，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你們別把我交出去！我會洗碗，我會掃地，我以後只吃一碗飯！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "楚流雲跟著就跪下了："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，收留她吧！我的飯分她一半！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "你們兩個都起來。",
+      "right": true
+     },
+     {
+      "text": "你伸手把小嵐扶了起來，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "家裡不缺妳一碗飯。想留多久，就留多久。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐愣愣地看著你，連哭都忘了："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "真的？你不問我是誰？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "等妳想說的時候，再告訴我。",
+      "right": true
+     },
+     {
+      "text": "你把錢袋交給楚流雲，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "從後門出去，帶她買身乾淨的衣裳。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "兩人一前一後跑了出去。"
+     },
+     {
+      "text": "林靜詩壓低聲音："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，她剛才的話，至少有一半是假的。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "有一句是真的。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "她真的不想回去。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "過了半個時辰，楚流雲垂頭喪氣地回來了。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，我勸過了，她不聽……",
+      "right": false
+     },
+     {
+      "text": "他身後走出一個俊俏的小少年，青布衫，黑布靴，頭上歪戴著一頂小帽，下巴抬得高高的。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我就喜歡穿男裝！",
+      "right": false
+     },
+     {
+      "text": "林靜詩看得眼睛都直了："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "哎呀，比流雲還俊！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你走上前，把那頂帽子往下拉了拉，正好蓋住她的耳朵。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "要扮，就扮得像一點。",
+      "right": true
+     },
+     {
+      "text": "小嵐摸了摸帽沿，咧開嘴笑了。"
+     }
+    ]
+   },
+   {
+    "title": "新來的",
+    "blocks": [
+     {
+      "text": "馬車停下來的時候，小嵐還在睡。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "到家了。",
+      "right": false
+     },
+     {
+      "text": "楚流雲推了推她。",
+      "cont": true
+     },
+     {
+      "text": "小嵐揉著眼睛爬下車，抬頭一看，嘴巴慢慢張開。"
+     },
+     {
+      "text": "一座高樓立在湖邊，前院後院，燈火一路亮到水邊。門口兩排護衛一齊彎腰，嚇得她往楚流雲身後一縮。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "這是……你家？",
+      "right": false
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "嗯。",
+      "right": false
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你家有多少人？",
+      "right": false
+     },
+     {
+      "text": "楚流雲老老實實地想了想："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "五百個左右。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐瞪圓了眼睛："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你們到底是做什麼的？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "開酒樓的！",
+      "right": false
+     },
+     {
+      "text": "林靜詩搶著回答，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "順便收收帳。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "開酒樓，要這麼多帶刀的？",
+      "right": false
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "……有人吃飯不給錢嘛。",
+      "right": false
+     },
+     {
+      "text": "小嵐想起自己那十二個包子，默默閉上了嘴。"
+     },
+     {
+      "text": "第二天一早，廚房大娘端出一大鍋粥。小嵐只盛了一碗，喝完就把碗放下，兩隻眼睛卻還盯著鍋子。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "怎麼不吃了？",
+      "right": false
+     },
+     {
+      "text": "林靜詩問。",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "我說過，以後只吃一碗飯。",
+      "right": false
+     },
+     {
+      "text": "你把她的碗拿過來，又盛了滿滿一碗："
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "粥不算飯。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐看看碗，又看看你，捧起來就喝。那天早上，她喝了四碗。"
+     },
+     {
+      "text": "不到半個月，上上下下都認得她了。楚流雲練刀，她蹲在旁邊大聲數數，數到一百，一定說成九十九，害他多劈一刀。林靜詩對帳，她趴在桌邊看，隨手一指："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "這裡少加了三兩。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "林靜詩重算一遍，真的少了三兩。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "妳家裡，以前是請先生教的？",
+      "right": false
+     },
+     {
+      "text": "小嵐的笑一下子僵在臉上。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "我隨口問的！",
+      "right": false
+     },
+     {
+      "text": "林靜詩趕緊揉亂她的頭髮，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "走，姐姐帶妳去玩！杭州的醉星樓，來了兩位鏡月島的姑娘，聽說舞跳得像仙女下凡！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "杭州？",
+      "right": false
+     },
+     {
+      "text": "小嵐眼睛一亮，馬上又暗了下去，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "人……會很多嗎？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "樓上樓下都坐滿！",
+      "right": false
+     },
+     {
+      "text": "小嵐低下頭，拉了拉帽沿，小聲說："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "那我不去了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "楚流雲把刀一收："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "妳不是說，從來沒出過遠門，什麼都想看看？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐咬著嘴唇，眼巴巴地望向你。"
+     },
+     {
+      "text": "你手裡正拿著一封剛到的信。信上只有一行字："
+     },
+     {
+      "text": "京城陳知衡，奉密旨南下尋人，三日前已到杭州。",
+      "notice": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "去。",
+      "right": true
+     },
+     {
+      "text": "你把信折好，收進袖子裡，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "帽子戴好，跟緊我就行。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "謝謝大哥！",
+      "right": false
+     },
+     {
+      "text": "小嵐一下子跳了起來，抱著楚流雲的胳膊又叫又笑。",
+      "cont": true
+     }
+    ]
+   },
+   {
+    "title": "醉星樓",
+    "blocks": [
+     {
+      "text": "五天後的傍晚，醉星樓門口擠得水洩不通。"
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "讓一讓！我們訂了位子的！",
+      "right": false
+     },
+     {
+      "text": "林靜詩一手拉著小嵐，一手撥開人群，硬是擠上了二樓。",
+      "cont": true
+     },
+     {
+      "text": "跑堂的滿臉堆笑："
+     },
+     {
+      "person": "paotang",
+      "name": "跑堂",
+      "text": "姑娘，您訂的頭一排，正對著台子！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "換那一桌。",
+      "right": true
+     },
+     {
+      "text": "你指了指最裡頭靠牆的角落。",
+      "cont": true
+     },
+     {
+      "text": "跑堂的愣住了："
+     },
+     {
+      "person": "paotang",
+      "name": "跑堂",
+      "text": "少爺，那一桌有根柱子擋著，台子只看得到一半……",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "那裡看得清楚。",
+      "right": true
+     },
+     {
+      "text": "你讓小嵐坐在最裡面，自己挨著她坐下。"
+     },
+     {
+      "text": "林靜詩歪著脖子左看右看："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，看得清楚什麼？柱子嗎？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐把帽沿拉得低低的，隔一會兒就往四周偷看一眼。楚流雲把一盤桂花糕推到她面前："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "吃吧，這裡沒有人認得妳。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐捏起一塊，才咬了一口，四周的燈忽然全滅了。"
+     },
+     {
+      "text": "黑暗裡，響起一聲鼓。"
+     },
+     {
+      "text": "兩條長綢從屋樑上拋了下來。兩個姑娘一左一右，順著長綢飛落在台子中央。燈火重新亮起，兩雙長袖同時甩開，從客人的頭頂上飛掃過去。"
+     },
+     {
+      "text": "滿堂的人全站了起來："
+     },
+     {
+      "person": "hall",
+      "name": "滿堂客人",
+      "text": "好！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "鼓聲越來越急，兩個姑娘越轉越快。林靜詩抱著那根柱子，探出半個身子拚命鼓掌。楚流雲看得張大了嘴，手裡的桂花糕掉進了茶碗。"
+     },
+     {
+      "text": "鼓聲一停，長袖一收。其中一個姑娘抬起頭，朝你們這個角落嫣然一笑。"
+     },
+     {
+      "text": "林靜詩立刻轉過頭來："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "她在對誰笑？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "楚流雲想都沒想："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "對哥笑。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "誰問你了！",
+      "right": false
+     },
+     {
+      "text": "小嵐笑得東倒西歪，帽子歪到一邊也不去扶。她爬上凳子，跟著滿堂的客人一起大喊："
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "再來一段！再來一——",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "聲音忽然斷了。"
+     },
+     {
+      "text": "她從凳子上跌了下來，整個人縮到你背後，兩隻手緊緊揪住你的衣裳。"
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "怎麼了？",
+      "right": false
+     },
+     {
+      "text": "楚流雲嚇了一跳，",
+      "cont": true
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哪裡不舒服？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐拚命搖頭，臉上沒有半點血色，牙齒抖得格格作響。"
+     },
+     {
+      "text": "鄰桌的客人哈哈大笑："
+     },
+     {
+      "person": "neighbor",
+      "name": "鄰桌客人",
+      "text": "這小哥兒沒見過美人，腿都嚇軟了！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "林靜詩看看台上，又看看小嵐，也笑了："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "人家生得那麼美，又不會吃了妳！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你沒有笑。你順著小嵐的目光望了過去。"
+     },
+     {
+      "text": "她看的不是台上。"
+     },
+     {
+      "text": "這個角落，台子只看得到一半，樓梯口卻看得一清二楚。"
+     },
+     {
+      "text": "一個腰桿挺得筆直的男人，剛剛走上樓來。"
+     },
+     {
+      "text": "滿堂的人都在看台上，只有他，正一桌一桌地看著客人的臉。"
+     }
+    ]
+   },
+   {
+    "title": "找人",
+    "blocks": [
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "大哥，我們快走……",
+      "right": false
+     },
+     {
+      "text": "小嵐在你背後，聲音抖得不成樣子。",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "坐著別動。",
+      "right": true
+     },
+     {
+      "text": "你低聲說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "現在往外走的人，他第一個攔。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "那個男人帶著四個隨從，一桌一桌地查過來。隔著兩桌，他先向主人家拱手，才請一個十來歲的書童摘下帽子；看清楚了，又賠了個禮。他從頭到尾客客氣氣，卻沒有一個人敢說不。"
+     },
+     {
+      "text": "楚流雲看得手心直冒汗："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "哥，他們連帽子都要摘！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "說話間，五個人已經停在你們桌前。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陌生男人",
+      "text": "公子，打擾了。",
+      "right": false
+     },
+     {
+      "text": "那個男人端端正正地拱了拱手，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "在下陳知衡，來找一個走失的孩子。十四歲，個子跟這位小兄弟差不多。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "正是那封信上的名字。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我們這一桌，沒有人走失。",
+      "right": true
+     },
+     {
+      "text": "你倒了一杯熱茶，推到他面前。",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "多謝公子。",
+      "right": false
+     },
+     {
+      "text": "陳知衡沒有坐下，目光落在你背後，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "只是這位小兄弟，為什麼一見我上樓就躲？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "鄰桌的客人搶著替你們答："
+     },
+     {
+      "person": "neighbor",
+      "name": "鄰桌客人",
+      "text": "他躲的是台上的姑娘！腿都嚇軟了，我們全看見了！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "滿堂又是一陣哄笑。"
+     },
+     {
+      "text": "一個隨從趁機彎下腰，往你背後一瞧。小嵐的帽子歪著，露出了半邊耳朵。"
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "他有耳洞！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "笑聲一下子停了。楚流雲的手按上了刀柄，林靜詩的臉都白了。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "有。",
+      "right": true
+     },
+     {
+      "text": "你點了點頭，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他小時候體弱，家裡怕養不大，給他穿了耳洞，當成姑娘養。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "鄰桌的客人一拍大腿："
+     },
+     {
+      "person": "neighbor",
+      "name": "鄰桌客人",
+      "text": "我們鄉下也這樣！我堂弟的小名，到現在還叫阿花！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "陳知衡轉向楚流雲："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "小兄弟，你不像會說謊的人。你來說，他平日在家都做些什麼？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "楚流雲漲紅了臉，憋了半天："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "數數，老是數錯。還有……吃！早上四碗粥，餓起來，一隻燒雞他一個人吃得完！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "隨從湊到陳知衡耳邊："
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "那一位在家裡，連半碗飯都吃不完……",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "陳知衡想了想，還是開了口："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公子，能不能請他摘下帽子，讓我看一眼？不是他，我當場賠罪。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "不能。",
+      "right": true
+     },
+     {
+      "text": "隨從等不及了，一隻手越過桌面，直抓小嵐的帽子。"
+     }
+    ]
+   },
+   {
+    "title": "公文",
+    "blocks": [
+     {
+      "text": "你把那杯熱茶往前一送，正好送到那隻手底下。隨從燙得大叫一聲，縮了回去。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "小心燙。",
+      "right": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "退下！",
+      "right": false
+     },
+     {
+      "text": "陳知衡一聲低喝，四個隨從齊齊退到他身後，頭都不敢抬，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "誰准你對一個孩子動手的？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "他轉過身，向你作了個揖："
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "陳某管教不嚴，請公子見諒。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你站了起來，把小嵐整個人擋在背後。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "京城的陳知衡陳大人，辦案只認證據，沒有公文，絕不驚動百姓。",
+      "right": true
+     },
+     {
+      "text": "你的聲音不大，滿堂卻聽得清清楚楚，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "今天要看我弟弟的臉，也請陳大人先拿出公文。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "hall",
+      "name": "滿堂客人",
+      "text": "他是朝廷的官？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "滿堂一片嘩然。",
+      "cont": true
+     },
+     {
+      "text": "陳知衡沒有否認。他的目光往四周一掃，議論聲一下子全停了。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公文，本官有。",
+      "right": false
+     },
+     {
+      "text": "他說，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "只是不能給公子看。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "那他的臉，我也不能給陳大人看。",
+      "right": true
+     },
+     {
+      "person": "neighbor",
+      "name": "鄰桌客人",
+      "text": "說得對！",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "鄰桌的客人壯著膽子拍了桌子，",
+      "cont": true
+     },
+     {
+      "person": "neighbor",
+      "name": "鄰桌客人",
+      "text": "不能看，不就是沒有嗎！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "滿堂的讀書人跟著嚷了起來："
+     },
+     {
+      "person": "scholars",
+      "name": "讀書人",
+      "text": "沒有公文就查人，還有沒有王法！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "text": "隨從急了，伸手去解背上的畫軸："
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "大人，打開畫像一比就知道了！",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "收起來！",
+      "right": false
+     },
+     {
+      "text": "陳知衡一把按住他，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "當眾打開，往後叫人家怎麼見人？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "他退後一步，向你深深一揖。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "公子說得對。拿不出公文，就不該查。",
+      "right": false
+     },
+     {
+      "text": "他朝你背後放輕了聲音，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "小兄弟，嚇著你了。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "他走出兩步，忽然又回過頭來。"
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "陳某只報了一個名字，公子就把我的底細說得一清二楚。",
+      "right": false
+     },
+     {
+      "text": "他看著你的眼睛，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "還沒請教，公子高姓大名？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "等陳大人帶了公文來，我一定報上姓名。",
+      "right": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "好。陳某記下了。",
+      "right": false
+     },
+     {
+      "text": "五個人下了樓，滿堂這才爆出一片叫好聲。"
+     },
+     {
+      "text": "林靜詩一屁股坐了下來："
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "嚇死我了……等等！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "她看看柱子，又看看樓梯口，猛地一拍桌子，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥，你說這裡看得清楚，原來看的是樓梯口！你早就在等他了？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "背後的哭聲停了。"
+     },
+     {
+      "text": "小嵐鬆開你的衣裳，愣愣地抬起頭。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "大哥……你早就知道他會來？",
+      "right": false
+     }
+    ]
+   },
+   {
+    "title": "畫像",
+    "blocks": [
+     {
+      "text": "當天夜裡，運河碼頭。"
+     },
+     {
+      "text": "船家已經解開了纜繩，小嵐卻站在岸上，怎麼也不肯上船。"
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "你們走吧，我不回去了。",
+      "right": false
+     },
+     {
+      "text": "她摘下帽子，塞進楚流雲手裡，眼淚一顆一顆往下掉，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "他下次會帶公文來的！你們家那麼多人，會被我害死的！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "誰有那麼容易死啊！",
+      "right": false
+     },
+     {
+      "text": "林靜詩急得直跺腳，轉頭又衝著你喊，",
+      "cont": true
+     },
+     {
+      "person": "lin",
+      "name": "林靜詩",
+      "text": "大哥也真是的！早就知道他在杭州，怎麼一個字都不說？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "說了，流雲就會知道。",
+      "right": true
+     },
+     {
+      "text": "你看了楚流雲一眼，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他一知道，整晚都會盯著樓梯口。陳知衡一上樓，第一個就來查我們。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "楚流雲紅著臉低下頭："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "……我會。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "那我呢？",
+      "right": false
+     },
+     {
+      "text": "小嵐哭著問，",
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "大哥明明知道，為什麼還要帶我來？",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "你從船上走下來，在她面前蹲下。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "他遲早會找到妳。與其等妳一個人的時候被他找到，不如讓他當著我的面找。",
+      "right": true
+     },
+     {
+      "text": "你說，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "妳想看舞，就該看得到。不能因為有人在找妳，就一輩子躲在屋裡。可是我沒有先告訴妳，讓妳嚇成這樣，這是我不對。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "person": "xiaolan",
+      "name": "小嵐",
+      "text": "不是的！是我騙了你們！我不是……我其實是……",
+      "right": false
+     },
+     {
+      "text": "小嵐張著嘴，後面的話怎麼也說不出來。"
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "說不出口，就先別說。",
+      "right": true
+     },
+     {
+      "text": "你從楚流雲手裡拿過帽子，戴回她頭上，把帽沿拉好，",
+      "cont": true
+     },
+     {
+      "person": "hero",
+      "name": "樓主",
+      "text": "我答應過妳，想留多久，就留多久。不管誰來找妳，這句話都算數。",
+      "right": true,
+      "cont": true
+     },
+     {
+      "text": "小嵐「哇」的一聲，揪住你的袖子放聲大哭。"
+     },
+     {
+      "text": "哭到一半，她的肚子咕嚕叫了一聲。"
+     },
+     {
+      "text": "楚流雲趕緊從懷裡掏出一個油紙包："
+     },
+     {
+      "person": "chu",
+      "name": "楚流雲",
+      "text": "桂花糕！妳只咬了一口，剩下的我全包回來了！",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "小嵐一邊哭一邊笑，抓起一塊就往嘴裡塞。"
+     },
+     {
+      "text": "同一個時候，杭州城的一間客棧裡，燈還亮著。"
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "大人，真的不派人跟上去？",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "沒有公文就不查。偷偷跟著人家，也是查。",
+      "right": false
+     },
+     {
+      "text": "陳知衡說。",
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "也對。",
+      "right": false,
+      "noPortrait": true
+     },
+     {
+      "text": "隨從點點頭，",
+      "cont": true
+     },
+     {
+      "person": "suicong",
+      "name": "隨從",
+      "text": "那孩子一頓四碗粥，怎麼可能是那一位。",
+      "right": false,
+      "noPortrait": true,
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "他嚇得直發抖，哥哥姐姐急得臉都白了。",
+      "right": false
+     },
+     {
+      "text": "陳知衡拿起桌上的畫軸，",
+      "cont": true
+     },
+     {
+      "person": "chenzhiheng",
+      "name": "陳知衡",
+      "text": "可是從頭到尾，沒有一個人喊過他的名字。",
+      "right": false,
+      "cont": true
+     },
+     {
+      "text": "隨從愣住了。"
+     },
+     {
+      "text": "畫軸在燈下慢慢展開。"
+     },
+     {
+      "text": "畫上的少女一身宮裝，滿頭珠翠，端端正正地坐著，臉上沒有一點笑容。"
+     },
+     {
+      "text": "那張臉，正是小嵐。"
+     }
+    ]
+   }
+  ],
+  "unlock": {
+   "read": "ch03",
+   "label": "讀完「第三章・紅衣」後開啟"
   }
  }
 ];

@@ -465,9 +465,9 @@ body .shell::after{content:none;display:none}
   </template>
 
   <script src="assets/guide.js?v=20261223wp"></script><script src="assets/wallet.js?v=20261209z"></script>
-  <script src="assets/story_main.js?v=20261220th"></script>
+  <script src="assets/story_main.js?v=20261223dh1"></script>
   <script src="assets/progress.js?v=20261219sw"></script><script src="assets/shards.js?v=20261212mx2"></script>
-  <script src="assets/story_chars.js?v=20261219lin5"></script>
+  <script src="assets/story_chars.js?v=20261223dg4"></script>
   <script>
     const chapters = {
       main: [],
@@ -506,12 +506,17 @@ body .shell::after{content:none;display:none}
     let storyProgress = loadProgress();
     let reading = { track: 'main', chapter: 0, section: 0 };
     function chapterProgress(ch) { return storyProgress[ch.id] || { section: 0, read: [] }; }
-    // 12-10 jun：章節解鎖門檻（build_story.py 的 UNLOCK）；歷練地點三段全破才開放
+    // 章節解鎖門檻（build_story.py 的 UNLOCK）：trial＝該歷練地點三段全破（12-10 jun）；read＝那一章每節都讀完（12-23 jun）；兩個都寫＝都要達成
     function heroLevel(id) { return window.Progress ? Progress.get(id).level : 1; }
     function lockLabel(ch) { return ch.unlock ? ch.unlock.label : ch.heroName + ' ' + ch.level + ' 級開啟'; }
     function chapterLocked(ch) {
       if (ch.level !== undefined) return heroLevel(ch.hero) < ch.level;
       if (!ch.unlock) return false;
+      if (ch.unlock.read) {
+        const prev = mainStory.find(c => c.id === ch.unlock.read);
+        if (!prev || chapterProgress(prev).read.length < prev.sections.length) return true;
+      }
+      if (!ch.unlock.trial) return false;
       let cleared = [];
       try { cleared = JSON.parse(localStorage.getItem('jfxyl6_trials_v1') || '{}')[ch.unlock.trial]?.cleared || []; } catch (e) {}
       return ![1, 2, 3].every(n => cleared.includes(n));

@@ -154,7 +154,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主，庫房裡好刀多得是。剛才那把烏鞘的——",
+        "text": "大哥，庫房裡好刀多得是。剛才那把烏鞘的——",
         "right": false,
         "cont": true
        },
@@ -758,7 +758,7 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "樓主。",
+        "text": "哥。",
         "right": false
        },
        {
@@ -843,7 +843,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主要出遠門？",
+        "text": "大哥要出遠門？",
         "right": false
        },
        {
@@ -1049,7 +1049,7 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "……樓主剛才，一點也不怕？",
+        "text": "……哥剛才，一點也不怕？",
         "right": false
        },
        {
@@ -1736,7 +1736,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "你呢？要送樓主什麼？",
+        "text": "你呢？要送大哥什麼？",
         "right": false,
         "cont": true
        },
@@ -1819,7 +1819,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主，花姐姐讓我進城收年帳。城裡辦年貨熱鬧得很，您也一道出去走走！",
+        "text": "大哥，花姐姐讓我進城收年帳。城裡辦年貨熱鬧得很，您也一道出去走走！",
         "right": false
        },
        {
@@ -1828,14 +1828,14 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "靜詩姐姐……樓主怎麼也……",
+        "text": "靜詩姐姐……哥怎麼也……",
         "right": false,
         "cont": true
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主不去，誰付茶錢？",
+        "text": "大哥不去，誰付茶錢？",
         "right": false
        },
        {
@@ -1967,7 +1967,7 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "姐姐……這是樓主的錢。",
+        "text": "姐姐……這是哥的錢。",
         "right": false
        },
        {
@@ -3065,7 +3065,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主叫我來找你的。我叫林靜詩。",
+        "text": "大哥叫我來找你的。我叫林靜詩。",
         "right": false
        },
        {
@@ -3085,13 +3085,13 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "……樓主呢？",
+        "text": "……他呢？",
         "right": false
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主有事，分不開身。",
+        "text": "大哥有事，分不開身。",
         "right": false
        },
        {
@@ -3228,7 +3228,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "還問了樓主在哪。算兩句。",
+        "text": "還問了大哥在哪。算兩句。",
         "right": false,
         "cont": true
        },
@@ -3450,7 +3450,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主——",
+        "text": "大哥——",
         "right": false
        },
        {
@@ -3486,7 +3486,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "蘇州這時節，綢莊都上了新綢。樓主您整天悶在書房，也該——",
+        "text": "蘇州這時節，綢莊都上了新綢。大哥您整天悶在書房，也該——",
         "right": false,
         "cont": true
        },
@@ -3515,7 +3515,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主，到了那兒，我就是個跟著哥哥出門買布的小姑娘。",
+        "text": "大哥，到了那兒，我就是個跟著哥哥出門買布的小姑娘。",
         "right": false
        },
        {
@@ -3544,7 +3544,7 @@ window.StoryChars=[
        {
         "person": "zhanggui",
         "name": "掌櫃",
-        "text": "開春一場大雨，庫房漏了，泡壞了整整二十匹杭綢。帳上都記著，請樓主過目。",
+        "text": "開春一場大雨，庫房漏了，泡壞了整整二十匹杭綢。帳上都記著，請東家過目。",
         "right": false,
         "noPortrait": true
        },
@@ -3789,7 +3789,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主買的，現銀。",
+        "text": "大哥買的，現銀。",
         "right": false,
         "cont": true
        },
@@ -3937,7 +3937,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主！",
+        "text": "大哥！",
         "right": false
        },
        {
@@ -4042,7 +4042,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "就知道樓主最好了！",
+        "text": "就知道大哥最好了！",
         "right": false
        },
        {
@@ -4252,7 +4252,7 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "我就是個舞刀的！詩一句也不會！去了，只會讓樓主跟姐姐丟臉！",
+        "text": "我就是個舞刀的！詩一句也不會！去了，只會讓哥跟姐姐丟臉！",
         "right": false,
         "cont": true
        },
@@ -4272,7 +4272,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主說一起去，就是一起去！你只管坐著喝茶——誰敢笑你，姐姐一筆一筆都記著，記到他笑不出來！",
+        "text": "大哥說一起去，就是一起去！你只管坐著喝茶——誰敢笑你，姐姐一筆一筆都記著，記到他笑不出來！",
         "right": false,
         "cont": true
        },
@@ -4364,7 +4364,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "姑娘別費心了。我哥哥評詩，只會說『嗯』。",
+        "text": "姑娘別費心了。我大哥評詩，只會說『嗯』。",
         "right": false,
         "cont": true
        },
@@ -4791,7 +4791,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "我哥哥不識字，我念給他聽。",
+        "text": "我大哥不識字，我念給他聽。",
         "right": false,
         "cont": true
        },
@@ -4937,7 +4937,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主臨走前說的是『家裡交給妳』。",
+        "text": "大哥臨走前說的是『家裡交給妳』。",
         "right": false
        },
        {
@@ -5008,7 +5008,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主交代什麼了？",
+        "text": "大哥交代什麼了？",
         "right": false
        },
        {
@@ -5915,7 +5915,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "婷婷，樓主回來問起，怎麼說？",
+        "text": "婷婷，大哥回來問起，怎麼說？",
         "right": false
        },
        {
@@ -6123,14 +6123,14 @@ window.StoryChars=[
        {
         "person": "chu",
         "name": "楚流雲",
-        "text": "她剛來的時候我問過一次，樓主說，她不說，就別問！",
+        "text": "她剛來的時候我問過一次，哥說，她不說，就別問！",
         "right": false,
         "cont": true
        },
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主樓主，什麼都是樓主！",
+        "text": "大哥大哥，什麼都是大哥！",
         "right": false
        },
        {
@@ -6906,7 +6906,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主！",
+        "text": "大哥！",
         "right": false
        },
        {
@@ -7044,7 +7044,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主，您讓流雲去？那夥人是在碼頭上搶飯吃的，打起架來不要命！他打不過！",
+        "text": "大哥，您讓流雲去？那夥人是在碼頭上搶飯吃的，打起架來不要命！他打不過！",
         "right": false,
         "cont": true
        }
@@ -7239,7 +7239,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主，您到底在想什麼？",
+        "text": "大哥，您到底在想什麼？",
         "right": false
        },
        {
@@ -7593,7 +7593,7 @@ window.StoryChars=[
        {
         "person": "lin",
         "name": "林靜詩",
-        "text": "樓主。",
+        "text": "大哥。",
         "right": false
        },
        {
