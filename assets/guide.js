@@ -230,7 +230,7 @@
       function draw() {
         const l = lines[i], body = box.querySelector('.gd-body'); body.replaceChildren();
         const row = document.createElement('div'); row.className = 'gd-line' + (l.person === 'narration' ? ' gd-narration' : '');
-        if (['chu', 'lin', 'hero'].includes(l.person)) { /* 12-09 jun：樓主也放頭像 */ const img = document.createElement('img'); img.src = 'assets/avatars/' + l.person + '.png'; img.alt = ''; row.appendChild(img); }
+        if (['chu', 'lin', 'hero'].includes(l.person)) { /* 12-09 jun：樓主也放頭像 */ const img = document.createElement('img'); img.src = 'assets/avatars/' + l.person + '.webp'; img.alt = ''; row.appendChild(img); }
         const copy = document.createElement('div');
         if (l.person !== 'narration') { const n = document.createElement('div'); n.className = 'gd-name'; n.textContent = l.person === 'hero' ? '樓主' : l.speaker; copy.appendChild(n); }
         const p = document.createElement('p'); p.className = 'gd-text'; p.textContent = l.text; copy.appendChild(p);

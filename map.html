@@ -222,7 +222,7 @@ body .shell::after{content:none;display:none}
     <div class="map-viewport" role="region" aria-label="江湖地圖，可拖曳或用方向鍵移動" tabindex="0">
       <div class="world">
         <div class="landscapes" aria-hidden="true">
-          <img src="assets/world_map_v4c_try2.png" alt="" draggable="false">
+          <img src="assets/world_map_v4c_try2.webp" alt="" draggable="false">
         </div>
       </div>
       <div class="map-shade"></div>
@@ -296,21 +296,21 @@ body .shell::after{content:none;display:none}
       <path d="M11.5 12v-1.4a2.5 2.5 0 0 1 5 0V12M10 12h8v6h-8z" fill="#362b21" stroke="#fff0b1" stroke-width="1.25"/>
     </symbol>
   </defs></svg>
-  <script src="assets/guide.js?v=20261209z"></script>
-  <script src="assets/items.js?v=20261219rar"></script>
-  <script src="assets/mob_data.js?v=20261220th"></script>
+  <script src="assets/guide.js?v=20261223wp"></script>
+  <script src="assets/items.js?v=20261223wp"></script>
+  <script src="assets/mob_data.js?v=20261223cj"></script>
   <script src="assets/progress.js?v=20261219sw"></script>
   <script src="assets/wallet.js?v=20261209z"></script>
   <script src="assets/inventory.js?v=20261209z"></script>
-  <script src="assets/dispatch.js?v=20261219sw"></script>
+  <script src="assets/dispatch.js?v=20261223wp"></script>
   <script>
     (() => {
     'use strict';
     if (Guide.route(['map', 'xihu'])) return;
 
-    // 2026-12-20 jun：底圖改為 assets/world_map_v4c_try2.png（依真實經緯度＋分區放大重畫，工具 tools/worldmap_v4_projection.py），
+    // 2026-12-20 jun：底圖改為 assets/world_map_v4c_try2.webp（依真實經緯度＋分區放大重畫，工具 tools/worldmap_v4_projection.py），
     // 全部地點座標依新底圖重排（_logs/worldmap_v4/marker_positions_proposal_1220.json；邙山派與北邙峯同一地點）。各行舊註解保留作為地點由來。
-    // 2026-12-03 H5：世界底圖改為 assets/world_map_v3.png（1536×1024 的江湖古地圖）。
+    // 2026-12-03 H5：世界底圖改為 world_map_v3（舊圖，原檔只留本機）（1536×1024 的江湖古地圖）。
     // 座標一律用圖上百分比 (px,py)，載入時換算成世界像素。位置依 Codex H4 報告的目視估計，驗收後再微調。
     const MAP_ZOOM = 1.1;
     const WORLD = { width: Math.round(1536 * MAP_ZOOM), height: Math.round(1024 * MAP_ZOOM) };
@@ -329,7 +329,7 @@ body .shell::after{content:none;display:none}
       { name: '楓林港', px: 86.7, py: 59.6, stars: 0, locked: true },  // 12-16 jun：楓林港由地標改為歷練地點（錢塘江口漕運港，戰鬥在港區周邊），位置沿用 12-09 碼頭位置
       { name: '京杭官道', px: 74, py: 52.2, stars: 0, locked: true },  // 12-16 jun：應天府與杭州城之間的官道上新增歷練地點（內容未設計）
       { name: '太湖南岸', px: 81.7, py: 56.8, stars: 0, locked: true },  // 12-20 jun：原湖中央「太湖」地標與鏡月島重疊、西岸已是京杭官道，改設南岸歷練地點（內容未設計；主線第三章解鎖條件）
-      // 12-20 jun：鄱陽湖三個歷練地點（長江中游篇起點，23～29 級提案中；內容未設計，先上地圖）
+      // 12-20 jun：鄱陽湖三個歷練地點（長江中游篇起點，23～29 級）；湖口 12-22、鄱陽碼頭 12-23、昌江瓷路 12-23 已開放
       { name: '湖口', px: 61.9, py: 64.4, stars: 0, locked: true },  // 長江接鄱陽湖北口
       { name: '鄱陽碼頭', px: 65.5, py: 72.7, stars: 0, locked: true },  // 鄱陽湖東岸，鄱陽船幫總碼頭一帶
       { name: '昌江瓷路', px: 67.9, py: 65.4, stars: 0, locked: true },  // 鄱陽湖東北，昌江上游景德鎮瓷運路
@@ -393,6 +393,12 @@ body .shell::after{content:none;display:none}
     // 12-21 jun：湖口＝第十一個歷練地點（湖口渡頭／石鐘山下／江灘漁村），太湖南岸三段全破即解鎖
     let hukouCleared=[];try{hukouCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').hukou?.cleared||[];}catch(e){}
     const hukou=places.find(p=>p.name==='湖口');hukou.locked=![1,2,3].every(n=>taihuCleared.includes(n));hukou.stars=hukouCleared.length;hukou.level='23～25 級';hukou.traits=['船幫腳夫','跑船水手','湖口漁霸'];hukou.rewards=[0,0,0];hukou.stage='hukou';
+    // 12-23 jun：鄱陽碼頭＝第十二個歷練地點（米市街／米倉巷／船幫總碼頭），湖口三段全破即解鎖
+    let poyangCleared=[];try{poyangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').poyang?.cleared||[];}catch(e){}
+    const poyang=places.find(p=>p.name==='鄱陽碼頭');poyang.locked=![1,2,3].every(n=>hukouCleared.includes(n));poyang.stars=poyangCleared.length;poyang.level='25～27 級';poyang.traits=['押米船手','米行打手','護船手'];poyang.rewards=[0,0,0];poyang.stage='poyang';
+    // 12-23 jun：昌江瓷路＝第十三個歷練地點（昌江石堤／浮梁茶山／險灘縴道），鄱陽碼頭三段全破即解鎖
+    let changjiangCleared=[];try{changjiangCleared=JSON.parse(localStorage.getItem('jfxyl6_trials_v1')||'{}').changjiang?.cleared||[];}catch(e){}
+    const changjiang=places.find(p=>p.name==='昌江瓷路');changjiang.locked=![1,2,3].every(n=>poyangCleared.includes(n));changjiang.stars=changjiangCleared.length;changjiang.level='27～29 級';changjiang.traits=['護船手','縴夫','縴頭'];changjiang.rewards=[0,0,0];changjiang.stage='changjiang';
 
     const shell = document.querySelector('.shell');
     const viewport = document.querySelector('.map-viewport');
@@ -464,8 +470,8 @@ body .shell::after{content:none;display:none}
       if (width === view.width && height === view.height) return;
       stopCamera();
       // 12-09 jun：從歷練點離開回到地圖時，鏡頭停在該歷練點（網址 ?at=xihu）；其餘照舊以本樓置中
-      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道', taihu: '太湖南岸', hukou: '湖口' })[new URLSearchParams(location.search).get('at')];
-      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道', '太湖南岸', '湖口']; // 歷練地點開放順序（與 places 陣列順序不同）
+      const focus = ({ xihu: '西湖', huqiu: '虎丘', meilin: '梅林', quanzhou: '泉州', lanting: '蘭亭', hangzhou: '杭州南郊', mingzhou: '明州', fenglin: '楓林港', jinghang: '京杭官道', taihu: '太湖南岸', hukou: '湖口', poyang: '鄱陽碼頭', changjiang: '昌江瓷路' })[new URLSearchParams(location.search).get('at')];
+      const UNLOCK_ORDER = ['西湖', '虎丘', '梅林', '泉州', '蘭亭', '杭州南郊', '明州', '楓林港', '京杭官道', '太湖南岸', '湖口', '鄱陽碼頭', '昌江瓷路']; // 歷練地點開放順序（與 places 陣列順序不同）
       const latest = UNLOCK_ORDER.map(n => places.find(p => p.name === n)).reverse().find(p => p && !p.locked); // 12-09 jun：預設鏡頭停在最新開放的歷練點
       const start = (focus && [...places, ...landmarks].find(p => p.name === focus)) || latest || tower;
       const x = view.width ? camera.x + (width - view.width) / 2 : width / 2 - start.x;

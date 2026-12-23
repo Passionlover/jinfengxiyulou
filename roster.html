@@ -350,7 +350,7 @@
     .hero-name { margin:0; color:var(--paper); font:700 26px var(--serif); letter-spacing:.08em; text-shadow:none; }
     .hero-level { flex:none; margin:0; color:var(--paper); font:12px var(--serif); text-align:right; font-variant-numeric:tabular-nums; text-shadow:none; }
     .hero-level .status { display:block; width:max-content; margin:3px 0 0 auto; padding:1px 4px; font-size:10px; }
-    .hero { height:330px; padding:0; display:block; background:radial-gradient(ellipse at 50% 45%,#17110c00 8%,#17110cd9 90%),linear-gradient(#17110c44,#17110c99),url('assets/scene_mountain.jpg') center / cover; }
+    .hero { height:330px; padding:0; display:block; background:radial-gradient(ellipse at 50% 45%,#17110c00 8%,#17110cd9 90%),linear-gradient(#17110c44,#17110c99),url('assets/scene_mountain.webp') center / cover; }
     .hero::before,.hero::after { display:none; }
     .hero-image { z-index:0; display:flex; align-items:end; justify-content:center; }
     .hero-image::after { content:""; position:absolute; bottom:4px; left:28%; width:44%; height:16px; border-radius:50%; background:#09060477; filter:blur(5px); }
@@ -1100,42 +1100,42 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 
   <div class="dialog-backdrop" id="dialog" hidden><div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="dialog-actions"><button class="small-btn" id="dialog-close" type="button">關閉</button><button class="metal-btn" id="dialog-confirm" type="button" hidden>確定</button></div></div></div>
 
-  <script src="assets/guide.js?v=20261209z"></script>
+  <script src="assets/guide.js?v=20261223wp"></script>
 <script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
 <script src="assets/hero_stats.js?v=20261212mx2"></script>
-<script src="assets/portrait_crop.js?v=20261212mx2"></script>
+<script src="assets/portrait_crop.js?v=20261223wp"></script>
   <script src="assets/shards.js?v=20261212mx2"></script>
-  <script src="assets/items.js?v=20261219rar"></script><script src="assets/item_desc.js?v=20261209z"></script>
+  <script src="assets/items.js?v=20261223wp"></script><script src="assets/item_desc.js?v=20261209z"></script>
   <script src="assets/inventory.js?v=20261209z"></script>
-<script src="assets/mob_data.js?v=20261220th"></script>
+<script src="assets/mob_data.js?v=20261223cj"></script>
 <script src="assets/progress.js?v=20261219sw"></script>
 <script src="assets/wallet.js?v=20261209z"></script>
-  <script src="assets/dispatch.js?v=20261219sw"></script>
+  <script src="assets/dispatch.js?v=20261223wp"></script>
   <script src="assets/combat_stats.js?v=20261219sw"></script>
 
 <script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
   <script>
     const people = [
-      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.jpg',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
-      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.jpg',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle'},
-      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.jpg',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle'},
-      {id:'luo',name:'洛軒',school:'藥王居',weapon:'指套',portrait:'portrait_luo.jpg',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
-      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.png',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle'},
-      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.jpg',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle'},
-      {id:'chu',name:'楚流雲',school:'金風細雨樓',weapon:'刀',portrait:'portrait_chu.jpg',face:{x:50,y:22,s:2.3},attack:'風沙刀法（攻）',ultimate:'風塵歸刀',defense:'樓行身法（楚流雲版）',support:'樓憬心訣',cooldown:2,status:'idle'},
-      {id:'lin',name:'林靜詩',school:'金風細雨樓',weapon:'指套',portrait:'portrait_lin.jpg',face:{x:64,y:19,s:2.3},attack:'拈花指',ultimate:'落英點',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'},
-       {id:'qinxi',name:'秦夕',school:'純陽劍派',weapon:'劍',portrait:'portrait_qinxi.jpg',face:{x:50,y:16,s:2.3},attack:'初陽劍法（秦夕版）',ultimate:'清輝',defense:'朝陽劍陣',support:'納陽訣（秦夕版）',cooldown:2,status:'idle'},
-       {id:'lvqiu',name:'閭丘清音',school:'清虛觀',weapon:'劍',portrait:'portrait_lvqiu.jpg',face:{x:50,y:36,s:3.7},attack:'正一古書本篇（閭丘清音版）',ultimate:'松風過嶺',defense:'天一罡步',support:'正一古書著述',cooldown:2,status:'idle'},
-       {id:'tususu',name:'屠素素',school:'破軍府',weapon:'弓',portrait:'portrait_tususu.jpg',face:{x:54,y:27,s:3.0},attack:'軍弓訣（屠素素版）',ultimate:'開弓貫朔漠',defense:'穿陣步（屠素素版）',support:'定心訣（屠素素版）',cooldown:2,status:'idle'},
-       {id:'miaoqing',name:'苗青',school:'藥王居',weapon:'指套',portrait:'portrait_miaoqing.jpg',face:{x:50,y:21,s:2.4},attack:'青囊回春針（苗青版）',ultimate:'一縷探生門',defense:'懸壺身法（苗青版）',support:'岐黃養正訣（苗青版）',cooldown:1,status:'idle'},
-       {id:'yeruochen',name:'葉若塵',school:'血羅聖教',weapon:'飛刀',portrait:'portrait_yeruochen.jpg',face:{x:51,y:29,s:2.2},attack:'血袖針（葉若塵版）',ultimate:'血袖奪魂',defense:'紅羅夜影步（葉若塵版）',support:'枯榮心經（葉若塵版）',cooldown:2,status:'idle'},
-       {id:'wunian',name:'無念',school:'無相寺',weapon:'拳套',portrait:'portrait_wunian.jpg',face:{x:51,y:21,s:2.2},attack:'無相拳',ultimate:'見性擒心',defense:'渡雲身法（無念版）',support:'洗塵明心訣（無念版）',cooldown:2,status:'idle'},
-       {id:'huoxunlie',name:'火尋烈',school:'煌火宮',weapon:'刀',portrait:'portrait_huoxunlie.jpg',face:{x:58,y:16,s:2.2},attack:'燼煬刀',ultimate:'炙魂斬',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
-       {id:'muxuan',name:'穆煊',school:'煌火宮',weapon:'拳套',portrait:'portrait_muxuan.jpg',face:{x:59,y:16,s:2.2},attack:'赤焰手',ultimate:'燒骨手',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
-       {id:'yi',name:'仡驩',school:'九黎教',weapon:'鞭',portrait:'portrait_yi.jpg',face:{x:51,y:18,s:2.2},attack:'纏魂鞭法',ultimate:'鎖命鞭',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
-       {id:'mayuhuang',name:'麻羽凰',school:'九黎教',weapon:'笛',portrait:'portrait_mayuhuang.jpg',face:{x:50,y:18.5,s:2.2},attack:'喚蟲律',ultimate:'蜂湧襲',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
-       {id:'mengjin',name:'孟津',school:'邙山派',weapon:'指爪',portrait:'portrait_mengjin.jpg',face:{x:53,y:21.8,s:2.2},attack:'斷魂帖',ultimate:'鴆風引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'},
-       {id:'lifei',name:'李霏',school:'邙山派',weapon:'指爪',portrait:'portrait_lifei.jpg',face:{x:53,y:22.1,s:2.2},attack:'厭勝咒法',ultimate:'攝魄引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'}
+      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.webp',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
+      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.webp',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle'},
+      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.webp',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle'},
+      {id:'luo',name:'洛軒',school:'藥王居',weapon:'指套',portrait:'portrait_luo.webp',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
+      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.webp',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle'},
+      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.webp',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle'},
+      {id:'chu',name:'楚流雲',school:'金風細雨樓',weapon:'刀',portrait:'portrait_chu.webp',face:{x:50,y:22,s:2.3},attack:'風沙刀法（攻）',ultimate:'風塵歸刀',defense:'樓行身法（楚流雲版）',support:'樓憬心訣',cooldown:2,status:'idle'},
+      {id:'lin',name:'林靜詩',school:'金風細雨樓',weapon:'指套',portrait:'portrait_lin.webp',face:{x:64,y:19,s:2.3},attack:'拈花指',ultimate:'落英點',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'},
+       {id:'qinxi',name:'秦夕',school:'純陽劍派',weapon:'劍',portrait:'portrait_qinxi.webp',face:{x:50,y:16,s:2.3},attack:'初陽劍法（秦夕版）',ultimate:'清輝',defense:'朝陽劍陣',support:'納陽訣（秦夕版）',cooldown:2,status:'idle'},
+       {id:'lvqiu',name:'閭丘清音',school:'清虛觀',weapon:'劍',portrait:'portrait_lvqiu.webp',face:{x:50,y:36,s:3.7},attack:'正一古書本篇（閭丘清音版）',ultimate:'松風過嶺',defense:'天一罡步',support:'正一古書著述',cooldown:2,status:'idle'},
+       {id:'tususu',name:'屠素素',school:'破軍府',weapon:'弓',portrait:'portrait_tususu.webp',face:{x:54,y:27,s:3.0},attack:'軍弓訣（屠素素版）',ultimate:'開弓貫朔漠',defense:'穿陣步（屠素素版）',support:'定心訣（屠素素版）',cooldown:2,status:'idle'},
+       {id:'miaoqing',name:'苗青',school:'藥王居',weapon:'指套',portrait:'portrait_miaoqing.webp',face:{x:50,y:21,s:2.4},attack:'青囊回春針（苗青版）',ultimate:'一縷探生門',defense:'懸壺身法（苗青版）',support:'岐黃養正訣（苗青版）',cooldown:1,status:'idle'},
+       {id:'yeruochen',name:'葉若塵',school:'血羅聖教',weapon:'飛刀',portrait:'portrait_yeruochen.webp',face:{x:51,y:29,s:2.2},attack:'血袖針（葉若塵版）',ultimate:'血袖奪魂',defense:'紅羅夜影步（葉若塵版）',support:'枯榮心經（葉若塵版）',cooldown:2,status:'idle'},
+       {id:'wunian',name:'無念',school:'無相寺',weapon:'拳套',portrait:'portrait_wunian.webp',face:{x:51,y:21,s:2.2},attack:'無相拳',ultimate:'見性擒心',defense:'渡雲身法（無念版）',support:'洗塵明心訣（無念版）',cooldown:2,status:'idle'},
+       {id:'huoxunlie',name:'火尋烈',school:'煌火宮',weapon:'刀',portrait:'portrait_huoxunlie.webp',face:{x:58,y:16,s:2.2},attack:'燼煬刀',ultimate:'炙魂斬',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
+       {id:'muxuan',name:'穆煊',school:'煌火宮',weapon:'拳套',portrait:'portrait_muxuan.webp',face:{x:59,y:16,s:2.2},attack:'赤焰手',ultimate:'燒骨手',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
+       {id:'yi',name:'仡驩',school:'九黎教',weapon:'鞭',portrait:'portrait_yi.webp',face:{x:51,y:18,s:2.2},attack:'纏魂鞭法',ultimate:'鎖命鞭',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
+       {id:'mayuhuang',name:'麻羽凰',school:'九黎教',weapon:'笛',portrait:'portrait_mayuhuang.webp',face:{x:50,y:18.5,s:2.2},attack:'喚蟲律',ultimate:'蜂湧襲',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
+       {id:'mengjin',name:'孟津',school:'邙山派',weapon:'指爪',portrait:'portrait_mengjin.webp',face:{x:53,y:21.8,s:2.2},attack:'斷魂帖',ultimate:'鴆風引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'},
+       {id:'lifei',name:'李霏',school:'邙山派',weapon:'指爪',portrait:'portrait_lifei.webp',face:{x:53,y:22.1,s:2.2},attack:'厭勝咒法',ultimate:'攝魄引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'}
     ];
     people.forEach(p=>p.stats=HeroStats[p.id]);
     const statusNames={idle:'待命',commission:'委託中',training:'閉關中',locked:'戰鬥尚未開放'};
@@ -1189,7 +1189,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     const slots=['頭','手','身體','足','飾品'];
     const $=selector=>document.querySelector(selector);
     const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const portrait=p=>'assets/'+p.portrait;
+    const portrait=p=>'assets/'+p.portrait,portraitS=p=>'assets/portrait_s/'+p.portrait;/* 12-23：名冊卡改讀照 card 規範預先裁好的小圖（tools/to_webp.py 產生），不必每格載整張立繪再放大裁切 */
     let selectedPerson=0, selectedTab=0, section='roster', team=0, selection=null, toastTimer, dialogAction=null;
     // 隊伍存在瀏覽器（key：jfxyl6_teams）；戰棋頁讀第 1 隊當開場站位
     const TEAM_KEY='jfxyl6_teams',teams=(()=>{const base=Dispatch.DEFAULT_TEAMS.map(t=>Object.assign({},t));try{const saved=JSON.parse(localStorage.getItem(TEAM_KEY)||'null');if(Array.isArray(saved))return base.map((t,i)=>saved[i]&&typeof saved[i]==='object'?saved[i]:t);}catch(e){}return base;})();
@@ -1199,7 +1199,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
     function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'角色';if(next==='formation')renderFormation();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);recrop();}
     function gradeFor(p){const sum=Object.values(p.stats).reduce((a,b)=>a+b,0);return sum>=125?'絕':sum>=115?'精':sum>=105?'良':'凡';}
-    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.dataset.id=p.id;btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portrait(p)}" alt="" data-pid="${p.id}" data-spec="card"></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
+    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.dataset.id=p.id;btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portraitS(p)}" alt=""></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
     function renderDetail(){const p=people[selectedPerson],combatValues=CombatStats.summary(p.id,p.stats,p.weapon);$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪" data-pid="${p.id}" data-spec="hero">`+(p.status==='training'?`<div class="training-veil"><span class="tv-seal">閉關</span><span class="tv-line">修煉 ${escapeHtml(TRAIN[p.id]?.skill||'')}　<span data-train="${p.id}">${fmtElapsed(Date.now()-(TRAIN[p.id]?.start||Date.now()))}</span><small class="tv-gain">結束閉關可得經驗 <span data-train-exp="${p.id}">${Progress.trainExp(Date.now()-(TRAIN[p.id]?.start||Date.now())).toLocaleString()}</span></small></span></div>`:'');$('#hero-name').textContent=p.name;renderLevel(p);$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();const eqAdd=eqBonus(p);Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');const a=eqAdd[key]||0;li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]+a}${a?`<em class="eq-add">+${a}</em>`:''}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);renderBreak(p);recrop();}
     function skillRows(p){const T=SKILL_TEXT[p.id];const cur=(arr)=>arr?arr[0][1]+(arr.length>1?'（Lv30、Lv50 再解鎖新效果）':''):'效果設計中';return [['攻',p.attack,T.atk.sum],['絕',p.ultimate,T.ult.sum+'・冷卻 '+p.cooldown+' 次出手'],['輔',p.defense,cur(T.def)],['心',p.support,cur(T.aux)]];}
     // 12-19 武學等級：攻／輔／心各自有等級與經驗（Progress.martialGet），Lv30／50 依該門真實等級解鎖；絕學隨武學（攻）

@@ -29,7 +29,7 @@ function typeFor(weapon){return ROSTER_WEAPON[weapon]||null}
 const ICON_KEY={'槍':'spear','劍':'sword','刀':'blade','棍':'staff','短刃':'dagger','暗器':'dart','弓':'bow','鞭':'whip','指套':'finger','拳套':'fist','笛':'flute','頭':'head','身體':'body','足':'feet'};
 // 12-19 jun：形狀與共用底圖不同的品名，用自己的專圖（仍調該階材質色，由 build_equip_icons.py 產生）
 const ICON_OVERRIDE={'狼牙棒':'staff_t04_langya','悍匪鐵棒':'staff_t06_hanfei','鬼頭刀':'blade_t07_guitou'};
-function iconFor(name){const it=INDEX[name];if(!it)return '';if(ICON_OVERRIDE[name])return 'assets/equip/'+ICON_OVERRIDE[name]+'.png';const k=it.slot==='手'?ICON_KEY[it.type]:ICON_KEY[it.slot];if(!k)return '';const tier=Math.max(1,it.tier||0);return 'assets/equip/'+k+'_t'+String(tier).padStart(2,'0')+'.png'}
+function iconFor(name){const it=INDEX[name];if(!it)return '';if(ICON_OVERRIDE[name])return 'assets/equip/'+ICON_OVERRIDE[name]+'.webp';const k=it.slot==='手'?ICON_KEY[it.type]:ICON_KEY[it.slot];if(!k)return '';const tier=Math.max(1,it.tier||0);return 'assets/equip/'+k+'_t'+String(tier).padStart(2,'0')+'.webp'}
 // 12-19 jun：稀有度沿用 4.0 五級；用格子邊框顏色表現，古樸礦物色。凡品無色框；良品以上左上角一字角標。
 // 物品沒有 rarity 欄位＝凡品（商店品、目前所有可取得的裝備都是凡品）。
 const RARITY={'凡品':{tag:'',color:''},'良品':{tag:'良',color:'#4f7a5a'},'上品':{tag:'上',color:'#3f5d82'},'極品':{tag:'極',color:'#6e4a72'},'傳說':{tag:'傳',color:'#a8582e'}};
