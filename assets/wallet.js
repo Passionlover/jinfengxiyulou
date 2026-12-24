@@ -16,12 +16,13 @@ window.Wallet={get,spend,earn,fmt,refresh};
 })();
 
 /* 英雄帖（12-09 jun 定）：酒樓招募專用點數，招募一次 100、十次 1000。
- * 取得：歷練首勝該段 30／重打勝 10／敗 0；主線每讀完一節 50；支線每篇 100；委託 12／20／30 分鐘給 10／20／30。
- * 起始 0。存 localStorage「jfxyl6_tie」；一次性獎勵（主線各節、支線各篇）領過記在「jfxyl6_tie_claimed」，不重複給。
+ * 取得：歷練首勝該段 30／重打勝 10／敗 0；主線每讀完一節 50；委託 12／20／30 分鐘給 10／20／30。
+ * 支線人物故事只給角色碎片、不給英雄帖（12-24 jun）；其他支線類型等開發時再定。
+ * 起始 0。存 localStorage「jfxyl6_tie」；一次性獎勵（主線各節）領過記在「jfxyl6_tie_claimed」，不重複給。
  */
 (function(){
 const KEY='jfxyl6_tie',CLAIM='jfxyl6_tie_claimed';
-const RATE={battleFirst:30,battleRepeat:10,mainSection:50,sideStory:100,commission:{12:10,20:20,30:30}};
+const RATE={battleFirst:30,battleRepeat:10,mainSection:50,commission:{12:10,20:20,30:30}};
 function get(){const v=Number(localStorage.getItem(KEY));return Number.isFinite(v)?Math.max(0,v):0}
 function set(v){try{localStorage.setItem(KEY,String(Math.max(0,Math.round(v))))}catch(e){}refresh()}
 function spend(n){const v=get();if(v<n)return false;set(v-n);return true}
