@@ -7,10 +7,10 @@
 (function(){
 const BREAK_COST=[2,3,5,8,12,16,20];
 const KEY='jfxyl6_break';
-// 樣品期的起始持有量（方便看到不同狀態）；正式版改為 0
-const DEMO_SHARDS={nie:3,gu:12,wu:0,luo:6,feng:1,li:25};
+// 12-24 jun：樣品期的示範碎片歸零，新存檔每人都從 0 片開始；已寫進存檔的碎片不動
+const START_SHARDS=0;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
-function get(id){const s=load();return s[id]?{cap:s[id].cap,shards:s[id].shards}:{cap:30,shards:DEMO_SHARDS[id]||0}}
+function get(id){const s=load();return s[id]?{cap:s[id].cap,shards:s[id].shards}:{cap:30,shards:START_SHARDS}}
 function set(id,v){const s=load();s[id]={cap:v.cap,shards:v.shards};try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function add(id,n){const v=get(id);v.shards+=n;set(id,v);return v}
 function costOf(v){return v.cap>=100?null:BREAK_COST[(v.cap-30)/10]}

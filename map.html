@@ -245,7 +245,7 @@ body .shell::after{content:none;display:none}
       <section class="details" aria-labelledby="place-name" aria-hidden="true" inert>
         <div class="details-copy">
           <div class="details-heading"><h1 id="place-name"></h1><span class="difficulty"></span></div>
-          <p class="encounter-note">此地有機率觸發奇遇</p>
+          <!-- 12-24 jun：奇遇還沒做，先拿掉「此地有機率觸發奇遇」（樣式 .encounter-note 保留，做好再放回） -->
           <div class="detail-row"><span class="row-label">敵人屬性</span><span class="trait"></span><span class="trait"></span><span class="trait"></span></div>
           <div class="detail-row"><span class="row-label">推薦</span><span class="reward"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="recommendation"></span></span></div>
           <div class="detail-row">
@@ -693,6 +693,8 @@ body .shell::after{content:none;display:none}
           const lineup = Guide.defaultLineup();
           if (!Object.keys(lineup).length) { Guide.toast('預設隊伍沒有人，先去編隊'); return; }
           if (Dispatch.of(Guide.defaultTeam())) { Guide.toast('預設隊伍委託中'); return; }
+          const training = Dispatch.training(), inRetreat = Object.values(lineup).filter((id) => Guide.owns(id) && training[id]); // 12-24 jun：閉關中不能出戰（同委託）
+          if (inRetreat.length) { Guide.toast(inRetreat.map((id) => Dispatch.NAMES[id] || id).join('、') + '閉關中，不能出戰'); return; }
           let cleared = [];
           try {
             const state = JSON.parse(localStorage.getItem('jfxyl6_trials_v1') || '{}');
