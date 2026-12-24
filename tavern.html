@@ -264,7 +264,7 @@ const SKILLS={
 const {PORT}=PortraitCrop;
 function faceCrop(id){return `<img src="assets/${PORT[id]}" alt="" style="${PortraitCrop.cropStyle(id,.75,'face')}">`}
 const STAT_NAMES={str:'臂力',con:'根骨',agi:'機敏',cou:'膽識',will:'定性',wis:'悟性',spr:'靈性',app:'容貌',luk:'福緣'};
-// 100 級數值：與戰棋（tactics.html）同一組 4.0 公式；九圍不隨等級成長；不含武學加成與裝備
+// 100 級數值：與戰棋（tactics.html）同一組 4.0 公式；九圍不隨等級成長；角色與武學皆 Lv100，不含裝備與武學效果
 function lv100(c){const L=100,s=c.stats,[a,b,m]=c.kind;return {hp:Math.round(60+s.con*6+L*8),atk:Math.round((7+L)*(1+L/100)*m*(1+(s[a]+s[b])/100)),def:Math.round(L*(1+2*s.con/100)*(1+L/100)),spd:s.agi};}
 
 const people={};ROSTER.forEach(c=>people[c.id]=[c.name,PORT[c.id]]);
@@ -291,7 +291,7 @@ function openDetail(i){openSheet('角色詳情');showDetail(i)}
 function showDetail(i,tab){i=(i+N)%N;const c=ROSTER[i],v=lv100(c),T=SKILLS[c.id];tab=tab||'stats';$('sheet-title').textContent=c.name;
  const tiers=(arr)=>arr?'<ul class="tiers">'+arr.map(([lv,t,g])=>`<li><b>${lv}</b><span>${t}${g?'<i class="grow">隨武學等級提升效果強度</i>':''}</span></li>`).join('')+'</ul>':'<p class="tbd">效果設計中</p>';
  const nine=Object.keys(STAT_NAMES).map(k=>`<li><span>${STAT_NAMES[k]}</span><strong>${c.stats[k]}</strong></li>`).join('');
- const stats=`<section class="d-card"><h3>戰鬥數值<small>Lv100・不含武學與裝備加成</small></h3><ul class="d-combat"><li><span>氣血</span><strong>${v.hp}</strong></li><li><span>攻擊</span><strong>${v.atk}</strong></li><li><span>防禦</span><strong>${v.def}</strong></li><li><span>速度</span><strong>${v.spd}</strong></li></ul></section><section class="d-card"><h3>九圍<small>不隨等級成長</small></h3><ul class="d-nine">${nine}</ul></section>`;
+ const stats=`<section class="d-card"><h3>戰鬥數值<small>角色與武學皆 Lv100・不含裝備與武學效果</small></h3><ul class="d-combat"><li><span>氣血</span><strong>${v.hp}</strong></li><li><span>攻擊</span><strong>${v.atk}</strong></li><li><span>防禦</span><strong>${v.def}</strong></li><li><span>速度</span><strong>${v.spd}</strong></li></ul></section><section class="d-card"><h3>九圍<small>不隨等級成長</small></h3><ul class="d-nine">${nine}</ul></section>`;
  const skills=`<section class="d-card"><h3>武學<small>Lv100 全部解鎖</small></h3><div class="d-skill"><div class="ds-head"><i>攻</i><b>${c.atk}</b></div><p>${T.atk}</p>${T.atkT?tiers(T.atkT):''}</div><div class="d-skill"><div class="ds-head"><i>絕</i><b>${c.ult}</b><small>冷卻 ${c.cd} 次出手</small></div><p>${T.ult}</p></div><div class="d-skill"><div class="ds-head"><i>輔</i><b>${c.def}</b></div>${tiers(T.def)}</div><div class="d-skill"><div class="ds-head"><i>心</i><b>${c.aux}</b></div>${tiers(T.aux)}</div></section>`;
  const box=document.createElement('div');box.className='detail';
  box.innerHTML=`<div class="d-hero"><img src="assets/${PORT[c.id]}" alt="${c.name}立繪"><button class="d-nav prev" type="button" aria-label="上一位">‹</button><button class="d-nav next" type="button" aria-label="下一位">›</button><div class="d-name"><b>${c.name}</b><small>${c.school}・${c.weapon}</small><em>Lv100</em></div></div>

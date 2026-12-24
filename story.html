@@ -466,7 +466,7 @@ body .shell::after{content:none;display:none}
 
   <script src="assets/guide.js?v=20261223wp"></script><script src="assets/wallet.js?v=20261209z"></script>
   <script src="assets/story_main.js?v=20261223qy1"></script>
-  <script src="assets/progress.js?v=20261219sw"></script><script src="assets/shards.js?v=20261224sh"></script>
+  <script src="assets/progress.js?v=20261224ml2"></script><script src="assets/shards.js?v=20261224sh"></script>
   <script src="assets/story_chars.js?v=20261223dg4"></script>
   <script>
     const chapters = {
@@ -674,7 +674,7 @@ body .shell::after{content:none;display:none}
         sideTabButtons.forEach(b => { const on = b.dataset.tab === sideTab; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.querySelector('.dot')?.remove(); if (b.dataset.tab === 'char' && heroesAll.some(h => h.fresh)) { const d = document.createElement('i'); d.className = 'dot'; d.setAttribute('aria-label', '有未讀章節'); b.append(d); } });
         if (sideTab === 'adv') {
           const empty = document.createElement('li'); empty.className = 'side-empty';
-          empty.innerHTML = '尚無奇遇故事<small>在歷練中遇到奇遇後，故事會收錄在這裡，可以隨時重溫。</small>';
+          empty.textContent = '奇遇尚未開放'; // 12-24 jun：奇遇還沒做，先不寫「在歷練中遇到奇遇後」；做好後改回：尚無奇遇故事＋小字「在歷練中遇到奇遇後，故事會收錄在這裡，可以隨時重溫。」
           chapterList.replaceChildren(empty); listScroll.scrollTop = 0; return;
         }
         // 第一層：人物格子（有新章節未讀的排前面、加紅點）

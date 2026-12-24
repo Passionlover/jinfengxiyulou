@@ -297,11 +297,11 @@ body .shell::after{content:none;display:none}
   <script src="assets/guide.js?v=20261223wp"></script>
   <script src="assets/items.js?v=20261224lt"></script>
   <script src="assets/mob_data.js?v=20261224lt"></script>
-  <script src="assets/progress.js?v=20261219sw"></script>
+  <script src="assets/progress.js?v=20261224ml2"></script>
   <script src="assets/wallet.js?v=20261209z"></script>
   <script src="assets/inventory.js?v=20261224lt"></script>
   <script src="assets/loot.js?v=20261224lt2"></script>
-  <script src="assets/dispatch.js?v=20261223wp"></script>
+  <script src="assets/dispatch.js?v=20261224ml"></script>
   <script>
     (() => {
     'use strict';
@@ -686,15 +686,21 @@ body .shell::after{content:none;display:none}
       setSelection(null);
       centerPlace(tower);
     });
+    // 12-24 jun：預設隊伍不能出戰的原因（委託中、有人閉關）；空字串＝可以出戰。戰鬥頁開頭有同樣的檢查，會帶 blocked=1 退回這裡
+    const blockReason = () => {
+      if (Dispatch.of(Guide.defaultTeam())) return '預設隊伍委託中';
+      const training = Dispatch.training(), names = Object.values(Guide.defaultLineup()).filter((id) => Guide.owns(id) && training[id]).map((id) => Dispatch.NAMES[id] || id);
+      return names.length ? names.join('、') + '閉關中，不能出戰' : '';
+    };
+    if (new URLSearchParams(location.search).get('blocked') === '1' && blockReason()) Guide.toast(blockReason());
     document.querySelectorAll('[data-toast]').forEach((button) => {
       button.addEventListener('click', () => {
         if (button.classList.contains('depart') && selected?.stage) {
           const stage = selected.stage;
           const lineup = Guide.defaultLineup();
           if (!Object.keys(lineup).length) { Guide.toast('預設隊伍沒有人，先去編隊'); return; }
-          if (Dispatch.of(Guide.defaultTeam())) { Guide.toast('預設隊伍委託中'); return; }
-          const training = Dispatch.training(), inRetreat = Object.values(lineup).filter((id) => Guide.owns(id) && training[id]); // 12-24 jun：閉關中不能出戰（同委託）
-          if (inRetreat.length) { Guide.toast(inRetreat.map((id) => Dispatch.NAMES[id] || id).join('、') + '閉關中，不能出戰'); return; }
+          const blocked = blockReason();
+          if (blocked) { Guide.toast(blocked); return; }
           let cleared = [];
           try {
             const state = JSON.parse(localStorage.getItem('jfxyl6_trials_v1') || '{}');

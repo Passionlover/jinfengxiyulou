@@ -1,8 +1,9 @@
 /* 金風細雨樓 6.0｜角色戰鬥數值（角色頁、戰鬥頁共用）
  * 公式沿用 4.0（12-06 jun 定「照 4.0 公式」），等級讀 progress.js、裝備讀角色頁存的 jfxyl6_equip_v2：
  *   氣血 ＝ (60 ＋ 根骨×6 ＋ 等級×8) × (1 ＋ 武學氣血加成)
- *   攻擊 ＝ (7 ＋ 等級 ＋ 兵器攻擊÷2) × (1 ＋ 等級÷100) × 武學倍率 × (1 ＋ (屬性A＋屬性B)÷100)
- *   防禦 ＝ (護具防禦合計 ＋ 等級) × (1 ＋ 2×根骨÷100) × (1 ＋ 等級÷100)
+ *   攻擊 ＝ (7 ＋ 等級 ＋ 兵器攻擊÷2) × (1 ＋ 武學（攻）等級÷100) × 武學倍率 × (1 ＋ (屬性A＋屬性B)÷100)
+ *   防禦 ＝ (護具防禦合計 ＋ 等級) × (1 ＋ 2×根骨÷100) × (1 ＋ 武學（心）等級÷100)
+ *   12-24 jun：公式裡屬於武學的部分一律讀武學等級（4.0 把特殊武學、特殊內功等級直接當成角色等級；武學與角色同級時數值和改前相同）
  * 武學倍率與屬性A／B照 4.0 BASE_SKILLS（槍法 臂力＋膽識×1.5、劍法 臂力＋機敏×1.5、棍法 臂力＋定性×1.5、
  * 點穴 機敏＋悟性×1.0、刺術 機敏＋膽識×1.2 等）。移動與普攻射程不隨等級變。
  * 需要先載入 items.js、progress.js。
@@ -21,11 +22,11 @@ function equipNumbers(id,weapon){const lab=equipLabels(id,weapon);let atk=0,def=
 // 武學氣血加成（與戰鬥頁一致）：12-13 v4 聶寒、楚流雲的氣血加成拿掉；無心、無念 武學（心）30 級起 10%；火尋烈、穆煊 踏火步（武學（輔）Lv1）15%；隨該欄武學等級微增（傳入的等級：無心／無念＝心、火尋烈／穆煊＝輔）
 function hpBonus(id,martialLv){const lv=martialLv||1;if((id==='wu'||id==='wunian'||id==='mengjin'||id==='lifei')&&lv>=30)return .1*(1+lv/200);if(id==='huoxunlie'||id==='muxuan')return .15*(1+lv/200);return 0}
 function maxHp(id,level,stats,martialLv){return Math.round((60+stats.con*6+level*8)*(1+hpBonus(id,martialLv)))}
-function attack(id,level,stats,weaponAtk){const [a,b,m]=BASE_SKILLS[SKILL[id]];return (7+level+(weaponAtk||0)/2)*(1+level/100)*m*(1+(stats[a]+stats[b])/100)}
-function defense(level,stats,armorDef){return ((armorDef||0)+level)*(1+2*stats.con/100)*(1+level/100)}
+function attack(id,level,stats,weaponAtk,martialLv){const [a,b,m]=BASE_SKILLS[SKILL[id]];return (7+level+(weaponAtk||0)/2)*(1+martialLv/100)*m*(1+(stats[a]+stats[b])/100)}
+function defense(level,stats,armorDef,martialLv){return ((armorDef||0)+level)*(1+2*stats.con/100)*(1+martialLv/100)}
 // 角色頁用：回傳 [氣血, 攻擊, 防禦, 移動, 普攻射程]（攻擊防禦四捨五入顯示）
 // 12-19：氣血加成讀存檔裡的真實武學等級（火尋烈／穆煊＝輔，其餘＝心）
 function hpMartialLv(id){if(!Progress.martialGet)return 1;return Progress.martialGet(id,id==='huoxunlie'||id==='muxuan'?'def':'aux').level}
-function summary(id,stats,weapon){const lv=Progress.get(id).level,eq=equipNumbers(id,weapon),mr=MOVE_RANGE[id]||[1,1];return [maxHp(id,lv,stats,hpMartialLv(id)),Math.round(attack(id,lv,stats,eq.atk)),Math.round(defense(lv,stats,eq.def)),mr[0],mr[1]]}
+function summary(id,stats,weapon){const lv=Progress.get(id).level,eq=equipNumbers(id,weapon),mr=MOVE_RANGE[id]||[1,1];return [maxHp(id,lv,stats,hpMartialLv(id)),Math.round(attack(id,lv,stats,eq.atk,Progress.martialGet(id,'atk').level)),Math.round(defense(lv,stats,eq.def,Progress.martialGet(id,'aux').level)),mr[0],mr[1]]}
 window.CombatStats={BASE_SKILLS,SKILL,WEAPON,equipBase,equipLabels,equipNumbers,hpBonus,maxHp,attack,defense,summary};
 })();
