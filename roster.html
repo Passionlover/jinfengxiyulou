@@ -1027,6 +1027,32 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 .candidate-list::-webkit-scrollbar{width:4px}.candidate-list::-webkit-scrollbar-thumb{background:#8b6b46;border-radius:2px}.candidate-list::-webkit-scrollbar-track{background:#17110c}
 .candidate-list .candidate{touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .candidate-list .candidate.drag-armed{outline:2px solid #e9dcc0;outline-offset:-2px;transform:scale(1.05);z-index:3}
+/* 12-24 jun：名冊排序選單、篩選面板 */
+.roster-toolbar{position:relative;z-index:4}
+.roster-toolbar .tool-btn.on{border-color:var(--gold-lt);color:#fff3d2;background:linear-gradient(180deg,#ffffff1c,#0000 45%,#0006),#5a3a26;box-shadow:inset 0 1px #ffffff3a,inset 0 0 0 1px #cdb77f66,0 2px 3px #000b}
+.sort-menu{position:absolute;z-index:5;right:9px;top:calc(100% - 4px);width:172px;padding:5px;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(180deg,#ffffff10,#0000 30%,#0008),linear-gradient(#0c1013ea,#0c1013ea),var(--b-brick);background-size:auto,auto,220px;box-shadow:0 10px 26px #000d,inset 0 0 0 2px #0a0d0f}
+.sort-menu[hidden],.filter-veil[hidden]{display:none}
+.sort-menu button{position:relative;display:block;width:100%;min-height:42px;padding:0 10px 0 30px;border:0;border-bottom:1px solid #a58b5533;background:none;color:#b9b4a6;font:700 14px var(--serif);text-align:left;letter-spacing:.06em}
+.sort-menu button:last-child{border-bottom:0}
+.sort-menu button[aria-checked="true"]{color:#efe3c6;background:linear-gradient(90deg,#a58b5530,#0000)}
+.sort-menu button[aria-checked="true"]::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--gold-lt);transform:rotate(45deg)}
+.filter-veil{position:absolute;z-index:22;inset:0;display:flex;align-items:flex-end;background:#0009;animation:veil-in .18s ease-out}
+.filter-sheet{width:100%;max-height:86%;display:flex;flex-direction:column;border-top:1px solid var(--gold);background:linear-gradient(180deg,#ffffff10,#0000 22%,#0008),linear-gradient(#0c1013ea,#0c1013ea),var(--b-brick);background-size:auto,auto,220px;box-shadow:0 -10px 30px #000d,inset 0 0 0 3px #0a0d0f,inset 0 0 0 4px #a58b5544;animation:sheet-in .22s ease-out}
+.filter-sheet h2{flex:none;margin:0;padding:11px 40px;text-align:center;letter-spacing:.35em;text-indent:.35em;color:#2a1a0c;font:700 17px var(--serif);background:var(--i-roller) 8px center/9px 100% no-repeat,var(--i-roller) calc(100% - 8px) center/9px 100% no-repeat,var(--i-paper) center/cover;border-bottom:1px solid #3a2a18}
+.filter-body{flex:1;min-height:0;overflow:hidden auto;padding:4px 16px 8px}
+.filter-group{margin:0;padding:10px 0 12px;border:0;border-bottom:1px solid #a58b5533}
+.filter-group:last-child{border-bottom:0}
+.filter-group h3{margin:0 0 8px;color:var(--gold-lt);font:700 13px var(--serif);letter-spacing:.12em}
+.filter-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.filter-chips button{min-height:40px;padding:0 4px;border:1px solid #6d6046;border-radius:3px;background:linear-gradient(180deg,#ffffff12,#0000 40%,#0008),#1a1c1c;color:#b9b4a6;font:700 14px var(--serif);white-space:nowrap}
+.filter-chips button[aria-pressed="true"]{border-color:var(--gold-lt);background:linear-gradient(180deg,#ffffff1c,#0000 45%,#0006),#5a3a26;color:#fff3d2;box-shadow:inset 0 0 0 1px #cdb77f66}
+.filter-actions{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #a58b5544}
+.filter-actions button{min-height:44px;font:700 15px var(--serif)}
+.filter-actions .small-btn{justify-content:center;background:linear-gradient(#000a,#000c),var(--b-tile);background-size:auto,220px;border:1px solid #7d8488;border-bottom:2px solid #000;box-shadow:inset 0 1px #ffffff2a,0 2px 3px #000b;color:#e8e2d2}
+.roster-list .roster-empty{grid-column:1/-1;padding:56px 12px;text-align:center;color:#b9b4a6;font-size:14px;line-height:1.8;white-space:pre-line}
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+@keyframes sheet-in{from{transform:translateY(28px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.filter-veil,.filter-sheet{animation:none}}
 </style>
 </head>
 <body>
@@ -1065,7 +1091,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     </header>
 
     <section class="screen list-screen" id="roster-screen" aria-label="角色名冊">
-      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span id="roster-count">角色</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div></div>
+      <div class="roster-toolbar"><div class="roster-count"><svg aria-hidden="true"><use href="#i-people"/></svg><span id="roster-count">角色</span></div><div class="roster-tools"><button class="metal-btn formation-cta" id="open-formation" type="button"><svg aria-hidden="true"><use href="#i-formation"/></svg>編隊</button><button class="tool-btn" id="roster-sort" type="button" aria-haspopup="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-sort"/></svg>排序</button><button class="tool-btn" id="roster-filter" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-flow"/></svg>篩選</button></div><div class="sort-menu" id="sort-menu" role="menu" aria-label="排序方式" hidden></div></div>
       <div class="scroller list-scroll" id="list-scroll" tabindex="0" role="region" aria-label="名冊列表"><ul class="roster-list" id="roster-list"></ul></div>
     </section>
 
@@ -1095,6 +1121,7 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
       <a class="nav-btn" href="shop.html"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>商店</span></a>
       <a class="nav-btn" href="settings.html"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>設置</span></a>
     </nav>
+    <div class="filter-veil" id="filter-veil" hidden><div class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-title"><h2 id="filter-title">篩選</h2><div class="filter-body" id="filter-body"></div><div class="filter-actions"><button class="small-btn" id="filter-clear" type="button">清除</button><button class="metal-btn" id="filter-apply" type="button">確定</button></div></div></div>
     <div class="toast" id="toast" role="status" aria-atomic="true"></div>
   </main>
 
@@ -1115,27 +1142,27 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
 
 <script>if(window.Guide&&Guide.active()){const fromXihu=new URLSearchParams(location.search).get('from')==='xihu';if(Guide.route(fromXihu?['formation','equip','xihu']:['formation','equip'])){}}</script>
   <script>
-    const people = [
-      {id:'nie',name:'聶寒',school:'破軍府',weapon:'槍',portrait:'portrait_nie.webp',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
-      {id:'gu',name:'顧曉陽',school:'純陽劍派',weapon:'劍',portrait:'portrait_gu.webp',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle'},
-      {id:'wu',name:'無心',school:'無相寺',weapon:'棍',portrait:'portrait_wuxin.webp',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle'},
-      {id:'luo',name:'洛軒',school:'藥王居',weapon:'指套',portrait:'portrait_luo.webp',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
-      {id:'feng',name:'封玄',school:'清虛觀',weapon:'劍',portrait:'portrait_fengxuan.webp',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle'},
-      {id:'li',name:'厲雨',school:'血羅聖教',weapon:'短刃',portrait:'portrait_liyu.webp',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle'},
-      {id:'chu',name:'楚流雲',school:'金風細雨樓',weapon:'刀',portrait:'portrait_chu.webp',face:{x:50,y:22,s:2.3},attack:'風沙刀法',ultimate:'風塵歸刀',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'},
-      {id:'lin',name:'林靜詩',school:'金風細雨樓',weapon:'指套',portrait:'portrait_lin.webp',face:{x:64,y:19,s:2.3},attack:'拈花指',ultimate:'落英點',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'},
-       {id:'qinxi',name:'秦夕',school:'純陽劍派',weapon:'劍',portrait:'portrait_qinxi.webp',face:{x:50,y:16,s:2.3},attack:'初陽劍法',ultimate:'清輝',defense:'朝陽劍陣',support:'納陽訣',cooldown:2,status:'idle'},
-       {id:'lvqiu',name:'閭丘清音',school:'清虛觀',weapon:'劍',portrait:'portrait_lvqiu.webp',face:{x:50,y:36,s:3.7},attack:'正一古書本篇',ultimate:'松風過嶺',defense:'天一罡步',support:'正一古書著述',cooldown:2,status:'idle'},
-       {id:'tususu',name:'屠素素',school:'破軍府',weapon:'弓',portrait:'portrait_tususu.webp',face:{x:54,y:27,s:3.0},attack:'軍弓訣',ultimate:'開弓貫朔漠',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
-       {id:'miaoqing',name:'苗青',school:'藥王居',weapon:'指套',portrait:'portrait_miaoqing.webp',face:{x:50,y:21,s:2.4},attack:'青囊回春針',ultimate:'一縷探生門',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
-       {id:'yeruochen',name:'葉若塵',school:'血羅聖教',weapon:'飛刀',portrait:'portrait_yeruochen.webp',face:{x:51,y:29,s:2.2},attack:'血袖針',ultimate:'血袖奪魂',defense:'紅羅夜影步',support:'枯榮心經',cooldown:2,status:'idle'},
-       {id:'wunian',name:'無念',school:'無相寺',weapon:'拳套',portrait:'portrait_wunian.webp',face:{x:51,y:21,s:2.2},attack:'無相拳',ultimate:'見性擒心',defense:'渡雲身法',support:'洗塵明心訣',cooldown:2,status:'idle'},
-       {id:'huoxunlie',name:'火尋烈',school:'煌火宮',weapon:'刀',portrait:'portrait_huoxunlie.webp',face:{x:58,y:16,s:2.2},attack:'燼煬刀',ultimate:'炙魂斬',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
-       {id:'muxuan',name:'穆煊',school:'煌火宮',weapon:'拳套',portrait:'portrait_muxuan.webp',face:{x:59,y:16,s:2.2},attack:'赤焰手',ultimate:'燒骨手',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
-       {id:'yi',name:'仡驩',school:'九黎教',weapon:'鞭',portrait:'portrait_yi.webp',face:{x:51,y:18,s:2.2},attack:'纏魂鞭法',ultimate:'鎖命鞭',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
-       {id:'mayuhuang',name:'麻羽凰',school:'九黎教',weapon:'笛',portrait:'portrait_mayuhuang.webp',face:{x:50,y:18.5,s:2.2},attack:'喚蟲律',ultimate:'蜂湧襲',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
-       {id:'mengjin',name:'孟津',school:'邙山派',weapon:'指爪',portrait:'portrait_mengjin.webp',face:{x:53,y:21.8,s:2.2},attack:'斷魂帖',ultimate:'鴆風引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'},
-       {id:'lifei',name:'李霏',school:'邙山派',weapon:'指爪',portrait:'portrait_lifei.webp',face:{x:53,y:22.1,s:2.2},attack:'厭勝咒法',ultimate:'攝魄引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'}
+    const people = [ // pos＝站位（篩選用；分組同強度評等 tools/sim/strength_sim.cjs，新角色要一起填）
+      {id:'nie',name:'聶寒',school:'破軍府',pos:'前排',weapon:'槍',portrait:'portrait_nie.webp',face:{x:50,y:30,s:2.3},attack:'軍槍訣',ultimate:'摧鋒裂軍陣',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
+      {id:'gu',name:'顧曉陽',school:'純陽劍派',pos:'前排',weapon:'劍',portrait:'portrait_gu.webp',face:{x:50,y:24,s:2.1},attack:'初陽劍法',ultimate:'引光',defense:'逐光身法',support:'納陽訣',cooldown:3,status:'idle'},
+      {id:'wu',name:'無心',school:'無相寺',pos:'前排',weapon:'棍',portrait:'portrait_wuxin.webp',face:{x:50,y:0,s:1.7},attack:'伏虎棍法',ultimate:'杖印山河',defense:'渡雲身法',support:'洗塵明心訣',cooldown:3,status:'idle'},
+      {id:'luo',name:'洛軒',school:'藥王居',pos:'補師',weapon:'指套',portrait:'portrait_luo.webp',face:{x:50,y:27,s:2.1},attack:'青囊回春針',ultimate:'青囊定脈息',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
+      {id:'feng',name:'封玄',school:'清虛觀',pos:'中後排',weapon:'劍',portrait:'portrait_fengxuan.webp',face:{x:50,y:42,s:2.3},attack:'正一古書本篇',ultimate:'枯木迎霜',defense:'天一罡步',support:'正一古書著述',cooldown:3,status:'idle'},
+      {id:'li',name:'厲雨',school:'血羅聖教',pos:'中後排',weapon:'短刃',portrait:'portrait_liyu.webp',face:{x:51,y:29,s:2.1},attack:'紅羅血刃',ultimate:'夜影噬心',defense:'紅羅夜影步',support:'蝕骨毒經',cooldown:2,status:'idle'},
+      {id:'chu',name:'楚流雲',school:'金風細雨樓',pos:'前排',weapon:'刀',portrait:'portrait_chu.webp',face:{x:50,y:22,s:2.3},attack:'風沙刀法',ultimate:'風塵歸刀',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'},
+      {id:'lin',name:'林靜詩',school:'金風細雨樓',pos:'前排',weapon:'指套',portrait:'portrait_lin.webp',face:{x:64,y:19,s:2.3},attack:'拈花指',ultimate:'落英點',defense:'樓行身法',support:'樓憬心訣',cooldown:2,status:'idle'},
+       {id:'qinxi',name:'秦夕',school:'純陽劍派',pos:'中後排',weapon:'劍',portrait:'portrait_qinxi.webp',face:{x:50,y:16,s:2.3},attack:'初陽劍法',ultimate:'清輝',defense:'朝陽劍陣',support:'納陽訣',cooldown:2,status:'idle'},
+       {id:'lvqiu',name:'閭丘清音',school:'清虛觀',pos:'中後排',weapon:'劍',portrait:'portrait_lvqiu.webp',face:{x:50,y:36,s:3.7},attack:'正一古書本篇',ultimate:'松風過嶺',defense:'天一罡步',support:'正一古書著述',cooldown:2,status:'idle'},
+       {id:'tususu',name:'屠素素',school:'破軍府',pos:'中後排',weapon:'弓',portrait:'portrait_tususu.webp',face:{x:54,y:27,s:3.0},attack:'軍弓訣',ultimate:'開弓貫朔漠',defense:'穿陣步',support:'定心訣',cooldown:2,status:'idle'},
+       {id:'miaoqing',name:'苗青',school:'藥王居',pos:'補師',weapon:'指套',portrait:'portrait_miaoqing.webp',face:{x:50,y:21,s:2.4},attack:'青囊回春針',ultimate:'一縷探生門',defense:'懸壺身法',support:'岐黃養正訣',cooldown:1,status:'idle'},
+       {id:'yeruochen',name:'葉若塵',school:'血羅聖教',pos:'中後排',weapon:'飛刀',portrait:'portrait_yeruochen.webp',face:{x:51,y:29,s:2.2},attack:'血袖針',ultimate:'血袖奪魂',defense:'紅羅夜影步',support:'枯榮心經',cooldown:2,status:'idle'},
+       {id:'wunian',name:'無念',school:'無相寺',pos:'前排',weapon:'拳套',portrait:'portrait_wunian.webp',face:{x:51,y:21,s:2.2},attack:'無相拳',ultimate:'見性擒心',defense:'渡雲身法',support:'洗塵明心訣',cooldown:2,status:'idle'},
+       {id:'huoxunlie',name:'火尋烈',school:'煌火宮',pos:'前排',weapon:'刀',portrait:'portrait_huoxunlie.webp',face:{x:58,y:16,s:2.2},attack:'燼煬刀',ultimate:'炙魂斬',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
+       {id:'muxuan',name:'穆煊',school:'煌火宮',pos:'前排',weapon:'拳套',portrait:'portrait_muxuan.webp',face:{x:59,y:16,s:2.2},attack:'赤焰手',ultimate:'燒骨手',defense:'踏火步',support:'煅脈心經',cooldown:2,status:'idle'},
+       {id:'yi',name:'仡驩',school:'九黎教',pos:'中後排',weapon:'鞭',portrait:'portrait_yi.webp',face:{x:51,y:18,s:2.2},attack:'纏魂鞭法',ultimate:'鎖命鞭',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
+       {id:'mayuhuang',name:'麻羽凰',school:'九黎教',pos:'中後排',weapon:'笛',portrait:'portrait_mayuhuang.webp',face:{x:50,y:18.5,s:2.2},attack:'喚蟲律',ultimate:'蜂湧襲',defense:'赤練游身步',support:'辨骨經',cooldown:2,status:'idle'},
+       {id:'mengjin',name:'孟津',school:'邙山派',pos:'前排',weapon:'指爪',portrait:'portrait_mengjin.webp',face:{x:53,y:21.8,s:2.2},attack:'斷魂帖',ultimate:'鴆風引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'},
+       {id:'lifei',name:'李霏',school:'邙山派',pos:'中後排',weapon:'指爪',portrait:'portrait_lifei.webp',face:{x:53,y:22.1,s:2.2},attack:'厭勝咒法',ultimate:'攝魄引',defense:'遊魂身法',support:'陰魂訣',cooldown:2,status:'idle'}
     ];
     people.forEach(p=>p.stats=HeroStats[p.id]);
     const statusNames={idle:'待命',commission:'委託中',training:'閉關中',locked:'戰鬥尚未開放'};
@@ -1199,7 +1226,31 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
     function showSection(next){section=next;$('#roster-screen').hidden=next!=='roster';$('#detail-screen').hidden=next!=='detail';$('#formation-screen').hidden=next!=='formation';$('#screen-title').textContent=next==='formation'?'編隊':'角色';if(next==='formation')renderFormation();const hash=next==='formation'?'#formation':next==='detail'?(selectedTab===1?'#detail-skills':selectedTab===2?'#detail-breakthrough':'#detail'):'';history.replaceState(null,'',location.pathname+location.search+hash);recrop();}
     function gradeFor(p){const sum=Object.values(p.stats).reduce((a,b)=>a+b,0);return sum>=125?'絕':sum>=115?'精':sum>=105?'良':'凡';}
-    function renderRoster(){const list=$('#roster-list');list.replaceChildren();people.filter(p=>Guide.owns(p.id)).forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.dataset.id=p.id;btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portraitS(p)}" alt=""></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
+    // 12-24 jun：名冊排序（記住上次的選擇）與篩選（同類可複選、不同類要同時符合；離開本頁就清掉）
+    const SORT_KEY='jfxyl6_roster_sort',SORTS=[['level','等級高到低'],['break','可突破的在前'],['school','門派'],['owned','取得順序']];
+    const SCHOOL_ORDER=['金風細雨樓','純陽劍派','清虛觀','破軍府','無相寺','聽學書院','藥王居','鏡月島','煌火宮','血羅聖教','九黎教','邙山派'];
+    const schoolRank=p=>{const i=SCHOOL_ORDER.indexOf(p.school);return i<0?SCHOOL_ORDER.length:i;};
+    const FILTER_GROUPS=[['pos','站位'],['school','門派'],['status','狀態']],noFilter=()=>({pos:[],school:[],status:[]});
+    let sortBy=(()=>{let v=null;try{v=localStorage.getItem(SORT_KEY);}catch(e){}return SORTS.some(s=>s[0]===v)?v:'level';})(),filters=noFilter(),draft=noFilter(),viewIds=null;
+    const ownedPeople=()=>Guide.owned().map(id=>people.find(p=>p.id===id)).filter(Boolean);// 依取得順序
+    const matches=(p,f)=>FILTER_GROUPS.every(([k])=>!f[k].length||f[k].includes(p[k]));
+    const filterOn=f=>FILTER_GROUPS.some(([k])=>f[k].length);
+    // 還缺幾片才能突破（自己的碎片不夠時可用萬用碎片補，和突破按鈕同一個判斷）；已達最高＝不能突破
+    function breakState(p){const b=brkOf(p),cost=Shards.costOf(b),gap=cost===null?Infinity:Math.max(0,cost-b.shards);return {gap,can:gap<=Shards.wild()};}
+    function rosterView(){const rows=ownedPeople().filter(p=>matches(p,filters)).map((p,i)=>({p,i,lv:Progress.get(p.id).level,brk:breakState(p)})),byLevel=(a,b)=>b.lv-a.lv||a.i-b.i;
+      const cmp={level:byLevel,owned:(a,b)=>a.i-b.i,school:(a,b)=>schoolRank(a.p)-schoolRank(b.p)||byLevel(a,b),break:(a,b)=>b.brk.can-a.brk.can||(a.brk.can?a.brk.gap-b.brk.gap:0)||byLevel(a,b)}[sortBy];
+      return rows.sort(cmp).map(r=>r.p);}
+    function renderSortMenu(){const box=$('#sort-menu');box.replaceChildren(...SORTS.map(([k,label])=>{const b=make('button','',label);b.type='button';b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',String(k===sortBy));b.addEventListener('click',()=>{sortBy=k;try{localStorage.setItem(SORT_KEY,k);}catch(e){}toggleSort(false);renderRoster();$('#list-scroll').scrollTop=0;if(k==='break'){const n=rosterView().filter(p=>breakState(p).can).length;toast(n?n+' 人可以突破，排在最前面':'目前沒有人可以突破');}});return b;}));}
+    function toggleSort(open){if(open)renderSortMenu();$('#sort-menu').hidden=!open;$('#roster-sort').setAttribute('aria-expanded',String(open));}
+    function renderFilter(){const mine=ownedPeople(),options={pos:['前排','中後排','補師'],school:[...new Set([...mine].sort((a,b)=>schoolRank(a)-schoolRank(b)).map(p=>p.school))],status:['idle','commission','training']};
+      $('#filter-body').replaceChildren(...FILTER_GROUPS.map(([k,title])=>{const group=make('section','filter-group'),chips=make('div','filter-chips');group.append(make('h3','',title),chips);
+        options[k].forEach(v=>{const b=make('button','',k==='status'?statusNames[v]:v);b.type='button';b.setAttribute('aria-pressed',String(draft[k].includes(v)));b.addEventListener('click',()=>{draft[k]=draft[k].includes(v)?draft[k].filter(x=>x!==v):[...draft[k],v];b.setAttribute('aria-pressed',String(draft[k].includes(v)));renderFilterCount();});chips.append(b);});return group;}));renderFilterCount();}
+    function renderFilterCount(){$('#filter-apply').textContent=filterOn(draft)?'確定（'+ownedPeople().filter(p=>matches(p,draft)).length+' 人）':'確定';}
+    function openFilter(){toggleSort(false);draft=JSON.parse(JSON.stringify(filters));renderFilter();$('#filter-veil').hidden=false;$('#filter-body').scrollTop=0;$('#filter-apply').focus({preventScroll:true});}
+    function closeFilter(){$('#filter-veil').hidden=true;$('#roster-filter').focus({preventScroll:true});}
+    // 詳情左右切換跟著點進來時的名冊順序走（停在詳情時突破、閉關不會讓順序跳動）
+    function stepPerson(d){const ids=(viewIds||rosterView().map(p=>people.indexOf(p)));if(!ids.length)return;const at=ids.indexOf(selectedPerson);selectedPerson=ids[at<0?(d>0?0:ids.length-1):(at+d+ids.length)%ids.length];renderDetail();selectTab(0);}
+    function renderRoster(){const list=$('#roster-list'),view=rosterView(),ids=view.map(p=>people.indexOf(p)),on=filterOn(filters);list.replaceChildren();$('#roster-count').textContent=on?'符合 '+view.length+'／'+ownedPeople().length:'角色 '+ownedPeople().length+'／'+people.length;$('#roster-filter').classList.toggle('on',on);if(!view.length)list.append(make('li','roster-empty','沒有符合條件的角色\n按「篩選」可以調整或清除條件'));view.forEach((p)=>{const i=people.indexOf(p),li=make('li');const grade=gradeFor(p),btn=make('button','roster-card grade-'+grade+(p.status==='training'?' training':''));btn.type='button';btn.dataset.id=p.id;btn.setAttribute('aria-label',p.name+'，'+p.school+'，Lv'+Progress.get(p.id).level+'，等級上限 '+brkOf(p).cap+'，'+statusNames[p.status]);btn.innerHTML=`<span class="portrait-frame"><img src="${portraitS(p)}" alt=""></span><span class="grade-corner" title="品階：${grade}" aria-hidden="true">${'★'.repeat({凡:1,良:2,精:3,絕:4}[grade])}</span><span class="roster-info"><strong class="roster-name">${p.name}</strong><span class="level">Lv${Progress.get(p.id).level}</span></span>${p.status==='training'?'<span class="training-stamp" aria-hidden="true">修煉中</span>':''}`;btn.addEventListener('click',()=>{viewIds=ids;selectedPerson=i;selectTab(0);renderDetail();showSection('detail');});li.append(btn);list.append(li);});recrop();}
     function renderDetail(){const p=people[selectedPerson],combatValues=CombatStats.summary(p.id,p.stats,p.weapon);$('#hero-image').innerHTML=`<img src="${portrait(p)}" alt="${p.name}立繪" data-pid="${p.id}" data-spec="hero">`+(p.status==='training'?`<div class="training-veil"><span class="tv-seal">閉關</span><span class="tv-line">修煉 ${escapeHtml(TRAIN[p.id]?.skill||'')}　<span data-train="${p.id}">${fmtElapsed(Date.now()-(TRAIN[p.id]?.start||Date.now()))}</span><small class="tv-gain">結束閉關可得經驗 <span data-train-exp="${p.id}">${Progress.trainExp(Date.now()-(TRAIN[p.id]?.start||Date.now())).toLocaleString()}</span></small></span></div>`:'');$('#hero-name').textContent=p.name;renderLevel(p);$('#hero-school').textContent=p.school+'・'+p.weapon;setStatus($('#detail-status'),p.status);$('#hero-hp').textContent=combatValues[0];$('#hp-fill').style.width='100%';const combat=$('#combat-grid');combat.replaceChildren();['氣血','攻擊','防禦','移動','普攻射程'].forEach((label,i)=>{const li=make('li');li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','⚔','◇','➤','◎'][i]}</span><span>${label}</span><strong>${combatValues[i]}</strong>`;combat.append(li);});const stats=$('#stat-grid');stats.replaceChildren();const eqAdd=eqBonus(p);Object.entries(statNames).forEach(([key,label],i)=>{const li=make('li');const a=eqAdd[key]||0;li.innerHTML=`<span class="stat-icon" aria-hidden="true">${['◆','◇','➤','✦','◎','◈','✧','○','☼'][i]}</span><span>${label}</span><strong>${p.stats[key]+a}${a?`<em class="eq-add">+${a}</em>`:''}</strong>`;stats.append(li);});renderSkills(p);renderEquipment(p);renderBreak(p);recrop();}
     function skillRows(p){const T=SKILL_TEXT[p.id];const cur=(arr)=>arr?arr[0][1]+(arr.length>1?'（Lv30、Lv50 再解鎖新效果）':''):'效果設計中';return [['攻',p.attack,T.atk.sum],['絕',p.ultimate,T.ult.sum+'・冷卻 '+p.cooldown+' 次出手'],['輔',p.defense,cur(T.def)],['心',p.support,cur(T.aux)]];}
     // 12-19 武學等級：攻／輔／心各自有等級與經驗（Progress.martialGet），Lv30／50 依該門真實等級解鎖；絕學隨武學（攻）
@@ -1250,16 +1301,22 @@ body .topbar::after{height:12px!important;background-size:auto 12px!important}
     function dragEnd(event){if(!drag||event.pointerId!==drag.pointerId)return;clearTimeout(drag.timer);drag.button.classList.remove('drag-armed');document.removeEventListener('pointermove',dragMove);document.removeEventListener('pointerup',dragEnd);document.removeEventListener('pointercancel',dragEnd);if(drag.active){const hit=document.elementFromPoint(event.clientX,event.clientY);const target=hit?.closest('.formation-cell,#candidate-list,#remove-person');if(target){const destination=target.classList.contains('formation-cell')?{type:'cell',index:Number(target.dataset.index)}:{type:'remove'};movePerson(drag.source,destination);}const oldButton=drag.button;oldButton.addEventListener('click',event=>{event.stopImmediatePropagation();event.preventDefault();},{capture:true,once:true});drag.ghost?.remove();selection=null;renderFormation();}document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));drag=null;}
     setInterval(()=>{document.querySelectorAll('[data-train]').forEach(el=>{const t=TRAIN[el.dataset.train];if(t)el.textContent=fmtElapsed(Date.now()-t.start);});document.querySelectorAll('[data-train-exp]').forEach(el=>{const t=TRAIN[el.dataset.trainExp];if(t)el.textContent=Progress.trainExp(Date.now()-t.start).toLocaleString();});},1000);
     const START_HASH=location.hash; // 12-09 修：showSection('roster') 會清掉網址 hash，先記下來
-    renderRoster();selectTab(0);showSection('roster');$('#roster-count')&&($('#roster-count').textContent='角色 '+people.filter(p=>Guide.owns(p.id)).length+'／'+people.length);
+    renderRoster();selectTab(0);showSection('roster');
     if(START_HASH==='#formation')showSection('formation');
     if(START_HASH.startsWith('#detail')){selectedPerson=0;renderDetail();showSection('detail');selectTab(START_HASH==='#detail-skills'?1:START_HASH==='#detail-breakthrough'?2:0);}
     $('#open-formation').addEventListener('click',()=>showSection('formation'));
-    $('#roster-sort').addEventListener('click',()=>toast('排序功能準備中'));
-    $('#roster-filter').addEventListener('click',()=>toast('篩選功能準備中'));
+    $('#roster-sort').addEventListener('click',()=>toggleSort($('#sort-menu').hidden));
+    document.addEventListener('pointerdown',event=>{if(!$('#sort-menu').hidden&&!event.target.closest?.('#sort-menu,#roster-sort'))toggleSort(false);});
+    $('#roster-filter').addEventListener('click',openFilter);
+    $('#filter-clear').addEventListener('click',()=>{draft=noFilter();renderFilter();});
+    $('#filter-apply').addEventListener('click',()=>{filters=draft;closeFilter();renderRoster();$('#list-scroll').scrollTop=0;});
+    $('#filter-veil').addEventListener('click',event=>{if(event.target===$('#filter-veil'))closeFilter();});
+    document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(!$('#sort-menu').hidden)toggleSort(false);if(!$('#filter-veil').hidden)closeFilter();});
+    window.addEventListener('pageshow',event=>{if(event.persisted&&filterOn(filters)){filters=noFilter();renderRoster();}});
     $('#back-to-roster').addEventListener('click',()=>showSection('roster'));
     $('#roster-nav').addEventListener('click',event=>{if(section!=='roster'){event.preventDefault();showSection('roster');}});
-    $('#prev-person').addEventListener('click',()=>{const ids=people.map((p,i)=>Guide.owns(p.id)?i:-1).filter(i=>i>=0),at=ids.indexOf(selectedPerson);selectedPerson=ids[(at+ids.length-1)%ids.length];renderDetail();selectTab(0);});
-    $('#next-person').addEventListener('click',()=>{const ids=people.map((p,i)=>Guide.owns(p.id)?i:-1).filter(i=>i>=0),at=ids.indexOf(selectedPerson);selectedPerson=ids[(at+1)%ids.length];renderDetail();selectTab(0);});
+    $('#prev-person').addEventListener('click',()=>stepPerson(-1));
+    $('#next-person').addEventListener('click',()=>stepPerson(1));
     const tabs=[...$('#detail-tabs').querySelectorAll('[role="tab"]')];tabs.forEach((tab,i)=>tab.addEventListener('click',()=>selectTab(i)));
     $('#detail-tabs').addEventListener('keydown',event=>{const i=tabs.indexOf(event.target);if(i<0)return;let next;if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(event.key==='ArrowRight')next=(i+1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(next);tabs[next].focus();});
     $('#dialog-close').addEventListener('click',closeDialog);
