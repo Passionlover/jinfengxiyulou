@@ -5,7 +5,7 @@
  *   防禦 ＝ (護具防禦合計 ＋ 等級) × (1 ＋ 2×根骨÷100) × (1 ＋ 武學（心）等級÷100)
  *   12-24 jun：公式裡屬於武學的部分一律讀武學等級（4.0 把特殊武學、特殊內功等級直接當成角色等級；武學與角色同級時數值和改前相同）
  * 武學倍率與屬性A／B照 4.0 BASE_SKILLS（槍法 臂力＋膽識×1.5、劍法 臂力＋機敏×1.5、棍法 臂力＋定性×1.5、
- * 點穴 機敏＋悟性×1.0、刺術 機敏＋膽識×1.2 等）。移動與普攻射程不隨等級變。
+ * 點穴 機敏＋悟性×1.0、刺術 機敏＋膽識×1.2 等）。移動與普攻射程不隨等級變（例外：厲雨 武學（輔）30 級起移動力 +1）。
  * 需要先載入 items.js、progress.js。
  */
 (function(){
@@ -27,6 +27,6 @@ function defense(level,stats,armorDef,martialLv){return ((armorDef||0)+level)*(1
 // 角色頁用：回傳 [氣血, 攻擊, 防禦, 移動, 普攻射程]（攻擊防禦四捨五入顯示）
 // 12-19：氣血加成讀存檔裡的真實武學等級（火尋烈／穆煊＝輔，其餘＝心）
 function hpMartialLv(id){if(!Progress.martialGet)return 1;return Progress.martialGet(id,id==='huoxunlie'||id==='muxuan'?'def':'aux').level}
-function summary(id,stats,weapon){const lv=Progress.get(id).level,eq=equipNumbers(id,weapon),mr=MOVE_RANGE[id]||[1,1];return [maxHp(id,lv,stats,hpMartialLv(id)),Math.round(attack(id,lv,stats,eq.atk,Progress.martialGet(id,'atk').level)),Math.round(defense(lv,stats,eq.def,Progress.martialGet(id,'aux').level)),mr[0],mr[1]]}
+function summary(id,stats,weapon){const lv=Progress.get(id).level,eq=equipNumbers(id,weapon),mr=MOVE_RANGE[id]||[1,1];return [maxHp(id,lv,stats,hpMartialLv(id)),Math.round(attack(id,lv,stats,eq.atk,Progress.martialGet(id,'atk').level)),Math.round(defense(lv,stats,eq.def,Progress.martialGet(id,'aux').level)),mr[0]+(id==='li'&&Progress.martialGet(id,'def').level>=30?1:0),mr[1]]}
 window.CombatStats={BASE_SKILLS,SKILL,WEAPON,equipBase,equipLabels,equipNumbers,hpBonus,maxHp,attack,defense,summary};
 })();
